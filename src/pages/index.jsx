@@ -16,6 +16,26 @@ import { generateRssFeed } from '@/lib/generateRssFeed'
 import { getAllArticles } from '@/lib/getAllArticles'
 import { formatDate } from '@/lib/formatDate'
 import backdrop from '@/images/backdrop.jpg'
+import python from '@/images/techstacks/python.svg'
+import react from '@/images/techstacks/react.svg'
+import vue from '@/images/techstacks/vue.svg'
+import java from '@/images/techstacks/java.svg'
+import javascript from '@/images/techstacks/javascript.svg'
+import html from '@/images/techstacks/html.svg'
+import css from '@/images/techstacks/css.svg'
+import ruby from '@/images/techstacks/ruby.svg'
+import rails from '@/images/techstacks/rails.svg'
+import git from '@/images/techstacks/git.svg'
+import github from '@/images/techstacks/github.svg'
+import github_actions from '@/images/techstacks/github_actions.svg'
+import mongodb from '@/images/techstacks/mongodb.svg'
+import mysql from '@/images/techstacks/mysql.svg'
+import next from '@/images/techstacks/next.svg'
+import node from '@/images/techstacks/node.svg'
+import postgresql from '@/images/techstacks/postgresql.svg'
+import postman from '@/images/techstacks/postman.svg'
+import tailwindcss from '@/images/techstacks/tailwindcss.svg'
+import vscode from '@/images/techstacks/vscode.svg'
 
 // icons for right corner section of the home page
 function MailIcon(props) {
@@ -103,8 +123,8 @@ function SocialLink({ icon: Icon, ...props }) {
   )
 }
 
-// Newsletter subscription section in the home page
-function Newsletter() {
+// Tech stacks
+function TechStacks() {
   return (
     <form
       action="/thank-you"
@@ -112,25 +132,33 @@ function Newsletter() {
     >
       <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
         <MailIcon className="h-6 w-6 flex-none" />
-        <span className="ml-3">Stay up to date</span>
+        <span className="ml-3">Tech Stacks</span>
       </h2>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-        Get notified when I publish something new, and unsubscribe at any time.
-      </p>
-      <div className="mt-6 flex">
-        <input
-          type="email"
-          placeholder="Email address"
-          aria-label="Email address"
-          required
-          className="min-w-0 flex-auto appearance-none rounded-md border border-zinc-900/10 bg-white px-3 py-[calc(theme(spacing.2)-1px)] shadow-md shadow-zinc-800/5 placeholder:text-zinc-400 focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-500/10 dark:border-zinc-700 dark:bg-zinc-700/[0.15] dark:text-zinc-200 dark:placeholder:text-zinc-500 dark:focus:border-teal-400 dark:focus:ring-teal-400/10 sm:text-sm"
-        />
-        <Button type="submit" className="ml-4 flex-none">
-          Join
-        </Button>
+      <div className="mt-4 grid grid-cols-4 gap-2 w-15">
+         <Image src={python} alt={python} />
+         <Image src={react} alt={react} />
+         <Image src={vue} alt={vue} />
+         <Image src={javascript} alt={javascript} />
+         <Image src={java} alt={java} />
+         <Image src={html} alt={html} />
+         <Image src={css} alt={css} />
+         <Image src={ruby} alt={ruby} />
+         <Image src={rails} alt={rails} />
+         <Image src={git} alt={git} />
+         <Image src={github} alt={github} />
+         <Image src={github_actions} alt={github_actions} />
+         <Image src={mongodb} alt={mongodb} />
+         <Image src={mysql} alt={mysql} />
+         <Image src={next} alt={next} />
+         <Image src={node} alt={node} />
+         <Image src={postgresql} alt={postgresql} />
+         <Image src={postman} alt={postman} />
+         <Image src={tailwindcss} alt={tailwindcss} />
+         <Image src={vscode} alt={vscode} />
       </div>
+
     </form>
-  )
+  );
 }
 
 // Resume section
@@ -285,7 +313,7 @@ export default function Home({ articles }) {
             ))}
           </div>
           <div className="space-y-10 lg:pl-16 xl:pl-24">
-            <Newsletter />
+            <TechStacks />
             <Resume />
           </div>
         </div>
