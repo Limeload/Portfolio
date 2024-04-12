@@ -1,49 +1,121 @@
 import Image from 'next/future/image'
 import Head from 'next/head'
-
 import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
-import logoAnimaginary from '@/images/logos/animaginary.svg'
-import logoCosmos from '@/images/logos/cosmos.svg'
-import logoHelioStream from '@/images/logos/helio-stream.svg'
-import logoOpenShuttle from '@/images/logos/open-shuttle.svg'
-// import logoPlanetaria from '@/images/logos/planetaria.svg'
+import board from '@/images/logos/board.svg'
+import atm from '@/images/logos/atm.svg'
+import finance from '@/images/logos/finance.svg'
+import electric_car from '@/images/logos/electric_car.svg'
+import data from '@/images/logos/data.svg'
+import content from '@/images/logos/content.svg'
+import code from '@/images/logos/code.svg'
+import doctor from '@/images/logos/doctor.svg'
+import realestate from '@/images/logos/realestate.svg'
+import music from '@/images/logos/music.svg'
+import chatbot from '@/images/logos/chatbot.svg'
+import urban from '@/images/logos/urban.svg'
+import books from '@/images/logos/books.svg'
+import coffee from '@/images/logos/coffee.svg'
 
 const projects = [
+
   {
-    name: 'Planetaria',
+    name: 'ATM Interface',
     description:
-      'Creating technology to empower civilians to explore space on their own terms.',
-    link: { href: 'http://planetaria.tech', label: 'planetaria.tech' },
-    logo: logoPlanetaria,
+      'This project aims to develop a full-stack Java and React application for an ATM interface',
+    link: { href: 'https://github.com/Limeload/ATMInterface', label: 'github.com' },
+    logo: atm,
   },
   {
-    name: 'Animaginary',
+    name: 'SpendWise',
     description:
-      'High performance web animation library, hand-written in optimized WASM.',
-    link: { href: '#', label: 'github.com' },
-    logo: logoAnimaginary,
+      'Spendwise: Your smart companion for budget management and financial wellness.',
+    link: { href: 'https://github.com/Limeload/SpendWise', label: 'github.com' },
+    logo: finance,
   },
   {
-    name: 'HelioStream',
+    name: 'EV Charging app',
     description:
-      'Real-time video streaming library, optimized for interstellar transmission.',
+      'ChargeUp: Your go-to app for seamless EV charging experiences.',
     link: { href: '#', label: 'github.com' },
-    logo: logoHelioStream,
+    logo: electric_car,
   },
   {
-    name: 'cosmOS',
+    name: 'Collab-Sketch',
     description:
-      'The operating system that powers our Planetaria space shuttles.',
-    link: { href: '#', label: 'github.com' },
-    logo: logoCosmos,
+      'Collab-Sketch a real-time collaborative whiteboard application. Users can draw, add text, and insert images on a shared canvas in real-time. ',
+    link: { href: 'https://github.com/Limeload/collaboration-sketch', label: 'github.com' },
+    logo: board,
   },
   {
-    name: 'OpenShuttle',
+    name: 'DataSpark',
     description:
-      'The schematics for the first rocket I designed that successfully made it to orbit.',
-    link: { href: '#', label: 'github.com' },
-    logo: logoOpenShuttle,
+      'DataSpark delivers intuitive and insightful data visualizations, empowering users to explore and understand their data like never before.',
+    link: { href: 'https://github.com/Limeload/DataSpark', label: 'github.com' },
+    logo: data,
+  },
+  {
+    name: 'Recfluence',
+    description:
+      'Recfluence crafts a sophisticated content recommendation engine, providing users with personalized suggestions tailored to their interests and preferences.',
+    link: { href: 'https://github.com/Limeload/recfluence', label: 'github.com' },
+    logo: content,
+  },
+  {
+    name: 'Code-Bites',
+    description:
+      'CodeBites is a web application that allows developers to manage and organize their code snippets efficiently.',
+    link: { href: 'https://github.com/Limeload/CodeBites', label: 'github.com' },
+    logo: code,
+  },
+  {
+    name: 'Doc-It-Right',
+    description:
+      'A clinical application streamlining documentation processes for healthcare professionals.',
+    link: { href: 'https://github.com/Limeload/Doc-It-Right', label: 'github.com' },
+    logo: doctor,
+  },
+  {
+    name: 'RealtyFlow',
+    description:
+      'RealtyFlow is a real estate management system built to help agents and brokers manage their listings, clients, and transactions in a more efficient way.',
+    link: { href: 'https://github.com/Limeload/RealtyFlow', label: 'github.com' },
+    logo: realestate,
+  },
+  {
+    name: 'Rhythmiq',
+    description:
+      'Rhythmiq is a music app built with the Spotify API and React. With Rhythmiq, users can listen to their favorite songs, discover new music, and create custom playlists.',
+    link: { href: 'https://github.com/Limeload/Rhythmiq', label: 'github.com' },
+    logo: music,
+  },
+  {
+    name: 'JesterBot',
+    description:
+      'JesterBot is a simple chatbot that loves to tell jokes and make people laugh. It was built using Python and the ChatterBot library.',
+    link: { href: 'https://github.com/Limeload/JesterBot', label: 'github.com' },
+    logo: chatbot,
+  },
+  {
+    name: 'UrbanEyes',
+    description:
+      'UrbanEyes is designed to help cities and communities become more efficient, sustainable, and livable.',
+    link: { href: 'https://github.com/Limeload/UrbanEyes', label: 'github.com' },
+    logo: urban,
+  },
+  {
+    name: 'Ink and Paper',
+    description:
+      'A dynamic book store application, blending Ruby and React to provide a seamless browsing and purchasing experience for book lovers',
+    link: { href: 'https://github.com/Limeload/InkandPaper', label: 'github.com' },
+    logo: books,
+  },
+  {
+    name: 'Pick me up in a cup',
+    description:
+      'A sleek barista application developed with React.js, enhancing efficiency and customer service in coffee shops.',
+    link: { href: 'https://github.com/Limeload/PickMeUpInACup', label: 'github.com' },
+    logo: coffee,
   },
 ]
 
@@ -62,15 +134,15 @@ export default function Projects() {
   return (
     <>
       <Head>
-        <title>Projects - Spencer Sharp</title>
+        <title>Projects - Manikonda Shraddha Rao</title>
         <meta
           name="description"
-          content="Things I’ve made trying to put my dent in the universe."
+          content="Here's a collection of my endeavors"
         />
       </Head>
       <SimpleLayout
-        title="Things I’ve made trying to put my dent in the universe."
-        intro="I’ve worked on tons of little projects over the years but these are the ones that I’m most proud of. Many of them are open-source, so if you see something that piques your interest, check out the code and contribute if you have ideas for how it can be improved."
+        title="Here's a collection of my endeavors"
+        intro="These are the projects I've been tinkering with to make a difference. They're the ones I'm most proud of. Many of them are open-source, so if any grab your attention, check out the code and share your ideas on how to make them even better!"
       >
         <ul
           role="list"
@@ -78,11 +150,11 @@ export default function Projects() {
         >
           {projects.map((project) => (
             <Card as="li" key={project.name}>
-              <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-md shadow-zinc-800/5 ring-1 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
+              <div className="relative z-10 flex h-40 w-40 items-center justify-center rounded-full bg-white shadow-md shadow-zinc-800/5 ring-1 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
                 <Image
                   src={project.logo}
                   alt=""
-                  className="h-8 w-8"
+                  className="h-15 w-15"
                   unoptimized
                 />
               </div>
