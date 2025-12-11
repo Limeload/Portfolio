@@ -12,8 +12,12 @@ import {
 } from '@/components/SocialIcons'
 import streamoid from '@/images/logos/streamoid.png'
 import patientstudio from '@/images/logos/patientstudio.png'
+import techfleet from '@/images/logos/techfleet.png'
+import realityai from '@/images/logos/realityai.png'
+import hacktoberfest from '@/images/logos/hacktoberfest.png'
 import { generateRssFeed } from '@/lib/generateRssFeed'
 import { getAllArticles } from '@/lib/getAllArticles'
+import { getMediumArticles } from '@/lib/getMediumArticles'
 import { formatDate } from '@/lib/formatDate'
 import backdrop from '@/images/backdrop.jpg'
 import python from '@/images/techstacks/python.svg'
@@ -99,9 +103,12 @@ function ArrowDownIcon(props) {
 // Blogs format in the left corner section of the home page
 
 function Article({ article }) {
+  // Use Medium link if it's a Medium article, otherwise use local article route
+  const articleUrl = article.isMedium ? article.link : `/articles/${article.slug}`
+  
   return (
     <Card as="article">
-      <Card.Title href={`/articles/${article.slug}`}>
+      <Card.Title href={articleUrl} {...(article.isMedium && { target: '_blank', rel: 'noopener noreferrer' })}>
         {article.title}
       </Card.Title>
       <Card.Eyebrow as="time" dateTime={article.date} decorate>
@@ -165,23 +172,27 @@ function TechStacks() {
 
 function Resume() {
   let resume = [
-    // {
-    //   company: 'Planetaria',
-    //   title: 'CEO',
-    //   logo: logoPlanetaria,
-    //   start: '2019',
-    //   end: {
-    //     label: 'Present',
-    //     dateTime: new Date().getFullYear(),
-    //   },
-    // },
-    // {
-    //   company: 'Airbnb',
-    //   title: 'Product Designer',
-    //   logo: logoAirbnb,
-    //   start: '2014',
-    //   end: '2019',
-    // },
+    {
+      company: 'Hacktoberfest',
+      title: 'Open Source Developer',
+      logo: hacktoberfest,
+      start: '2025',
+      end: '2025',
+    },
+    {
+      company: 'Reality AI Lab',
+      title: 'Software engineer (freelance)',
+      logo: realityai,
+      start: '2024',
+      end: '2025',
+    },
+    {
+      company: 'Tech fleet',
+      title: 'Software developer (freelance)',
+      logo: techfleet,
+      start: '2024',
+      end: '2025',
+    },
     {
       company: 'PatientStudio',
       title: 'UI engineer intern',
@@ -209,8 +220,8 @@ function Resume() {
       <ol className="mt-6 space-y-4">
         {resume.map((role, roleIndex) => (
           <li key={roleIndex} className="flex gap-4">
-            <div className="relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full shadow-md shadow-zinc-800/5 ring-1 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
-              <Image src={role.logo} alt="" className="h-7 w-7" unoptimized />
+            <div className="relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full bg-white shadow-md shadow-zinc-800/5 ring-1 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:ring-0">
+              <Image src={role.logo} alt="" className="h-7 w-7 rounded-full" unoptimized />
             </div>
             <dl className="flex flex-auto flex-wrap gap-x-2">
               <dt className="sr-only">Company</dt>
@@ -259,7 +270,7 @@ export default function Home({ articles }) {
         </title>
         <meta
           name="description"
-          content="I’m Spencer, a software designer and a fashion designer based in Chicago."
+          content="I’m Shraddha, a software designer in Chicago."
         />
       </Head>
       <Container className="mt-9">
@@ -268,14 +279,11 @@ export default function Home({ articles }) {
             Software engineer
           </h1>
           <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
-            I’m Shraddha, a software engineer and a fashion designer based in Chicago.
-            When I'm not coding away, you might catch me in the community, volunteering
-            my time and skills to support non-profits and local initiatives. And speaking
-            of passion, my roots in fashion design infuse my work with creativity and flair,
-            bringing a unique perspective to every project. When I'm not stitching together
-            lines of code, I might be sketching out the next big idea or blending colors like
-            a digital palette or challenging myself with brain-testing puzzles. Life's an
-            eclectic runway, and I'm here to strut my stuff in style, both in code and in couture.
+          Hi, I'm Shraddha, a software engineer who loves building things that make life a little easier. 
+          I work across cloud, AI, and full-stack development, and I enjoy turning ideas into real, working products. 
+          I'm always learning something new, whether it's AWS, DevOps tools, or the latest in generative AI. 
+          I started my journey in fashion and design, so creativity is still at the heart of everything I build.
+          When I'm not coding, you'll probably find me sketching, writing blog posts, or brainstorming my next side project.
           </p>
           <div className="mt-6 flex gap-6">
             <SocialLink
@@ -284,7 +292,7 @@ export default function Home({ articles }) {
               icon={TwitterIcon}
             />
             <SocialLink
-              href="https://instagram.com/shraddharao_"
+              href="https://instagram.com/limeload.codes"
               aria-label="Follow on Instagram"
               icon={InstagramIcon}
             />
@@ -327,11 +335,22 @@ export async function getStaticProps() {
     await generateRssFeed()
   }
 
+  // Fetch Medium articles
+  const mediumArticles = await getMediumArticles()
+  
+  // Combine Medium articles with local articles (if any) and sort by date
+  const localArticles = (await getAllArticles())
+    .map(({ component, ...meta }) => meta)
+  
+  const allArticles = [...mediumArticles, ...localArticles]
+    .sort((a, z) => new Date(z.date) - new Date(a.date))
+    .slice(0, 4)
+
   return {
     props: {
-      articles: (await getAllArticles())
-        .slice(0, 4)
-        .map(({ component, ...meta }) => meta),
+      articles: allArticles,
     },
+    // Revalidate every hour to get new Medium articles
+    revalidate: 3600,
   }
 }
