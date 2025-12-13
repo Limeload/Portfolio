@@ -19,7 +19,25 @@ export async function getDevToArticles() {
     
     const data = await response.json()
     
-    const articles = data.map((article) => {
+    // Filter out archived articles
+    const filteredArticles = data.filter(article => {
+      // Exclude unpublished articles
+      if (article.published === false) return false
+      if (!article.published_at) return false
+      
+      // Exclude archived articles - check state field
+      const state = String(article.state || '').toLowerCase().trim()
+      if (state === 'archived') return false
+      
+      // Exclude articles with 'archived' in URL or slug
+      const url = String(article.url || '').toLowerCase()
+      const slug = String(article.slug || '').toLowerCase()
+      if (url.includes('archived') || slug.includes('archived')) return false
+      
+      return true
+    })
+    
+    const articles = filteredArticles.map((article) => {
       // Extract description
       let description = article.description || ''
       
