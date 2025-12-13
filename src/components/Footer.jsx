@@ -24,7 +24,7 @@ export function Footer() {
                 <NavLink href="/about">About</NavLink>
                 <NavLink href="/projects">Projects</NavLink>
                 <NavLink href="/speaking">Cloud</NavLink>
-                <NavLink href="/uses">Skills & Tools</NavLink>
+                <NavLink href="/uses">Freelance</NavLink>
               </div>
               <p className="text-sm text-zinc-400 dark:text-zinc-500">
                 &copy; {new Date().getFullYear()} Shraddha Rao. All rights

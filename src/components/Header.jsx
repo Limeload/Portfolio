@@ -137,7 +137,7 @@ function MobileNavigation(props) {
                 <MobileNavItem href="/articles">Blogs</MobileNavItem>
                 <MobileNavItem href="/projects">Projects</MobileNavItem>
                 <MobileNavItem href="/speaking" badge>Cloud</MobileNavItem>
-                <MobileNavItem href="/uses">Skills & Tools</MobileNavItem>
+                <MobileNavItem href="/uses">Freelance</MobileNavItem>
               </ul>
             </nav>
           </Popover.Panel>
@@ -188,7 +188,7 @@ function DesktopNavigation(props) {
         <NavItem href="/articles">Blogs</NavItem>
         <NavItem href="/projects">Projects</NavItem>
         <NavItem href="/speaking" badge>Cloud</NavItem>
-        <NavItem href="/uses">Skills & Tools</NavItem>
+        <NavItem href="/uses">Freelance</NavItem>
       </ul>
     </nav>
   )
