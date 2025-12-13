@@ -11,6 +11,7 @@ import {
   GitHubIcon,
   LinkedInIcon,
 } from '@/components/SocialIcons'
+import { getCredlyCertifications } from '@/lib/getCredlyCertifications'
 import streamoid from '@/images/logos/streamoid.png'
 import patientstudio from '@/images/logos/patientstudio.png'
 import techfleet from '@/images/logos/techfleet.png'
@@ -98,9 +99,145 @@ function ArrowDownIcon(props) {
   )
 }
 
+function CertificationIcon(props) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path
+        d="M9 12l2 2 4-4"
+        className="stroke-zinc-400 dark:stroke-zinc-500"
+      />
+      <path
+        d="M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v4M21 10v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M21 10H3"
+        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="3"
+        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
+      />
+    </svg>
+  )
+}
+
+function SystemDesignIcon(props) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <rect
+        x="3"
+        y="3"
+        width="7"
+        height="7"
+        rx="1"
+        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
+      />
+      <rect
+        x="14"
+        y="3"
+        width="7"
+        height="7"
+        rx="1"
+        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
+      />
+      <rect
+        x="3"
+        y="14"
+        width="7"
+        height="7"
+        rx="1"
+        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
+      />
+      <rect
+        x="14"
+        y="14"
+        width="7"
+        height="7"
+        rx="1"
+        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
+      />
+      <path
+        d="M10 6.5h4M10 17.5h4M6.5 10v4M17.5 10v4"
+        className="stroke-zinc-400 dark:stroke-zinc-500"
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="6.5"
+        cy="6.5"
+        r="1"
+        className="fill-zinc-400 dark:fill-zinc-500"
+      />
+      <circle
+        cx="17.5"
+        cy="6.5"
+        r="1"
+        className="fill-zinc-400 dark:fill-zinc-500"
+      />
+      <circle
+        cx="6.5"
+        cy="17.5"
+        r="1"
+        className="fill-zinc-400 dark:fill-zinc-500"
+      />
+      <circle
+        cx="17.5"
+        cy="17.5"
+        r="1"
+        className="fill-zinc-400 dark:fill-zinc-500"
+      />
+    </svg>
+  )
+}
+
+
+// System Design Projects Data
+const systemDesignProjects = [
+  {
+    id: '1',
+    title: 'Distributed URL Shortener',
+    description: 'Designing a scalable URL shortening service like bit.ly with high availability and low latency.',
+    technologies: ['Redis', 'PostgreSQL', 'Load Balancer', 'CDN'],
+    link: '#',
+    status: 'Design',
+  },
+  {
+    id: '2',
+    title: 'Real-time Chat System',
+    description: 'Architecting a real-time messaging platform supporting millions of concurrent users.',
+    technologies: ['WebSocket', 'Message Queue', 'Microservices', 'Caching'],
+    link: '#',
+    status: 'Design',
+  },
+  {
+    id: '3',
+    title: 'E-commerce Platform',
+    description: 'Designing a scalable e-commerce system handling high traffic and transaction volumes.',
+    technologies: ['Microservices', 'Event Sourcing', 'API Gateway', 'Database Sharding'],
+    link: '#',
+    status: 'Design',
+  },
+]
+
 // GitHub contribution graph component (shows the green contribution squares)
-function GitHubContributions({ username = 'Limeload' }) {
+function GitHubContributions({ username = 'Limeload', certifications = [] }) {
   const [isDark, setIsDark] = useState(false)
+  const [showAllCertifications, setShowAllCertifications] = useState(false)
+  const [showAllSystemDesigns, setShowAllSystemDesigns] = useState(false)
 
   useEffect(() => {
     // Check if dark mode is enabled
@@ -141,56 +278,210 @@ function GitHubContributions({ username = 'Limeload' }) {
     : `https://github-contributions-api.deno.dev/${username}.svg?theme=light`
 
   return (
-    <Card>
-      <div className="flex items-center justify-between">
-        <div>
-          <div className="flex items-center gap-2">
-             <SocialLink
-              href="https://github.com/Limeload/"
-              aria-label="Follow on GitHub"
-              icon={GitHubIcon}
-            />
-            <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">GitHub Activity</h3>
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-6">
-        <a
-          href={`https://github.com/${username}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block"
-          aria-label={`Open ${username}'s GitHub profile`}
-        >
-          {/* GitHub-style contribution graph - exact GitHub styling with light/dark mode support */}
-          <div className="overflow-x-auto -mx-6 px-6">
-            <div className="inline-block min-w-full bg-white rounded-lg p-4 border border-zinc-200 dark:border-zinc-700">
-              {/* Using GitHub contribution graph service that matches GitHub's exact style */}
-              <div className="w-full">
-                <img
-                  key={isDark ? 'dark' : 'light'}
-                  src={graphUrl}
-                  alt={`${username} GitHub contributions`}
-                  className="w-full h-auto"
-                  style={{
-                    filter: 'none',
-                    imageRendering: 'auto',
-                    display: 'block',
-                    backgroundColor: '#ffffff',
-                  }}
-                  loading="lazy"
-                  onError={(e) => {
-                    // Fallback to alternative service
-                    e.target.src = `https://ghchart.rshah.org/40c463/${username}`
-                  }}
-                />
-              </div>
+    <div className="flex flex-col gap-6 w-full">
+      <Card>
+        <div className="flex items-center justify-between">
+          <div>
+            <div className="flex items-center gap-2">
+               <SocialLink
+                href="https://github.com/Limeload/"
+                aria-label="Follow on GitHub"
+                icon={GitHubIcon}
+              />
+              <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">GitHub Activity</h3>
             </div>
           </div>
-        </a>
-      </div>
-    </Card>
+        </div>
+
+        <div className="mt-6">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4">
+            My coding contributions and open-source activity over the past year.
+          </p>
+          <a
+            href={`https://github.com/${username}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block"
+            aria-label={`Open ${username}'s GitHub profile`}
+          >
+            {/* GitHub-style contribution graph - exact GitHub styling with light/dark mode support */}
+            <div className="overflow-x-auto -mx-6 px-6">
+              <div className="inline-block min-w-full bg-white rounded-lg p-4 border border-zinc-200 dark:border-zinc-700">
+                {/* Using GitHub contribution graph service that matches GitHub's exact style */}
+                <div className="w-full">
+                  <img
+                    key={isDark ? 'dark' : 'light'}
+                    src={graphUrl}
+                    alt={`${username} GitHub contributions`}
+                    className="w-full h-auto"
+                    style={{
+                      filter: 'none',
+                      imageRendering: 'auto',
+                      display: 'block',
+                      backgroundColor: '#ffffff',
+                    }}
+                    loading="lazy"
+                    onError={(e) => {
+                      // Fallback to alternative service
+                      e.target.src = `https://ghchart.rshah.org/40c463/${username}`
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </Card>
+
+      {/* Credly Certifications Section */}
+      {certifications && certifications.length > 0 && (
+        <Card>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <CertificationIcon className="h-6 w-6 flex-none" />
+              <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">Certifications</h3>
+            </div>
+          </div>
+
+          <div className="mt-6">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4">
+              Professional certifications and credentials validating my expertise in various technologies and domains.
+            </p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {(showAllCertifications ? certifications : certifications.slice(0, 2)).map((cert, index) => (
+              <a
+                key={cert.id || String(cert.title) || `cert-${index}`}
+                href={cert.credentialUrl || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-4 p-4 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors w-full"
+              >
+                {cert.imageUrl && (
+                  <div className="flex-shrink-0">
+                    <Image
+                      src={cert.imageUrl}
+                      alt={cert.title}
+                      width={64}
+                      height={64}
+                      className="rounded-lg"
+                      unoptimized
+                    />
+                  </div>
+                )}
+                <div className="flex-1 min-w-0">
+                  <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 break-words">
+                    {cert.title}
+                  </h4>
+                  {cert.issuer && cert.issuer !== 'Unknown Issuer' && (
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 break-words">
+                      {cert.issuer}
+                    </p>
+                  )}
+                  {cert.issuedDate && (
+                    <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-1">
+                      Issued {new Date(cert.issuedDate).toLocaleDateString('en-US', { 
+                        year: 'numeric', 
+                        month: 'long' 
+                      })}
+                    </p>
+                  )}
+                </div>
+              </a>
+            ))}
+            </div>
+
+            {certifications.length > 2 && (
+              <div className="mt-4">
+                <button
+                  onClick={() => setShowAllCertifications(!showAllCertifications)}
+                  className="text-sm font-medium text-teal-500 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+                >
+                  {showAllCertifications ? 'Show less' : `Show more (${certifications.length - 2} more)`}
+                </button>
+              </div>
+            )}
+          </div>
+        </Card>
+      )}
+
+      {/* System Design Section */}
+      <Card>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <SystemDesignIcon className="h-6 w-6 flex-none" />
+            <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">System Design</h3>
+          </div>
+        </div>
+
+        <div className="mt-6">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4">
+            Architectural solutions and scalable system designs for high-traffic applications.
+          </p>
+          
+          {systemDesignProjects.length > 0 ? (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {(showAllSystemDesigns ? systemDesignProjects : systemDesignProjects.slice(0, 2)).map((project) => (
+                  <a
+                    key={project.id}
+                    href={project.link}
+                    target={project.link !== '#' ? '_blank' : undefined}
+                    rel={project.link !== '#' ? 'noopener noreferrer' : undefined}
+                    className="group flex flex-col gap-3 p-4 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:border-teal-500/50 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 dark:hover:border-teal-500/30 transition-all duration-200"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+                        {project.title}
+                      </h4>
+                      {project.status && (
+                        <span className="flex-shrink-0 px-2 py-0.5 text-xs font-medium rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400">
+                          {project.status}
+                        </span>
+                      )}
+                    </div>
+                    
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                      {project.description}
+                    </p>
+                    
+                    {project.technologies && project.technologies.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 mt-1">
+                        {project.technologies.map((tech, techIndex) => (
+                          <span
+                            key={techIndex}
+                            className="px-2 py-0.5 text-xs rounded bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </a>
+                ))}
+              </div>
+
+              {systemDesignProjects.length > 2 && (
+                <div className="mt-4">
+                  <button
+                    onClick={() => setShowAllSystemDesigns(!showAllSystemDesigns)}
+                    className="text-sm font-medium text-teal-500 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+                  >
+                    {showAllSystemDesigns ? 'Show less' : `Show more (${systemDesignProjects.length - 2} more)`}
+                  </button>
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="p-6 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/30 text-center">
+              <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                System design projects coming soon
+              </p>
+            </div>
+          )}
+        </div>
+      </Card>
+    </div>
   )
 }
 
@@ -332,7 +623,7 @@ function Resume() {
 
 // Top section for introduction and social links
 
-export default function Home() {
+export default function Home({ certifications = [] }) {
   return (
     <>
       <Head>
@@ -382,10 +673,10 @@ export default function Home() {
       </Container>
       <Container className="mt-24 md:mt-28">
       <Image src={backdrop} alt={backdrop} />
-      <h1 className='text-4xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100 sm:text-2xl my-10'> Daily Feed </h1>
+      <h1 className='text-4xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100 sm:text-2xl my-10'> Activity & Achievements </h1>
         <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
           <div className="flex flex-col gap-16">
-              <GitHubContributions username="Limeload" />
+              <GitHubContributions username="Limeload" certifications={certifications} />
             </div>
           <div className="space-y-10 lg:pl-16 xl:pl-24">
             <TechStacks />
@@ -398,7 +689,12 @@ export default function Home() {
 }
 
 export async function getStaticProps() {
+  const certifications = await getCredlyCertifications().catch(() => [])
+  
   return {
-    props: {},
+    props: {
+      certifications,
+    },
+    revalidate: 3600, // Revalidate every hour
   }
 }
