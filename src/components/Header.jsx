@@ -80,9 +80,9 @@ function MobileNavItem({ href, children, badge }) {
         <span className="flex items-center gap-2">
           {children}
           {badge && (
-            <span className="relative flex h-5 w-5 items-center justify-center">
+            <span className="relative flex h-3 w-3 items-center justify-center">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-75"></span>
-              <span className="relative inline-flex h-3 w-3 rounded-full bg-teal-500"></span>
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-teal-500"></span>
             </span>
           )}
         </span>
@@ -164,9 +164,9 @@ function NavItem({ href, children, badge }) {
         <span className="flex items-center gap-2">
           {children}
           {badge && (
-            <span className="relative flex h-5 w-5 items-center justify-center">
+            <span className="relative flex h-3 w-3 items-center justify-center">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-75"></span>
-              <span className="relative inline-flex h-3 w-3 rounded-full bg-teal-500"></span>
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-teal-500"></span>
             </span>
           )}
         </span>
