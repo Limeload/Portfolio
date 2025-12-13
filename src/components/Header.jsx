@@ -73,11 +73,19 @@ function MoonIcon(props) {
 }
 
 // for mobile navigation
-function MobileNavItem({ href, children }) {
+function MobileNavItem({ href, children, badge }) {
   return (
     <li>
       <Popover.Button as={Link} href={href} className="block py-2">
-        {children}
+        <span className="flex items-center gap-2">
+          {children}
+          {badge && (
+            <span className="relative flex h-5 w-5 items-center justify-center">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-75"></span>
+              <span className="relative inline-flex h-3 w-3 rounded-full bg-teal-500"></span>
+            </span>
+          )}
+        </span>
       </Popover.Button>
     </li>
   )
@@ -128,7 +136,7 @@ function MobileNavigation(props) {
                 <MobileNavItem href="/about">About</MobileNavItem>
                 <MobileNavItem href="/articles">Blogs</MobileNavItem>
                 <MobileNavItem href="/projects">Projects</MobileNavItem>
-                <MobileNavItem href="/speaking">Volunteer Work</MobileNavItem>
+                <MobileNavItem href="/speaking" badge>Cloud</MobileNavItem>
                 <MobileNavItem href="/uses">Skills & Tools</MobileNavItem>
               </ul>
             </nav>
@@ -139,7 +147,7 @@ function MobileNavigation(props) {
   )
 }
 
-function NavItem({ href, children }) {
+function NavItem({ href, children, badge }) {
   let isActive = useRouter().pathname === href
 
   return (
@@ -153,7 +161,15 @@ function NavItem({ href, children }) {
             : 'hover:text-teal-500 dark:hover:text-teal-400'
         )}
       >
-        {children}
+        <span className="flex items-center gap-2">
+          {children}
+          {badge && (
+            <span className="relative flex h-5 w-5 items-center justify-center">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-75"></span>
+              <span className="relative inline-flex h-3 w-3 rounded-full bg-teal-500"></span>
+            </span>
+          )}
+        </span>
         {isActive && (
           <span className="absolute inset-x-1 -bottom-px h-px bg-gradient-to-r from-teal-500/0 via-teal-500/40 to-teal-500/0 dark:from-teal-400/0 dark:via-teal-400/40 dark:to-teal-400/0" />
         )}
@@ -171,7 +187,7 @@ function DesktopNavigation(props) {
         <NavItem href="/about">About</NavItem>
         <NavItem href="/articles">Blogs</NavItem>
         <NavItem href="/projects">Projects</NavItem>
-        <NavItem href="/speaking">Volunteer Work</NavItem>
+        <NavItem href="/speaking" badge>Cloud</NavItem>
         <NavItem href="/uses">Skills & Tools</NavItem>
       </ul>
     </nav>
