@@ -100,6 +100,46 @@ function ArrowDownIcon(props) {
 
 // GitHub contribution graph component (shows the green contribution squares)
 function GitHubContributions({ username = 'Limeload' }) {
+  const [isDark, setIsDark] = useState(false)
+
+  useEffect(() => {
+    // Check if dark mode is enabled
+    const checkDarkMode = () => {
+      if (typeof window !== 'undefined') {
+        const isDarkMode = document.documentElement.classList.contains('dark') ||
+          (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        setIsDark(isDarkMode)
+      }
+    }
+
+    checkDarkMode()
+
+    // Listen for theme changes
+    const observer = new MutationObserver(checkDarkMode)
+    if (typeof window !== 'undefined') {
+      observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class'],
+      })
+
+      // Also listen for system preference changes
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+      mediaQuery.addEventListener('change', checkDarkMode)
+
+      return () => {
+        observer.disconnect()
+        mediaQuery.removeEventListener('change', checkDarkMode)
+      }
+    }
+  }, [])
+
+  // GitHub contribution graph URL - using service that supports themes
+  // Use different services or parameters for light/dark mode
+  // For better readability, use a service that properly generates readable dark mode SVGs
+  const graphUrl = isDark
+    ? `https://github-contributions-api.deno.dev/${username}.svg?theme=dark`
+    : `https://github-contributions-api.deno.dev/${username}.svg?theme=light`
+
   return (
     <Card>
       <div className="flex items-center justify-between">
@@ -112,17 +152,6 @@ function GitHubContributions({ username = 'Limeload' }) {
             />
             <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">GitHub Activity</h3>
           </div>
-          <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
-            <span className="font-medium">52 weeks</span> of contributions •
-            <a
-              href={`https://github.com/${username}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ml-1 text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300 transition-colors underline"
-            >
-              View profile
-            </a>
-          </p>
         </div>
       </div>
 
@@ -134,25 +163,29 @@ function GitHubContributions({ username = 'Limeload' }) {
           className="block"
           aria-label={`Open ${username}'s GitHub profile`}
         >
-          {/* GitHub-style contribution graph - exact GitHub styling */}
+          {/* GitHub-style contribution graph - exact GitHub styling with light/dark mode support */}
           <div className="overflow-x-auto -mx-6 px-6">
-            <div className="inline-block min-w-full">
+            <div className="inline-block min-w-full bg-white rounded-lg p-4 border border-zinc-200 dark:border-zinc-700">
               {/* Using GitHub contribution graph service that matches GitHub's exact style */}
-              <img
-                src={`https://github-contributions-api.deno.dev/${username}.svg`}
-                alt={`${username} GitHub contributions`}
-                className="w-full h-auto"
-                style={{
-                  filter: 'none',
-                  imageRendering: 'auto',
-                  display: 'block',
-                }}
-                loading="lazy"
-                onError={(e) => {
-                  // Fallback to alternative service with GitHub colors
-                  e.target.src = `https://ghchart.rshah.org/40c463/${username}`
-                }}
-              />
+              <div className="w-full">
+                <img
+                  key={isDark ? 'dark' : 'light'}
+                  src={graphUrl}
+                  alt={`${username} GitHub contributions`}
+                  className="w-full h-auto"
+                  style={{
+                    filter: 'none',
+                    imageRendering: 'auto',
+                    display: 'block',
+                    backgroundColor: '#ffffff',
+                  }}
+                  loading="lazy"
+                  onError={(e) => {
+                    // Fallback to alternative service
+                    e.target.src = `https://ghchart.rshah.org/40c463/${username}`
+                  }}
+                />
+              </div>
             </div>
           </div>
         </a>
@@ -161,119 +194,7 @@ function GitHubContributions({ username = 'Limeload' }) {
   )
 }
 
-// Certifications component - LinkedIn Certifications
-function Certifications() {
-  const [certifications, setCertifications] = useState([])
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    const fetchCertifications = async () => {
-      try {
-        const response = await fetch(`/api/credly-badges?username=manikonda-shraddha-rao`)
-
-        if (response.ok) {
-          const data = await response.json()
-          setCertifications(data.certifications || [])
-        }
-      } catch (error) {
-        console.log('Error fetching certifications:', error)
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchCertifications()
-  }, [])
-
-  return (
-    <Card>
-      <div className="flex items-center gap-2">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="h-5 w-5 text-zinc-700 dark:text-zinc-300"
-          aria-hidden="true"
-        >
-          <path
-            d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            className="stroke-zinc-400 dark:stroke-zinc-500"
-          />
-        </svg>
-        <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">Certifications</h3>
-      </div>
-
-      <div className="mt-6">
-        <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-4">
-          My professional certifications and credentials
-        </p>
-
-        {loading ? (
-          <div className="space-y-3">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="animate-pulse bg-zinc-200 dark:bg-zinc-700 rounded-lg h-24" />
-            ))}
-          </div>
-        ) : certifications.length > 0 ? (
-          <div className="space-y-3">
-            {certifications.map((cert) => (
-              <a
-                key={cert.id}
-                href={cert.credentialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-start gap-3 p-3 rounded-lg bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-700 hover:border-blue-500/50 dark:hover:border-blue-500/50 transition-all hover:shadow-md"
-              >
-                {cert.image && (
-                  <img
-                    src={cert.image}
-                    alt={cert.name}
-                    className="w-12 h-12 object-contain flex-shrink-0 group-hover:scale-105 transition-transform"
-                  />
-                )}
-                <div className="flex-1 min-w-0">
-                  <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 line-clamp-2">
-                    {cert.name}
-                  </h4>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
-                    {cert.issuer}
-                  </p>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-500 mt-1">
-                    Issued: {new Date(cert.issuedDate + '-01').toLocaleDateString('en-US', { year: 'numeric', month: 'short' })}
-                    {cert.expirationDate && ` • Expires: ${new Date(cert.expirationDate + '-01').toLocaleDateString('en-US', { year: 'numeric', month: 'short' })}`}
-                  </p>
-                </div>
-                <svg className="w-4 h-4 text-zinc-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </a>
-            ))}
-          </div>
-        ) : (
-          <div className="p-4 rounded-lg bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-700 text-center">
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              No certifications available at the moment.
-            </p>
-          </div>
-        )}
-
-        <a
-          href="https://www.linkedin.com/in/shraddharaom/details/certifications/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 inline-flex items-center text-xs font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-colors group"
-        >
-          <span>View all on LinkedIn</span>
-          <svg className="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
-        </a>
-      </div>
-    </Card>
-  )
-}// bringing social icons near description section of the home page
+// bringing social icons near description section of the home page
 
 function SocialLink({ icon: Icon, ...props }) {
   return (
@@ -286,10 +207,7 @@ function SocialLink({ icon: Icon, ...props }) {
 // Tech stacks
 function TechStacks() {
   return (
-    <form
-      action="/thank-you"
-      className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40"
-    >
+    <div className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40">
       <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
         <MailIcon className="h-6 w-6 flex-none" />
         <span className="ml-3">Tech Stacks</span>
@@ -316,8 +234,7 @@ function TechStacks() {
          <Image src={tailwindcss} alt={tailwindcss} />
          <Image src={vscode} alt={vscode} />
       </div>
-
-    </form>
+    </div>
   );
 }
 
@@ -412,89 +329,10 @@ function Resume() {
   )
 }
 
-// System Design section
-function SystemDesign() {
-  const systemDesigns = [
-    {
-      id: 1,
-      title: 'Scalable Microservices Architecture',
-      description: 'Designing distributed systems with Docker, Kubernetes, and service mesh patterns',
-      technologies: ['Kubernetes', 'Docker', 'AWS', 'gRPC'],
-      icon: '🏗️',
-    },
-    {
-      id: 2,
-      title: 'Real-time Data Pipeline',
-      description: 'Building event-driven architectures with message brokers and stream processing',
-      technologies: ['Apache Kafka', 'Apache Spark', 'AWS Lambda'],
-      icon: '📊',
-    },
-    {
-      id: 3,
-      title: 'Cloud-Native Applications',
-      description: 'Deploying and managing applications on cloud platforms with DevOps practices',
-      technologies: ['AWS', 'CI/CD', 'Terraform', 'Monitoring'],
-      icon: '☁️',
-    },
-  ]
-
-  return (
-    <Card>
-      <div className="flex items-center gap-2">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="h-5 w-5 text-zinc-700 dark:text-zinc-300"
-          aria-hidden="true"
-        >
-          <path
-            d="M9 3v12m6-12v12M4 9h16M4 15h16"
-            className="stroke-zinc-400 dark:stroke-zinc-500"
-          />
-        </svg>
-        <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">System Design</h3>
-      </div>
-
-      <div className="mt-6 space-y-4">
-        {systemDesigns.map((design) => (
-          <div
-            key={design.id}
-            className="p-4 rounded-lg bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-700 hover:border-blue-500/50 dark:hover:border-blue-500/50 transition-all hover:shadow-md"
-          >
-            <div className="flex items-start gap-3">
-              <span className="text-2xl flex-shrink-0">{design.icon}</span>
-              <div className="flex-1 min-w-0">
-                <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                  {design.title}
-                </h4>
-                <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
-                  {design.description}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-1">
-                  {design.technologies.map((tech, index) => (
-                    <span
-                      key={index}
-                      className="inline-block px-2 py-1 rounded bg-blue-100 dark:bg-blue-900/30 text-xs font-medium text-blue-700 dark:text-blue-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </Card>
-  )
-}
 
 // Top section for introduction and social links
 
-export default function Home({ articles }) {
+export default function Home() {
   return (
     <>
       <Head>
@@ -542,16 +380,12 @@ export default function Home({ articles }) {
           </div>
         </div>
       </Container>
-      {//Iteration of blogs
-      }
       <Container className="mt-24 md:mt-28">
       <Image src={backdrop} alt={backdrop} />
       <h1 className='text-4xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100 sm:text-2xl my-10'> Daily Feed </h1>
         <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
           <div className="flex flex-col gap-16">
               <GitHubContributions username="Limeload" />
-              <Certifications />
-              <SystemDesign />
             </div>
           <div className="space-y-10 lg:pl-16 xl:pl-24">
             <TechStacks />
@@ -564,10 +398,7 @@ export default function Home({ articles }) {
 }
 
 export async function getStaticProps() {
-  // No articles are needed for the homepage; return an empty array so props shape stays the same.
   return {
-    props: {
-      articles: [],
-    },
+    props: {},
   }
 }
