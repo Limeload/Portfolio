@@ -1,5 +1,5 @@
 import Head from 'next/head'
-import Image from 'next/future/image'
+import Image from 'next/image'
 
 import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
@@ -12,13 +12,13 @@ function PlatformBadge({ platform }) {
     'dev.to': 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400',
     local: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
   }
-  
+
   const platformLabels = {
     medium: 'Medium',
     'dev.to': 'Dev.to',
     local: 'Portfolio',
   }
-  
+
   return (
     <span
       className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
@@ -32,12 +32,12 @@ function PlatformBadge({ platform }) {
 
 function Article({ article }) {
   // Determine blog URL - external links for Medium/Dev.to, local routes for local blogs
-  const articleUrl = article.isLocal 
-    ? `/articles/${article.slug}` 
+  const articleUrl = article.isLocal
+    ? `/articles/${article.slug}`
     : article.link || `#`
-  
+
   const isExternal = !article.isLocal
-  
+
   return (
     <article className="flex flex-col h-full">
       <Card className="flex-1 flex flex-col h-full overflow-hidden">
@@ -54,7 +54,7 @@ function Article({ article }) {
             />
           </div>
         )}
-        
+
         <div className="flex items-center justify-between mb-3">
           <PlatformBadge platform={article.platform} />
           <time
@@ -64,7 +64,7 @@ function Article({ article }) {
             {formatDate(article.date)}
           </time>
         </div>
-        <Card.Title 
+        <Card.Title
           href={articleUrl}
           {...(isExternal && { target: '_blank', rel: 'noopener noreferrer' })}
         >
@@ -106,8 +106,8 @@ export default function ArticlesIndex({ articles }) {
 
           {/* External Links */}
           <div className="flex flex-col gap-4 mt-8">
-            <a 
-              className="relative z-10 flex items-center text-sm font-medium text-teal-500 hover:text-teal-600 dark:hover:text-teal-400" 
+            <a
+              className="relative z-10 flex items-center text-sm font-medium text-teal-500 hover:text-teal-600 dark:hover:text-teal-400"
               href="https://medium.com/@shraddharao_"
               target="_blank"
               rel="noopener noreferrer"
@@ -117,8 +117,8 @@ export default function ArticlesIndex({ articles }) {
                 <path d="M6.75 5.75 9.25 8l-2.5 2.25" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
-            <a 
-              className="relative z-10 flex items-center text-sm font-medium text-teal-500 hover:text-teal-600 dark:hover:text-teal-400" 
+            <a
+              className="relative z-10 flex items-center text-sm font-medium text-teal-500 hover:text-teal-600 dark:hover:text-teal-400"
               href="https://dev.to/shraddharao_"
               target="_blank"
               rel="noopener noreferrer"
@@ -140,10 +140,10 @@ export default function ArticlesIndex({ articles }) {
 export async function getStaticProps() {
   // Fetch blogs from all sources (local MDX, Medium, Dev.to, etc.)
   const allArticles = await getAllExternalArticles()
-  
+
   // Limit to 9 blogs
   const articles = allArticles.slice(0, 9)
-  
+
   return {
     props: {
       articles,

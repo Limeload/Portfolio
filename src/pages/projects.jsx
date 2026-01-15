@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import Image from 'next/future/image'
+import Image from 'next/image'
 import Head from 'next/head'
 import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
@@ -159,15 +159,15 @@ export default function Projects() {
     return projects.filter((project) => {
       // Search in name
       const nameMatch = project.name?.toLowerCase().includes(query)
-      
+
       // Search in description
       const descriptionMatch = project.description?.toLowerCase().includes(query)
-      
+
       // Search in tags
-      const tagsMatch = project.tags?.some(tag => 
+      const tagsMatch = project.tags?.some(tag =>
         tag.toLowerCase().includes(query)
       )
-      
+
       return nameMatch || descriptionMatch || tagsMatch
     })
   }, [searchQuery])

@@ -1,4 +1,4 @@
-import Image from 'next/future/image'
+import Image from 'next/image'
 import Head from 'next/head'
 import Link from 'next/link'
 import clsx from 'clsx'
@@ -65,21 +65,21 @@ export default function About() {
             </h1>
             <div className="mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">
               <p>
-              I’m Shraddha, a lifelong learner and builder at heart. 
-              My path from design to engineering taught me that creativity doesn’t disappear when you switch fields; 
+              I’m Shraddha, a lifelong learner and builder at heart.
+              My path from design to engineering taught me that creativity doesn’t disappear when you switch fields;
               it simply finds new ways to show up. Today, it shows up in the systems I design, the AI models I work with,
               and the small details that turn code into something people genuinely enjoy using.
               </p>
               <p>
               I’m driven by curiosity: how things work, how they can work better, and how technology can support people’s lives
-              in real, tangible ways. Every new tool I learn, whether it’s AWS, DevOps workflows, or generative AI, it has opened up 
-              possibilities for solving problems more elegantly and creating products with purpose. 
+              in real, tangible ways. Every new tool I learn, whether it’s AWS, DevOps workflows, or generative AI, it has opened up
+              possibilities for solving problems more elegantly and creating products with purpose.
               Growth, to me, is both a mindset and a daily practice.
 
               </p>
               <p>
-              Beyond engineering, I stay connected to my creative spark through sketching and blogging, where I capture ideas, 
-              lessons, and reflections from my journey. I believe in sharing knowledge, uplifting others, and choosing a path that 
+              Beyond engineering, I stay connected to my creative spark through sketching and blogging, where I capture ideas,
+              lessons, and reflections from my journey. I believe in sharing knowledge, uplifting others, and choosing a path that
               feels meaningful. My goal is simple: to build things that inspire and to keep becoming a better version of myself
               along the way.
               </p>
