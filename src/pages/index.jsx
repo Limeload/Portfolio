@@ -1,8 +1,7 @@
-import Image from 'next/future/image'
+import Image from 'next/image'
 import Head from 'next/head'
 import Link from 'next/link'
-// import clsx from 'clsx'
-
+import { useEffect, useState } from 'react'
 import { Button } from '@/components/Button'
 import { Card } from '@/components/Card'
 import { Container } from '@/components/Container'
@@ -12,19 +11,35 @@ import {
   GitHubIcon,
   LinkedInIcon,
 } from '@/components/SocialIcons'
-// import image1 from '@/images/photos/image-1.jpg'
-// import image2 from '@/images/photos/image-2.jpg'
-// import image3 from '@/images/photos/image-3.jpg'
-// import image4 from '@/images/photos/image-4.jpg'
-// import image5 from '@/images/photos/image-5.jpg'
-import logoAirbnb from '@/images/logos/airbnb.svg'
-import logoFacebook from '@/images/logos/facebook.svg'
-import logoPlanetaria from '@/images/logos/planetaria.svg'
-import logoStarbucks from '@/images/logos/starbucks.svg'
-import { generateRssFeed } from '@/lib/generateRssFeed'
-import { getAllArticles } from '@/lib/getAllArticles'
-import { formatDate } from '@/lib/formatDate'
+import { getCredlyCertifications } from '@/lib/getCredlyCertifications'
+import streamoid from '@/images/logos/streamoid.png'
+import patientstudio from '@/images/logos/patientstudio.png'
+import techfleet from '@/images/logos/techfleet.png'
+import realityai from '@/images/logos/realityai.png'
+import hacktoberfest from '@/images/logos/hacktoberfest.png'
+import backdrop from '@/images/backdrop.jpg'
+import python from '@/images/techstacks/python.svg'
+import react from '@/images/techstacks/react.svg'
+import vue from '@/images/techstacks/vue.svg'
+import java from '@/images/techstacks/java.svg'
+import javascript from '@/images/techstacks/javascript.svg'
+import html from '@/images/techstacks/html.svg'
+import css from '@/images/techstacks/css.svg'
+import ruby from '@/images/techstacks/ruby.svg'
+import rails from '@/images/techstacks/rails.svg'
+import git from '@/images/techstacks/git.svg'
+import github from '@/images/techstacks/github.svg'
+import github_actions from '@/images/techstacks/github_actions.svg'
+import mongodb from '@/images/techstacks/mongodb.svg'
+import mysql from '@/images/techstacks/mysql.svg'
+import next from '@/images/techstacks/next.svg'
+import node from '@/images/techstacks/node.svg'
+import postgresql from '@/images/techstacks/postgresql.svg'
+import postman from '@/images/techstacks/postman.svg'
+import tailwindcss from '@/images/techstacks/tailwindcss.svg'
+import vscode from '@/images/techstacks/vscode.svg'
 
+// icons for right corner section of the home page
 function MailIcon(props) {
   return (
     <svg
@@ -84,20 +99,393 @@ function ArrowDownIcon(props) {
   )
 }
 
-function Article({ article }) {
+function CertificationIcon(props) {
   return (
-    <Card as="article">
-      <Card.Title href={`/articles/${article.slug}`}>
-        {article.title}
-      </Card.Title>
-      <Card.Eyebrow as="time" dateTime={article.date} decorate>
-        {formatDate(article.date)}
-      </Card.Eyebrow>
-      <Card.Description>{article.description}</Card.Description>
-      <Card.Cta>Read article</Card.Cta>
-    </Card>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path
+        d="M9 12l2 2 4-4"
+        className="stroke-zinc-400 dark:stroke-zinc-500"
+      />
+      <path
+        d="M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v4M21 10v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M21 10H3"
+        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="3"
+        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
+      />
+    </svg>
   )
 }
+
+function SystemDesignIcon(props) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <rect
+        x="3"
+        y="3"
+        width="7"
+        height="7"
+        rx="1"
+        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
+      />
+      <rect
+        x="14"
+        y="3"
+        width="7"
+        height="7"
+        rx="1"
+        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
+      />
+      <rect
+        x="3"
+        y="14"
+        width="7"
+        height="7"
+        rx="1"
+        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
+      />
+      <rect
+        x="14"
+        y="14"
+        width="7"
+        height="7"
+        rx="1"
+        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
+      />
+      <path
+        d="M10 6.5h4M10 17.5h4M6.5 10v4M17.5 10v4"
+        className="stroke-zinc-400 dark:stroke-zinc-500"
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="6.5"
+        cy="6.5"
+        r="1"
+        className="fill-zinc-400 dark:fill-zinc-500"
+      />
+      <circle
+        cx="17.5"
+        cy="6.5"
+        r="1"
+        className="fill-zinc-400 dark:fill-zinc-500"
+      />
+      <circle
+        cx="6.5"
+        cy="17.5"
+        r="1"
+        className="fill-zinc-400 dark:fill-zinc-500"
+      />
+      <circle
+        cx="17.5"
+        cy="17.5"
+        r="1"
+        className="fill-zinc-400 dark:fill-zinc-500"
+      />
+    </svg>
+  )
+}
+
+
+// System Design Projects Data
+const systemDesignProjects = [
+  {
+    id: '1',
+    title: 'Distributed URL Shortener',
+    description: 'Designing a scalable URL shortening service like bit.ly with high availability and low latency.',
+    technologies: ['Redis', 'PostgreSQL', 'Load Balancer', 'CDN'],
+    link: '#',
+    status: 'Design',
+  },
+  {
+    id: '2',
+    title: 'Real-time Chat System',
+    description: 'Architecting a real-time messaging platform supporting millions of concurrent users.',
+    technologies: ['WebSocket', 'Message Queue', 'Microservices', 'Caching'],
+    link: '#',
+    status: 'Design',
+  },
+  {
+    id: '3',
+    title: 'E-commerce Platform',
+    description: 'Designing a scalable e-commerce system handling high traffic and transaction volumes.',
+    technologies: ['Microservices', 'Event Sourcing', 'API Gateway', 'Database Sharding'],
+    link: '#',
+    status: 'Design',
+  },
+]
+
+// GitHub contribution graph component (shows the green contribution squares)
+function GitHubContributions({ username = 'Limeload', certifications = [] }) {
+  const [isDark, setIsDark] = useState(false)
+  const [showAllCertifications, setShowAllCertifications] = useState(false)
+  const [showAllSystemDesigns, setShowAllSystemDesigns] = useState(false)
+
+  useEffect(() => {
+    // Check if dark mode is enabled
+    const checkDarkMode = () => {
+      if (typeof window !== 'undefined') {
+        const isDarkMode = document.documentElement.classList.contains('dark') ||
+          (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        setIsDark(isDarkMode)
+      }
+    }
+
+    checkDarkMode()
+
+    // Listen for theme changes
+    const observer = new MutationObserver(checkDarkMode)
+    if (typeof window !== 'undefined') {
+      observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class'],
+      })
+
+      // Also listen for system preference changes
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+      mediaQuery.addEventListener('change', checkDarkMode)
+
+      return () => {
+        observer.disconnect()
+        mediaQuery.removeEventListener('change', checkDarkMode)
+      }
+    }
+  }, [])
+
+  // GitHub contribution graph URL - using service that supports themes
+  // Use different services or parameters for light/dark mode
+  // For better readability, use a service that properly generates readable dark mode SVGs
+  const graphUrl = isDark
+    ? `https://github-contributions-api.deno.dev/${username}.svg?theme=dark`
+    : `https://github-contributions-api.deno.dev/${username}.svg?theme=light`
+
+  return (
+    <div className="flex flex-col gap-6 w-full">
+      <Card>
+        <div className="flex items-center justify-between">
+          <div>
+            <div className="flex items-center gap-2">
+               <SocialLink
+                href="https://github.com/Limeload/"
+                aria-label="Follow on GitHub"
+                icon={GitHubIcon}
+              />
+              <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">GitHub Activity</h3>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-6">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4">
+            My coding contributions and open-source activity over the past year.
+          </p>
+          <a
+            href={`https://github.com/${username}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block"
+            aria-label={`Open ${username}'s GitHub profile`}
+          >
+            {/* GitHub-style contribution graph - exact GitHub styling with light/dark mode support */}
+            <div className="overflow-x-auto -mx-6 px-6">
+              <div className="inline-block min-w-full bg-white rounded-lg p-4 border border-zinc-200 dark:border-zinc-700">
+                {/* Using GitHub contribution graph service that matches GitHub's exact style */}
+                <div className="w-full">
+                  <img
+                    key={isDark ? 'dark' : 'light'}
+                    src={graphUrl}
+                    alt={`${username} GitHub contributions`}
+                    className="w-full h-auto"
+                    style={{
+                      filter: 'none',
+                      imageRendering: 'auto',
+                      display: 'block',
+                      backgroundColor: '#ffffff',
+                    }}
+                    loading="lazy"
+                    onError={(e) => {
+                      // Fallback to alternative service
+                      e.target.src = `https://ghchart.rshah.org/40c463/${username}`
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </Card>
+
+      {/* Credly Certifications Section */}
+      {certifications && certifications.length > 0 && (
+        <Card>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <CertificationIcon className="h-6 w-6 flex-none" />
+              <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">Certifications</h3>
+            </div>
+          </div>
+
+          <div className="mt-6">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4">
+              Professional certifications and credentials validating my expertise in various technologies and domains.
+            </p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {(showAllCertifications ? certifications : certifications.slice(0, 2)).map((cert, index) => (
+              <a
+                key={cert.id || String(cert.title) || `cert-${index}`}
+                href={cert.credentialUrl || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-4 p-4 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors w-full"
+              >
+                {cert.imageUrl && (
+                  <div className="flex-shrink-0">
+                    <Image
+                      src={cert.imageUrl}
+                      alt={cert.title}
+                      width={64}
+                      height={64}
+                      className="rounded-lg"
+                      unoptimized
+                    />
+                  </div>
+                )}
+                <div className="flex-1 min-w-0">
+                  <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 break-words">
+                    {cert.title}
+                  </h4>
+                  {cert.issuer && cert.issuer !== 'Unknown Issuer' && (
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 break-words">
+                      {cert.issuer}
+                    </p>
+                  )}
+                  {cert.issuedDate && (
+                    <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-1">
+                      Issued {new Date(cert.issuedDate).toLocaleDateString('en-US', { 
+                        year: 'numeric', 
+                        month: 'long' 
+                      })}
+                    </p>
+                  )}
+                </div>
+              </a>
+            ))}
+            </div>
+
+            {certifications.length > 2 && (
+              <div className="mt-4">
+                <button
+                  onClick={() => setShowAllCertifications(!showAllCertifications)}
+                  className="text-sm font-medium text-teal-500 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+                >
+                  {showAllCertifications ? 'Show less' : `Show more (${certifications.length - 2} more)`}
+                </button>
+              </div>
+            )}
+          </div>
+        </Card>
+      )}
+
+      {/* System Design Section */}
+      <Card>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <SystemDesignIcon className="h-6 w-6 flex-none" />
+            <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">System Design</h3>
+          </div>
+        </div>
+
+        <div className="mt-6">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4">
+            Architectural solutions and scalable system designs for high-traffic applications.
+          </p>
+          
+          {systemDesignProjects.length > 0 ? (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {(showAllSystemDesigns ? systemDesignProjects : systemDesignProjects.slice(0, 2)).map((project) => (
+                  <a
+                    key={project.id}
+                    href={project.link}
+                    target={project.link !== '#' ? '_blank' : undefined}
+                    rel={project.link !== '#' ? 'noopener noreferrer' : undefined}
+                    className="group flex flex-col gap-3 p-4 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:border-teal-500/50 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 dark:hover:border-teal-500/30 transition-all duration-200"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+                        {project.title}
+                      </h4>
+                      {project.status && (
+                        <span className="flex-shrink-0 px-2 py-0.5 text-xs font-medium rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400">
+                          {project.status}
+                        </span>
+                      )}
+                    </div>
+                    
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                      {project.description}
+                    </p>
+                    
+                    {project.technologies && project.technologies.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 mt-1">
+                        {project.technologies.map((tech, techIndex) => (
+                          <span
+                            key={techIndex}
+                            className="px-2 py-0.5 text-xs rounded bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </a>
+                ))}
+              </div>
+
+              {systemDesignProjects.length > 2 && (
+                <div className="mt-4">
+                  <button
+                    onClick={() => setShowAllSystemDesigns(!showAllSystemDesigns)}
+                    className="text-sm font-medium text-teal-500 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+                  >
+                    {showAllSystemDesigns ? 'Show less' : `Show more (${systemDesignProjects.length - 2} more)`}
+                  </button>
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="p-6 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/30 text-center">
+              <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                System design projects coming soon
+              </p>
+            </div>
+          )}
+        </div>
+      </Card>
+    </div>
+  )
+}
+
+// bringing social icons near description section of the home page
 
 function SocialLink({ icon: Icon, ...props }) {
   return (
@@ -107,69 +495,82 @@ function SocialLink({ icon: Icon, ...props }) {
   )
 }
 
-function Newsletter() {
+// Tech stacks
+function TechStacks() {
   return (
-    <form
-      action="/thank-you"
-      className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40"
-    >
+    <div className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40">
       <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
         <MailIcon className="h-6 w-6 flex-none" />
-        <span className="ml-3">Stay up to date</span>
+        <span className="ml-3">Tech Stacks</span>
       </h2>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-        Get notified when I publish something new, and unsubscribe at any time.
-      </p>
-      <div className="mt-6 flex">
-        <input
-          type="email"
-          placeholder="Email address"
-          aria-label="Email address"
-          required
-          className="min-w-0 flex-auto appearance-none rounded-md border border-zinc-900/10 bg-white px-3 py-[calc(theme(spacing.2)-1px)] shadow-md shadow-zinc-800/5 placeholder:text-zinc-400 focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-500/10 dark:border-zinc-700 dark:bg-zinc-700/[0.15] dark:text-zinc-200 dark:placeholder:text-zinc-500 dark:focus:border-teal-400 dark:focus:ring-teal-400/10 sm:text-sm"
-        />
-        <Button type="submit" className="ml-4 flex-none">
-          Join
-        </Button>
+      <div className="mt-4 grid grid-cols-4 gap-2 w-15">
+         <Image src={python} alt={python} />
+         <Image src={react} alt={react} />
+         <Image src={vue} alt={vue} />
+         <Image src={javascript} alt={javascript} />
+         <Image src={java} alt={java} />
+         <Image src={html} alt={html} />
+         <Image src={css} alt={css} />
+         <Image src={ruby} alt={ruby} />
+         <Image src={rails} alt={rails} />
+         <Image src={git} alt={git} />
+         <Image src={github} alt={github} />
+         <Image src={github_actions} alt={github_actions} />
+         <Image src={mongodb} alt={mongodb} />
+         <Image src={mysql} alt={mysql} />
+         <Image src={next} alt={next} />
+         <Image src={node} alt={node} />
+         <Image src={postgresql} alt={postgresql} />
+         <Image src={postman} alt={postman} />
+         <Image src={tailwindcss} alt={tailwindcss} />
+         <Image src={vscode} alt={vscode} />
       </div>
-    </form>
-  )
+    </div>
+  );
 }
+
+// Resume section
 
 function Resume() {
   let resume = [
     {
-      company: 'Planetaria',
-      title: 'CEO',
-      logo: logoPlanetaria,
-      start: '2019',
-      end: {
-        label: 'Present',
-        dateTime: new Date().getFullYear(),
-      },
+      company: 'Hacktoberfest',
+      title: 'Open Source Developer',
+      logo: hacktoberfest,
+      start: '2025',
+      end: '2025',
     },
     {
-      company: 'Airbnb',
-      title: 'Product Designer',
-      logo: logoAirbnb,
-      start: '2014',
+      company: 'Reality AI Lab',
+      title: 'Software engineer (freelance)',
+      logo: realityai,
+      start: '2024',
+      end: '2025',
+    },
+    {
+      company: 'Tech fleet',
+      title: 'Software developer (freelance)',
+      logo: techfleet,
+      start: '2024',
+      end: '2025',
+    },
+    {
+      company: 'PatientStudio',
+      title: 'UI engineer intern',
+      logo: patientstudio,
+      start: '2021',
+      end: '2022',
+    },
+    {
+      company: 'Streamoid Technologies',
+      title: 'Fashion consultant',
+      logo: streamoid,
+      start: '2018',
       end: '2019',
     },
-    {
-      company: 'Facebook',
-      title: 'iOS Software Engineer',
-      logo: logoFacebook,
-      start: '2011',
-      end: '2014',
-    },
-    {
-      company: 'Starbucks',
-      title: 'Shift Supervisor',
-      logo: logoStarbucks,
-      start: '2008',
-      end: '2011',
-    },
   ]
+
+  // Format of the resume
 
   return (
     <div className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40">
@@ -180,8 +581,8 @@ function Resume() {
       <ol className="mt-6 space-y-4">
         {resume.map((role, roleIndex) => (
           <li key={roleIndex} className="flex gap-4">
-            <div className="relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full shadow-md shadow-zinc-800/5 ring-1 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
-              <Image src={role.logo} alt="" className="h-7 w-7" unoptimized />
+            <div className="relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full bg-white shadow-md shadow-zinc-800/5 ring-1 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:ring-0">
+              <Image src={role.logo} alt="" className="h-7 w-7 rounded-full" unoptimized />
             </div>
             <dl className="flex flex-auto flex-wrap gap-x-2">
               <dt className="sr-only">Company</dt>
@@ -211,7 +612,7 @@ function Resume() {
           </li>
         ))}
       </ol>
-      <Button href="#" variant="secondary" className="group mt-6 w-full">
+      <Button href="/manikonda_shraddha_rao.pdf" download="CV.pdf" variant="secondary" className="group mt-6 w-full">
         Download CV
         <ArrowDownIcon className="h-4 w-4 stroke-zinc-400 transition group-active:stroke-zinc-600 dark:group-hover:stroke-zinc-50 dark:group-active:stroke-zinc-50" />
       </Button>
@@ -255,7 +656,7 @@ export default function Home({ articles = [] }) {
         </title>
         <meta
           name="description"
-          content="I’m Spencer, a software designer and a fashion designer based in Chicago."
+          content="I’m Shraddha, a software designer in Chicago."
         />
       </Head>
       <Container className="mt-9">
@@ -264,14 +665,11 @@ export default function Home({ articles = [] }) {
             Software engineer
           </h1>
           <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
-            I’m Shraddha, a software engineer and a fashion designer based in Chicago.
-            When I'm not coding away, you might catch me in the community, volunteering
-            my time and skills to support non-profits and local initiatives. And speaking
-            of passion, my roots in fashion design infuse my work with creativity and flair,
-            bringing a unique perspective to every project. When I'm not stitching together
-            lines of code, I might be sketching out the next big idea or blending colors like
-            a digital palette or challenging myself with brain-testing puzzles. Life's an
-            eclectic runway, and I'm here to strut my stuff in style, both in code and in couture.
+          Hi, I'm Shraddha, a software engineer who loves building things that make life a little easier.
+          I work across cloud, AI, and full-stack development, and I enjoy turning ideas into real, working products.
+          I'm always learning something new, whether it's AWS, DevOps tools, or the latest in generative AI.
+          I started my journey in fashion and design, so creativity is still at the heart of everything I build.
+          When I'm not coding, you'll probably find me sketching, writing blog posts, or brainstorming my next side project.
           </p>
           <div className="mt-6 flex gap-6">
             <SocialLink
@@ -280,7 +678,7 @@ export default function Home({ articles = [] }) {
               icon={TwitterIcon}
             />
             <SocialLink
-              href="https://instagram.com"
+              href="https://instagram.com/limeload.codes"
               aria-label="Follow on Instagram"
               icon={InstagramIcon}
             />
@@ -297,8 +695,9 @@ export default function Home({ articles = [] }) {
           </div>
         </div>
       </Container>
-      {/* <Photos /> */}
       <Container className="mt-24 md:mt-28">
+      <Image src={backdrop} alt={backdrop} />
+      <h1 className='text-4xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100 sm:text-2xl my-10'> Activity & Achievements </h1>
         <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
           <div className="flex flex-col gap-16">
             {articles && articles.length > 0 ? (
@@ -310,7 +709,7 @@ export default function Home({ articles = [] }) {
             )}
           </div>
           <div className="space-y-10 lg:pl-16 xl:pl-24">
-            <Newsletter />
+            <TechStacks />
             <Resume />
           </div>
         </div>
@@ -320,15 +719,12 @@ export default function Home({ articles = [] }) {
 }
 
 export async function getStaticProps() {
-  if (process.env.NODE_ENV === 'production') {
-    await generateRssFeed()
-  }
-
+  const certifications = await getCredlyCertifications().catch(() => [])
+  
   return {
     props: {
-      articles: (await getAllArticles())
-        .slice(0, 4)
-        .map(({ component, ...meta }) => meta),
+      certifications,
     },
+    revalidate: 3600, // Revalidate every hour
   }
 }
