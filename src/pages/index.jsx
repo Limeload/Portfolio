@@ -209,27 +209,30 @@ function SystemDesignIcon(props) {
 const systemDesignProjects = [
   {
     id: '1',
-    title: 'Distributed URL Shortener',
-    description: 'Designing a scalable URL shortening service like bit.ly with high availability and low latency.',
-    technologies: ['Redis', 'PostgreSQL', 'Load Balancer', 'CDN'],
-    link: '#',
+    title: 'LLM Router',
+    description: 'Intelligent routing system for large language model requests, optimizing load distribution and inference latency across multiple LLM providers.',
+    technologies: ['LLM', 'Load Balancing', 'API Gateway', 'Routing'],
+    link: '/system-design/llm-router',
     status: 'Design',
+    image: '/images/system_design/llm_router.png',
   },
   {
     id: '2',
-    title: 'Real-time Chat System',
-    description: 'Architecting a real-time messaging platform supporting millions of concurrent users.',
-    technologies: ['WebSocket', 'Message Queue', 'Microservices', 'Caching'],
-    link: '#',
+    title: 'Scalable LLM Architecture',
+    description: 'Designing a scalable infrastructure for serving large language models with high availability, low latency, and efficient resource utilization.',
+    technologies: ['Distributed Systems', 'GPU Orchestration', 'Caching', 'Auto-scaling'],
+    link: '/system-design/scalable-llm',
     status: 'Design',
+    image: '/images/system_design/scalable_llm.png',
   },
   {
     id: '3',
-    title: 'E-commerce Platform',
-    description: 'Designing a scalable e-commerce system handling high traffic and transaction volumes.',
-    technologies: ['Microservices', 'Event Sourcing', 'API Gateway', 'Database Sharding'],
-    link: '#',
+    title: 'Social Engine',
+    description: 'Building a real-time social networking engine supporting feed generation, notifications, and user interactions at scale.',
+    technologies: ['Real-time Updates', 'Graph Database', 'Message Queue', 'Caching'],
+    link: '/system-design/social-engine',
     status: 'Design',
+    image: '/images/system_design/socialengine.png',
   },
 ]
 
@@ -347,7 +350,7 @@ function GitHubContributions({ username = 'Limeload', certifications = [] }) {
             <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4">
               Professional certifications and credentials validating my expertise in various technologies and domains.
             </p>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {(showAllCertifications ? certifications : certifications.slice(0, 2)).map((cert, index) => (
               <a
@@ -380,9 +383,9 @@ function GitHubContributions({ username = 'Limeload', certifications = [] }) {
                   )}
                   {cert.issuedDate && (
                     <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-1">
-                      Issued {new Date(cert.issuedDate).toLocaleDateString('en-US', { 
-                        year: 'numeric', 
-                        month: 'long' 
+                      Issued {new Date(cert.issuedDate).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'long'
                       })}
                     </p>
                   )}
@@ -418,7 +421,7 @@ function GitHubContributions({ username = 'Limeload', certifications = [] }) {
           <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4">
             Architectural solutions and scalable system designs for high-traffic applications.
           </p>
-          
+
           {systemDesignProjects.length > 0 ? (
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -426,8 +429,6 @@ function GitHubContributions({ username = 'Limeload', certifications = [] }) {
                   <a
                     key={project.id}
                     href={project.link}
-                    target={project.link !== '#' ? '_blank' : undefined}
-                    rel={project.link !== '#' ? 'noopener noreferrer' : undefined}
                     className="group flex flex-col gap-3 p-4 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:border-teal-500/50 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 dark:hover:border-teal-500/30 transition-all duration-200"
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -440,11 +441,11 @@ function GitHubContributions({ username = 'Limeload', certifications = [] }) {
                         </span>
                       )}
                     </div>
-                    
+
                     <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                       {project.description}
                     </p>
-                    
+
                     {project.technologies && project.technologies.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 mt-1">
                         {project.technologies.map((tech, techIndex) => (
@@ -690,7 +691,7 @@ export default function Home({ certifications = [] }) {
 
 export async function getStaticProps() {
   const certifications = await getCredlyCertifications().catch(() => [])
-  
+
   return {
     props: {
       certifications,
