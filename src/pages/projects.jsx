@@ -4,135 +4,31 @@ import Head from 'next/head'
 import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
 import { getTagColor } from '@/lib/tags'
-import board from '@/images/logos/board.svg'
-import atm from '@/images/logos/atm.svg'
-import finance from '@/images/logos/finance.svg'
-import electric_car from '@/images/logos/electric_car.svg'
-import data from '@/images/logos/data.svg'
-import content from '@/images/logos/content.svg'
-import code from '@/images/logos/code.svg'
-import doctor from '@/images/logos/doctor.svg'
-import realestate from '@/images/logos/realestate.svg'
-import music from '@/images/logos/music.svg'
-import chatbot from '@/images/logos/chatbot.svg'
-import urban from '@/images/logos/urban.svg'
-import books from '@/images/logos/books.svg'
-import coffee from '@/images/logos/coffee.svg'
+import llm_router from '@/images/logos/llmrouter.png'
+import recommendation_engine from '@/images/logos/xsystem.png'
 
 const projects = [
 
   {
-    name: 'ATM Interface',
+    name: 'LLM Router',
     description:
-      'This project aims to develop a full-stack Java and React application for an ATM interface',
-    link: { href: 'https://github.com/Limeload/ATMInterface', label: 'github.com' },
-    logo: atm,
-    tags: ['Java', 'React', 'Full-stack', 'Banking'],
+      'A sophisticated LLM routing system that intelligently routes prompts to the most appropriate AI models based on cost, latency, quality, and other factors.',
+    github: 'https://github.com/manikonda-rao/LLM_router',
+    demo: 'https://llm-router-dusky.vercel.app/',
+    logo: llm_router,
+    tags: ['PostgreSQL', 'Redis', 'TypeScript', 'Express.js', 'OpenAI API', 'LangChain.js'],
+    category: 'full-stack',
   },
   {
-    name: 'SpendWise',
-    description:
-      'Spendwise: Your smart companion for budget management and financial wellness.',
-    link: { href: 'https://github.com/Limeload/SpendWise', label: 'github.com' },
-    logo: finance,
-    tags: ['Finance', 'Budget Management', 'React', 'Web App'],
-  },
-  {
-    name: 'EV Charging app',
-    description:
-      'ChargeUp: Your go-to app for seamless EV charging experiences.',
-    link: { href: '#', label: 'github.com' },
-    logo: electric_car,
-    tags: ['React', 'Mobile', 'EV', 'Sustainability'],
-  },
-  {
-    name: 'Collab-Sketch',
-    description:
-      'Collab-Sketch a real-time collaborative whiteboard application. Users can draw, add text, and insert images on a shared canvas in real-time. ',
-    link: { href: 'https://github.com/Limeload/collaboration-sketch', label: 'github.com' },
-    logo: board,
-    tags: ['Real-time', 'Collaboration', 'WebSocket', 'React'],
-  },
-  {
-    name: 'DataSpark',
-    description:
-      'DataSpark delivers intuitive and insightful data visualizations, empowering users to explore and understand their data like never before.',
-    link: { href: 'https://github.com/Limeload/DataSpark', label: 'github.com' },
-    logo: data,
-    tags: ['Data Visualization', 'Analytics', 'Dashboard', 'React'],
-  },
-  {
-    name: 'Recfluence',
-    description:
-      'Recfluence crafts a sophisticated content recommendation engine, providing users with personalized suggestions tailored to their interests and preferences.',
-    link: { href: 'https://github.com/Limeload/recfluence', label: 'github.com' },
-    logo: content,
-    tags: ['Recommendation Engine', 'Machine Learning', 'Content', 'AI'],
-  },
-  {
-    name: 'Code-Bites',
-    description:
-      'CodeBites is a web application that allows developers to manage and organize their code snippets efficiently.',
-    link: { href: 'https://github.com/Limeload/CodeBites', label: 'github.com' },
-    logo: code,
-    tags: ['Developer Tools', 'Code Management', 'React', 'Productivity'],
-  },
-  {
-    name: 'Doc-It-Right',
-    description:
-      'A clinical application streamlining documentation processes for healthcare professionals.',
-    link: { href: 'https://github.com/Limeload/Doc-It-Right', label: 'github.com' },
-    logo: doctor,
-    tags: ['Healthcare', 'Clinical', 'Documentation', 'Medical'],
-  },
-  {
-    name: 'RealtyFlow',
-    description:
-      'RealtyFlow is a real estate management system built to help agents and brokers manage their listings, clients, and transactions in a more efficient way.',
-    link: { href: 'https://github.com/Limeload/RealtyFlow', label: 'github.com' },
-    logo: realestate,
-    tags: ['Real Estate', 'Management System', 'CRM', 'React'],
-  },
-  {
-    name: 'Rhythmiq',
-    description:
-      'Rhythmiq is a music app built with the Spotify API and React. With Rhythmiq, users can listen to their favorite songs, discover new music, and create custom playlists.',
-    link: { href: 'https://github.com/Limeload/Rhythmiq', label: 'github.com' },
-    logo: music,
-    tags: ['Music', 'Spotify API', 'React', 'Entertainment'],
-  },
-  {
-    name: 'JesterBot',
-    description:
-      'JesterBot is a simple chatbot that loves to tell jokes and make people laugh. It was built using Python and the ChatterBot library.',
-    link: { href: 'https://github.com/Limeload/JesterBot', label: 'github.com' },
-    logo: chatbot,
-    tags: ['Python', 'Chatbot', 'AI', 'NLP'],
-  },
-  {
-    name: 'UrbanEyes',
-    description:
-      'UrbanEyes is designed to help cities and communities become more efficient, sustainable, and livable.',
-    link: { href: 'https://github.com/Limeload/UrbanEyes', label: 'github.com' },
-    logo: urban,
-    tags: ['Smart City', 'Sustainability', 'Urban Planning', 'IoT'],
-  },
-  {
-    name: 'Ink and Paper',
-    description:
-      'A dynamic book store application, blending Ruby and React to provide a seamless browsing and purchasing experience for book lovers',
-    link: { href: 'https://github.com/Limeload/InkandPaper', label: 'github.com' },
-    logo: books,
-    tags: ['E-commerce', 'Ruby', 'React', 'Books'],
-  },
-  {
-    name: 'Pick me up in a cup',
-    description:
-      'A sleek barista application developed with React.js, enhancing efficiency and customer service in coffee shops.',
-    link: { href: 'https://github.com/Limeload/PickMeUpInACup', label: 'github.com' },
-    logo: coffee,
-    tags: ['React', 'Service', 'POS', 'Retail'],
-  },
+    name: 'X Recommendation Engine',
+    description: 'An AI-powered recommendation engine that provides personalized content suggestions based on user behavior and preferences, enhancing user engagement and satisfaction.',
+    github: 'https://github.com/Limeload/x-recommendation-engine',
+    demo: '#',
+    logo: recommendation_engine,
+    tags: ['Python', 'FastAPI', 'TypeScript', 'Next.js', 'Redis', 'PostgreSQL', 'Vector Databases', 'LLM APIs'],
+    category: 'ai/ml',
+  }
+
 ]
 
 function LinkIcon(props) {
@@ -146,17 +42,34 @@ function LinkIcon(props) {
   )
 }
 
+const categories = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'full-stack', label: 'Full-Stack' },
+  { id: 'frontend', label: 'Frontend' },
+  { id: 'backend', label: 'Backend' },
+  { id: 'ai/ml', label: 'AI/ML' },
+]
+
 export default function Projects() {
   const [searchQuery, setSearchQuery] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState('all')
 
-  // Filter projects based on search query
+  // Filter projects based on search query and category
   const filteredProjects = useMemo(() => {
+    let filtered = projects
+
+    // Filter by category
+    if (selectedCategory !== 'all') {
+      filtered = filtered.filter((project) => project.category === selectedCategory)
+    }
+
+    // Filter by search query
     if (!searchQuery.trim()) {
-      return projects
+      return filtered
     }
 
     const query = searchQuery.toLowerCase().trim()
-    return projects.filter((project) => {
+    return filtered.filter((project) => {
       // Search in name
       const nameMatch = project.name?.toLowerCase().includes(query)
 
@@ -170,7 +83,7 @@ export default function Projects() {
 
       return nameMatch || descriptionMatch || tagsMatch
     })
-  }, [searchQuery])
+  }, [searchQuery, selectedCategory])
 
   return (
     <>
@@ -185,9 +98,26 @@ export default function Projects() {
         title="Projects"
         intro="A curated selection of my software engineering projects showcasing full-stack development, innovative solutions, and real-world applications. Each project represents a unique challenge solved through thoughtful design and clean code. Many projects are open-source and available on GitHub for exploration and collaboration."
       >
-        <div className="md:border-l md:border-zinc-100 md:pl-6 md:dark:border-zinc-700/40">
+        <div className="space-y-8">
+          {/* Category Filter */}
+          <div className="flex flex-wrap gap-3">
+            {categories.map((category) => (
+              <button
+                key={category.id}
+                onClick={() => setSelectedCategory(category.id)}
+                className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+                  selectedCategory === category.id
+                    ? 'bg-teal-500 text-white'
+                    : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700'
+                }`}
+              >
+                {category.label}
+              </button>
+            ))}
+          </div>
+
           {/* Search Input */}
-          <div className="mb-8">
+          <div>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <svg
@@ -219,52 +149,94 @@ export default function Projects() {
             )}
           </div>
 
-          {/* Projects Grid */}
+          {/* Projects Grid - Single Column */}
           {filteredProjects.length > 0 ? (
-            <ul
-              role="list"
-              className="grid grid-cols-1 gap-x-12 gap-y-16 sm:grid-cols-2 lg:grid-cols-3"
-            >
+            <div className="space-y-6">
               {filteredProjects.map((project) => (
-                <Card as="li" key={project.name}>
-                  <div className="relative z-10 flex h-40 w-40 items-center justify-center rounded-full bg-white shadow-md shadow-zinc-800/5 ring-1 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
+                <div
+                  key={project.name}
+                  className="group relative overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 shadow-lg hover:shadow-xl transition-shadow duration-300 border-2 border-zinc-300 dark:border-zinc-700 flex h-96"
+                >
+                  {/* Image Container - Left Side - Full Height */}
+                  <div className="w-1/2 bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-800 dark:to-zinc-900 flex items-center justify-center overflow-hidden">
                     <Image
                       src={project.logo}
-                      alt=""
-                      className="h-15 w-15"
+                      alt={project.name}
+                      width={400}
+                      height={400}
+                      className="w-full h-full object-contain p-4"
                       unoptimized
                     />
                   </div>
-                  <h2 className="mt-6 text-base font-semibold text-zinc-800 dark:text-zinc-100">
-                    <Card.Link href={project.link.href}>{project.name}</Card.Link>
-                  </h2>
-                  <Card.Description>{project.description}</Card.Description>
-                  {project.tags && project.tags.length > 0 && (
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {project.tags.map((tag) => {
-                        const colorClasses = getTagColor(tag)
-                        return (
-                          <span
-                            key={tag}
-                            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${colorClasses.bg} ${colorClasses.text} ${colorClasses.darkBg} ${colorClasses.darkText}`}
-                          >
-                            {tag}
-                          </span>
-                        )
-                      })}
+
+                  {/* Content Container - Right Side */}
+                  <div className="w-1/2 p-8 flex flex-col justify-between space-y-4">
+                    {/* Project Name */}
+                    <div>
+                      <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+                        {project.name}
+                      </h2>
+
+                      {/* Description */}
+                      <p className="mt-2 text-base text-zinc-600 dark:text-zinc-400 line-clamp-3">
+                        {project.description}
+                      </p>
                     </div>
-                  )}
-                  <p className="relative z-10 mt-6 flex text-sm font-medium text-zinc-400 transition group-hover:text-teal-500 dark:text-zinc-200">
-                    <LinkIcon className="h-6 w-6 flex-none" />
-                    <span className="ml-2">{project.link.label}</span>
-                  </p>
-                </Card>
+
+                    {/* Tags */}
+                    {project.tags && project.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-2">
+                        {project.tags.map((tag) => {
+                          const colorClasses = getTagColor(tag)
+                          return (
+                            <span
+                              key={tag}
+                              className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${colorClasses.bg} ${colorClasses.text} ${colorClasses.darkBg} ${colorClasses.darkText}`}
+                            >
+                              {tag}
+                            </span>
+                          )
+                        })}
+                      </div>
+                    )}
+
+                    {/* Links */}
+                    <div className="flex gap-3 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+                      {project.github && project.github !== '#' && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-teal-50 dark:bg-teal-900/20 text-teal-600 dark:text-teal-400 hover:bg-teal-100 dark:hover:bg-teal-900/40 transition-colors font-medium text-sm"
+                        >
+                          <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                          </svg>
+                          GitHub
+                        </a>
+                      )}
+                      {project.demo && project.demo !== '#' && (
+                        <a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-colors font-medium text-sm"
+                        >
+                          <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                          </svg>
+                          Demo
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
               ))}
-            </ul>
+            </div>
           ) : (
             <div className="my-12 text-center py-12">
               <p className="text-zinc-500 dark:text-zinc-400">
-                No projects found matching "{searchQuery}". Try a different search term.
+                No projects found matching your filters. Try a different search term or category.
               </p>
             </div>
           )}
