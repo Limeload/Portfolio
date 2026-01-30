@@ -23,7 +23,7 @@ const projects = [
     name: 'X Recommendation Engine',
     description: 'An AI-powered recommendation engine that provides personalized content suggestions based on user behavior and preferences, enhancing user engagement and satisfaction.',
     github: 'https://github.com/Limeload/x-recommendation-engine',
-    demo: '#',
+    demo: 'https://x-recommendation-engine-olive.vercel.app/',
     logo: recommendation_engine,
     tags: ['Python', 'FastAPI', 'TypeScript', 'Next.js', 'Redis', 'PostgreSQL', 'Vector Databases', 'LLM APIs'],
     category: 'ai/ml',
