@@ -1,90 +1,92 @@
-# Next + Netlify Starter
+# Manikonda Shraddha Rao — Portfolio
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/46648482-644c-4c80-bafb-872057e51b6b/deploy-status)](https://app.netlify.com/sites/next-dev-starter/deploys)
+Production-ready personal portfolio for a Full-Stack AI/ML engineer. Built with **Next.js 14 App Router + TypeScript + Tailwind CSS + Framer Motion**.
 
-This is a [Next.js](https://nextjs.org/) v14 project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) and set up to be instantly deployed to [Netlify](https://url.netlify.com/SyTBPVamO)!
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Limeload/portfolio)
 
-This project is a very minimal starter that includes 2 sample components, a global stylesheet, a `netlify.toml` for deployment, and a `jsconfig.json` for setting up absolute imports and aliases. With Netlify, you'll have access to features like Preview Mode, server-side rendering/incremental static regeneration via Netlify Functions, and internationalized routing on deploy automatically.
+---
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/netlify-templates/next-netlify-starter&utm_source=github&utm_medium=nextstarter-cs&utm_campaign=devex-cs)
-
-(If you click this button, it will create a new repo for you that looks exactly like this one, and sets that repo up immediately for deployment on Netlify)
-
-## Table of Contents:
-
-- [Getting Started](#getting-started)
-- [Installation options](#installation-options)
-- [Testing](#testing)
-  - [Included Default Testing](#included-default-testing)
-  - [Removing Renovate](#removing-renovate)
-  - [Removing Cypress](#removing-cypress)
-
-## Getting Started
-
-First, run the development server:
+## Quick Start
 
 ```bash
-npm run dev
-# or
-yarn dev
+# Requires Node 20+
+nvm use 20       # or: node --version (must be >=20)
+
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+## Where to edit content
 
-### Installation options
+All content lives in typed files under `src/data/`. You never need to touch components.
 
-**Option one:** One-click deploy
+| File | What it controls |
+|------|-----------------|
+| `src/data/experience.ts` | Work experience timeline entries |
+| `src/data/projects.ts` | Project cards, bullets, lessons learned |
+| `src/data/skills.ts` | Skill groups, certifications, education |
+| `src/data/publications.ts` | Research publications |
+| `src/data/videos.ts` | YouTube video IDs and metadata |
+| `src/data/agentSessions.ts` | Agent coding session cards |
+| `src/data/awards.ts` | Certifications, hackathons, recognitions |
+| `src/data/tweets.ts` | Static fallback tweets + X handle |
+| `src/data/hobbies.ts` | Beyond the Keyboard hobby cards |
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/netlify-templates/next-netlify-starter&utm_source=github&utm_medium=nextstarter-cs&utm_campaign=devex-cs)
+---
 
-**Option two:** Manual clone
+## How to add your resume PDF
 
-1. Clone this repo: `git clone https://github.com/netlify-templates/next-netlify-starter.git`
-2. Navigate to the directory and run `npm install`
-3. Run `npm run dev`
-4. Make your changes
-5. Connect to [Netlify](https://url.netlify.com/Bk4UicocL) manually (the `netlify.toml` file is the one you'll need to make sure stays intact to make sure the export is done and pointed to the right stuff)
+1. Drop your PDF at `public/resume.pdf`.
+2. The PDF viewer and download button pick it up automatically — no code changes needed.
 
-## Testing
+---
 
-### Included Default Testing
+## Environment variables
 
-We’ve included some tooling that helps us maintain these templates. This template currently uses:
+Create `.env.local` at the root:
 
-- [Renovate](https://www.mend.io/free-developer-tools/renovate/) - to regularly update our dependencies
-- [Cypress](https://www.cypress.io/) - to run tests against how the template runs in the browser
-- [Cypress Netlify Build Plugin](https://github.com/cypress-io/netlify-plugin-cypress) - to run our tests during our build process
+```env
+# Required for production (used to build Medium/API URLs)
+NEXT_PUBLIC_BASE_URL=https://your-domain.vercel.app
 
-If your team is not interested in this tooling, you can remove them with ease!
-
-### Removing Renovate
-
-In order to keep our project up-to-date with dependencies we use a tool called [Renovate](https://github.com/marketplace/renovate). If you’re not interested in this tooling, delete the `renovate.json` file and commit that onto your main branch.
-
-### Removing Cypress
-
-For our testing, we use [Cypress](https://www.cypress.io/) for end-to-end testing. This makes sure that we can validate that our templates are rendering and displaying as we’d expect. By default, we have Cypress not generate deploy links if our tests don’t pass. If you’d like to keep Cypress and still generate the deploy links, go into your `netlify.toml` and delete the plugin configuration lines:
-
-```diff
-[[plugins]]
-  package = "netlify-plugin-cypress"
--  [plugins.inputs.postBuild]
--    enable = true
--
--  [plugins.inputs]
--    enable = false
+# Optional — increases GitHub API rate limit from 60 to 5000 req/hour
+GITHUB_TOKEN=ghp_your_token_here
 ```
 
-If you’d like to remove the `netlify-plugin-cypress` build plugin entirely, you’d need to delete the entire block above instead. And then make sure sure to remove the package from the dependencies using:
+Update the Formspree ID in `src/components/Contact.tsx` (search for `FORMSPREE_ID`).
 
-```bash
-npm uninstall -D netlify-plugin-cypress
-```
+---
 
-And lastly if you’d like to remove Cypress entirely, delete the entire `cypress` folder and the `cypress.config.ts` file. Then remove the dependency using:
+## One-click Vercel deploy
 
-```bash
-npm uninstall -S cypress
-```
+1. Push this repo to GitHub.
+2. Go to [vercel.com/new](https://vercel.com/new) and import the repo.
+3. Add environment variables in the Vercel dashboard.
+4. Deploy — Vercel auto-detects Next.js.
+
+---
+
+## Sections map
+
+| # | Section | Component | Data file |
+|---|---------|-----------|-----------|
+| 1 | Hero | `Hero.tsx` | hardcoded in component |
+| 2 | Resume | `Resume.tsx` | `skills.ts` + `public/resume.pdf` |
+| 3 | Experience | `Experience.tsx` | `experience.ts` |
+| 4 | Projects | `Projects.tsx` | `projects.ts` |
+| 5 | Blog & Publications | `Blog.tsx` | Medium RSS + `publications.ts` |
+| 6 | GitHub Activity | `GitHubActivity.tsx` | GitHub REST API |
+| 7 | YouTube Videos | `Videos.tsx` | `videos.ts` |
+| 8 | Agent Sessions | `AgentSessions.tsx` | `agentSessions.ts` |
+| 9 | Beyond the Keyboard | `BeyondKeyboard.tsx` | `hobbies.ts` |
+| 10 | Awards | `Awards.tsx` | `awards.ts` |
+| 11 | X Feed | `XFeed.tsx` | `tweets.ts` |
+| 12 | Contact + Footer | `Contact.tsx` | hardcoded |
+
+---
+
+## Tech stack
+
+Next.js 14 · TypeScript · Tailwind CSS · Framer Motion · Lucide React · react-github-calendar · Formspree · Inter + JetBrains Mono · Vercel

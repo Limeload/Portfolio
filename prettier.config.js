@@ -1,5 +1,8 @@
+/** @type {import('prettier').Config} */
 module.exports = {
-  singleQuote: true,
-  semi: false,
-  plugins: [require('prettier-plugin-tailwindcss')],
-}
+  singleQuote: false,
+  semi: true,
+  trailingComma: "es5",
+  printWidth: 100,
+  tabWidth: 2,
+};
