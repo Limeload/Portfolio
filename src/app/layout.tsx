@@ -23,16 +23,8 @@ export const metadata: Metadata = {
   description:
     "Full-stack AI/ML engineer building end-to-end intelligent systems — ML pipelines, LLM integrations (GPT-4o, Gemini, Llama), and production web apps with FastAPI, Next.js, Docker.",
   keywords: [
-    "AI/ML Engineer",
-    "Full-Stack Engineer",
-    "LLM",
-    "GPT-4o",
-    "FastAPI",
-    "Next.js",
-    "Machine Learning",
-    "Python",
-    "TypeScript",
-    "Chicago",
+    "AI/ML Engineer", "Full-Stack Engineer", "LLM", "GPT-4o",
+    "FastAPI", "Next.js", "Machine Learning", "Python", "TypeScript", "Chicago",
   ],
   authors: [{ name: "Manikonda Shraddha Rao" }],
   creator: "Manikonda Shraddha Rao",
@@ -42,8 +34,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://manikonda-shraddha-rao.vercel.app",
     title: "Manikonda Shraddha Rao — Full-Stack AI/ML Engineer",
-    description:
-      "Building end-to-end intelligent systems — from ML pipelines and LLM integrations to production web apps.",
+    description: "Building end-to-end intelligent systems — from ML pipelines and LLM integrations to production web apps.",
     siteName: "Shraddha Rao Portfolio",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Shraddha Rao Portfolio" }],
   },

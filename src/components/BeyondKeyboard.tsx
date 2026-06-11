@@ -2,21 +2,21 @@
 
 import { motion } from "framer-motion";
 import { Plane, BookOpen, Dumbbell, Paintbrush, HandHeart } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { SectionWrapper } from "./SectionWrapper";
 import { hobbies } from "@/data/hobbies";
-import type { LucideIcon } from "lucide-react";
 
 const HOBBY_ICONS: Record<string, LucideIcon> = {
-  travel:      Plane,
-  reading:     BookOpen,
-  fitness:     Dumbbell,
-  art:         Paintbrush,
+  travel: Plane,
+  reading: BookOpen,
+  fitness: Dumbbell,
+  art: Paintbrush,
   volunteering: HandHeart,
 };
 
 export function BeyondKeyboard() {
   return (
-    <SectionWrapper id="beyond">
+    <SectionWrapper id="beyond" tinted index={8}>
       <div className="section-divider" />
       <h2 className="section-heading mb-2">Beyond the Keyboard</h2>
       <p className="section-sub mb-12">
@@ -25,7 +25,7 @@ export function BeyondKeyboard() {
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
         {hobbies.map((hobby, i) => {
-          const Icon = HOBBY_ICONS[hobby.id] ?? BookOpen;
+          const Icon = HOBBY_ICONS[hobby.id] ?? Plane;
           return (
             <motion.div
               key={hobby.id}

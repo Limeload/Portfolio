@@ -47,8 +47,8 @@ function StaticTweetCard({ tweet }: { tweet: (typeof tweets)[number] }) {
       className="fig-panel p-5 flex flex-col gap-3"
     >
       <div className="flex items-center gap-2">
-        <div className="w-8 h-8 rounded-full bg-[var(--accent-t)] flex items-center justify-center">
-          <MessageSquare size={14} style={{ color: "var(--accent)" }} />
+        <div className="w-8 h-8 rounded-full bg-[var(--fig-purple-t)] flex items-center justify-center">
+          <MessageSquare size={14} style={{ color: "var(--fig-purple)" }} />
         </div>
         <div>
           <p className="font-semibold text-sm text-[var(--fg)]">Shraddha Rao</p>
@@ -83,7 +83,7 @@ function StaticTweetCard({ tweet }: { tweet: (typeof tweets)[number] }) {
 
 export function XFeed() {
   return (
-    <SectionWrapper id="twitter">
+    <SectionWrapper id="twitter" tinted index={10}>
       <div className="section-divider" />
       <h2 className="section-heading mb-2">X / Twitter</h2>
       <p className="section-sub mb-8">
@@ -92,7 +92,7 @@ export function XFeed() {
           href={`https://twitter.com/${xHandle.replace("@", "")}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:underline font-mono" style={{ color: "var(--accent)" }}
+          className="hover:underline font-mono" style={{ color: "var(--fig-purple)" }}
         >
           {xHandle}
         </a>

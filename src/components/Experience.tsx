@@ -7,7 +7,7 @@ import { experience } from "@/data/experience";
 
 export function Experience() {
   return (
-    <SectionWrapper id="experience">
+    <SectionWrapper id="experience" tinted index={2}>
       <div className="section-divider" />
       <h2 className="section-heading mb-2">Work Experience</h2>
       <p className="section-sub mb-16">Where I&apos;ve shipped things that mattered.</p>
@@ -16,7 +16,7 @@ export function Experience() {
         {/* Vertical line */}
         <div
           className="absolute left-6 top-0 bottom-0 w-px hidden sm:block"
-          style={{ background: `linear-gradient(to bottom, var(--accent), var(--border), transparent)` }}
+          style={{ background: `linear-gradient(to bottom, var(--fig-purple), var(--border), transparent)` }}
           aria-hidden="true"
         />
 
@@ -33,10 +33,10 @@ export function Experience() {
               {/* Timeline dot */}
               <div
                 className="hidden sm:flex absolute left-0 top-1 w-12 h-12 rounded-xl items-center justify-center"
-                style={{ background: "var(--accent-t)", border: "1px solid var(--accent)", opacity: 0.8 }}
+                style={{ background: "var(--fig-purple-t)", border: "1px solid var(--fig-purple)", opacity: 0.8 }}
                 aria-hidden="true"
               >
-                <Briefcase size={18} style={{ color: "var(--accent)" }} />
+                <Briefcase size={18} style={{ color: "var(--fig-purple)" }} />
               </div>
 
               {/* Card */}
@@ -44,7 +44,7 @@ export function Experience() {
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
                   <div>
                     <h3 className="text-lg font-bold text-[var(--fg)]">{item.role}</h3>
-                    <p className="font-semibold text-sm mt-0.5" style={{ color: "var(--accent)" }}>
+                    <p className="font-semibold text-sm mt-0.5" style={{ color: "var(--fig-purple)" }}>
                       {item.company}
                       {item.companyUrl && (
                         <a
@@ -74,7 +74,7 @@ export function Experience() {
                 <ul className="space-y-2.5 mb-5">
                   {item.description.map((bullet, j) => (
                     <li key={j} className="flex gap-3 text-sm text-[var(--fg-2)] leading-relaxed">
-                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--accent)", opacity: 0.6 }} aria-hidden="true" />
+                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--fig-purple)", opacity: 0.6 }} aria-hidden="true" />
                       {bullet}
                     </li>
                   ))}

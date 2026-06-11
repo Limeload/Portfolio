@@ -54,28 +54,28 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
         <div className="mb-6">
           <h4 className="font-semibold text-sm text-[var(--fg)] mb-3 flex items-center gap-2">
-            <ChevronRight size={14} style={{ color: "var(--accent)" }} />
+            <ChevronRight size={14} style={{ color: "var(--fig-purple)" }} />
             Key Features
           </h4>
           <ul className="space-y-2">
             {project.bullets.map((b, i) => (
               <li key={i} className="flex gap-3 text-sm text-[var(--fg-2)] leading-relaxed">
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--accent)", opacity: 0.6 }} />
+                <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--fig-purple)", opacity: 0.6 }} />
                 {b}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="mb-6 p-4 rounded-lg" style={{ background: "var(--accent-t)", border: "1px solid var(--accent)" }}>
-          <h4 className="font-semibold text-sm mb-3 flex items-center gap-2" style={{ color: "var(--accent)" }}>
+        <div className="mb-6 p-4 rounded-lg" style={{ background: "var(--fig-purple-t)", border: "1px solid var(--fig-purple)" }}>
+          <h4 className="font-semibold text-sm mb-3 flex items-center gap-2" style={{ color: "var(--fig-purple)" }}>
             <Lightbulb size={14} />
             Lessons Learned
           </h4>
           <ul className="space-y-2">
             {project.lessonsLearned.map((lesson, i) => (
               <li key={i} className="flex gap-3 text-sm text-[var(--fg-2)] leading-relaxed">
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--accent)", opacity: 0.4 }} />
+                <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--fig-purple)", opacity: 0.4 }} />
                 {lesson}
               </li>
             ))}
@@ -132,7 +132,7 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
     >
       <div className="relative h-44 overflow-hidden canvas-bg" style={{ background: "var(--bg-3)" }}>
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="font-mono text-xs" style={{ color: "var(--accent)", opacity: 0.5 }}>{project.title}</span>
+          <span className="font-mono text-xs" style={{ color: "var(--fig-purple)", opacity: 0.5 }}>{project.title}</span>
         </div>
         <div className="absolute top-3 left-3 flex gap-1.5">
           {project.category.map((cat) => (
@@ -167,7 +167,7 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="text-[var(--fg-3)] transition-colors hover:text-[var(--accent)]"
+              className="text-[var(--fg-3)] transition-colors hover:text-[var(--fig-purple)]"
               aria-label="GitHub repository"
             >
               <Code2 size={15} />
@@ -179,7 +179,7 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="text-[var(--fg-3)] transition-colors hover:text-[var(--accent)]"
+              className="text-[var(--fg-3)] transition-colors hover:text-[var(--fig-purple)]"
               aria-label="Live demo"
             >
               <ExternalLink size={15} />
@@ -187,7 +187,7 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
           )}
           <button
             className="ml-auto text-xs font-mono hover:underline"
-            style={{ color: "var(--accent)" }}
+            style={{ color: "var(--fig-purple)" }}
             tabIndex={-1}
           >
             Details &rarr;
@@ -209,7 +209,7 @@ export function Projects() {
 
   return (
     <>
-      <SectionWrapper id="projects">
+      <SectionWrapper id="projects" index={3}>
         <div className="section-divider" />
         <h2 className="section-heading mb-2">Projects</h2>
         <p className="section-sub mb-10">End-to-end systems, shipped and documented.</p>
@@ -230,7 +230,7 @@ export function Projects() {
                   ? "text-white"
                   : "text-[var(--fg-2)] hover:text-[var(--fg)] border border-[var(--border)] bg-[var(--bg-3)]"
               }`}
-              style={activeFilter === f ? { background: "var(--accent)" } : {}}
+              style={activeFilter === f ? { background: "var(--fig-purple)" } : {}}
             >
               {f}
             </button>

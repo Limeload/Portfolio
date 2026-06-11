@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, Layers } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { LinkedInIcon } from "./icons/LinkedInIcon";
 
 const NAV_LINKS = [
   { label: "Resume",     href: "#resume" },
@@ -52,7 +53,7 @@ export function Nav() {
           {/* Figma-style app icon */}
           <span className="
             w-6 h-6 rounded flex items-center justify-center text-white text-[11px] font-bold
-            bg-[var(--accent)] group-hover:opacity-90 transition-opacity
+            bg-[var(--colors-primary)] group-hover:opacity-90 transition-opacity
           ">
             S
           </span>
@@ -93,7 +94,7 @@ export function Nav() {
             href="mailto:raoshraddham@gmail.com"
             className="hidden sm:flex btn-primary text-[12px] gap-1.5 py-[5px]"
           >
-            <Layers size={12} />
+            <LinkedInIcon size={12} />
             Hire me
           </a>
           <button

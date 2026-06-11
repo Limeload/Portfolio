@@ -25,7 +25,7 @@ function VideoCard({ video }: { video: (typeof videos)[number] }) {
             aria-label={`Play: ${video.title}`}
           >
             <div className="relative">
-              <div className="w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-colors" style={{ background: "var(--accent)" }}>
+              <div className="w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-colors" style={{ background: "var(--fig-purple)" }}>
                 <Play size={22} className="text-white ml-0.5" fill="white" />
               </div>
             </div>
@@ -71,7 +71,7 @@ function VideoCard({ video }: { video: (typeof videos)[number] }) {
 
 export function Videos() {
   return (
-    <SectionWrapper id="videos">
+    <SectionWrapper id="videos" tinted index={6}>
       <div className="section-divider" />
       <h2 className="section-heading mb-2">Talks & Videos</h2>
       <p className="section-sub mb-12">Walkthroughs, talks, and technical deep-dives.</p>

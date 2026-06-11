@@ -59,7 +59,7 @@ export function Contact() {
 
   return (
     <>
-      <SectionWrapper id="contact">
+      <SectionWrapper id="contact" index={11}>
         <div className="section-divider" />
         <h2 className="section-heading mb-2">Let&apos;s Talk</h2>
         <p className="section-sub mb-16">
@@ -76,16 +76,16 @@ export function Contact() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-4 p-3.5 rounded-xl border border-[var(--border)] hover:border-[var(--accent)]/50 bg-[var(--bg-2)] hover:bg-[var(--accent-t)] transition-all group"
+                    className="flex items-center gap-4 p-3.5 rounded-xl border border-[var(--border)] hover:border-[var(--fig-purple)]/50 bg-[var(--bg-2)] hover:bg-[var(--fig-purple-t)] transition-all group"
                   >
-                    <div className="w-9 h-9 rounded-lg bg-[var(--accent-t)] flex items-center justify-center group-hover:bg-[var(--accent-t)] transition-colors">
-                      <Icon size={16} className="text-[var(--accent)]" />
+                    <div className="w-9 h-9 rounded-lg bg-[var(--fig-purple-t)] flex items-center justify-center group-hover:bg-[var(--fig-purple-t)] transition-colors">
+                      <Icon size={16} className="text-[var(--fig-purple)]" />
                     </div>
                     <div className="flex-1">
                       <p className="text-sm font-semibold text-[var(--fg)]">{label}</p>
                       <p className="text-xs text-[var(--fg-2)] font-mono">{handle}</p>
                     </div>
-                    <ExternalLink size={13} className="text-[var(--fg-2)] group-hover:text-[var(--accent)] transition-colors" />
+                    <ExternalLink size={13} className="text-[var(--fg-2)] group-hover:text-[var(--fig-purple)] transition-colors" />
                   </a>
                 </li>
               ))}
@@ -95,7 +95,7 @@ export function Contact() {
               <p className="text-sm text-[var(--fg-2)] mb-2">Direct contact</p>
               <a
                 href="mailto:raoshraddham@gmail.com"
-                className="text-[var(--accent)] font-mono text-sm hover:underline flex items-center gap-2"
+                className="text-[var(--fig-purple)] font-mono text-sm hover:underline flex items-center gap-2"
               >
                 <Mail size={14} />
                 raoshraddham@gmail.com
@@ -135,7 +135,7 @@ export function Contact() {
                     onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                     placeholder="Your name"
                     className={`w-full px-4 py-2.5 rounded-lg text-sm bg-[var(--bg-2)] border transition-colors outline-none
-                      focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/30 placeholder:text-[var(--fg-2)]
+                      focus:border-[var(--fig-purple)] focus:ring-1 focus:ring-[var(--fig-purple)]/30 placeholder:text-[var(--fg-2)]
                       ${errors.name ? "border-red-500" : "border-[var(--border)]"}`}
                     aria-describedby={errors.name ? "name-error" : undefined}
                   />
@@ -155,7 +155,7 @@ export function Contact() {
                     onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                     placeholder="you@example.com"
                     className={`w-full px-4 py-2.5 rounded-lg text-sm bg-[var(--bg-2)] border transition-colors outline-none
-                      focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/30 placeholder:text-[var(--fg-2)]
+                      focus:border-[var(--fig-purple)] focus:ring-1 focus:ring-[var(--fig-purple)]/30 placeholder:text-[var(--fg-2)]
                       ${errors.email ? "border-red-500" : "border-[var(--border)]"}`}
                     aria-describedby={errors.email ? "email-error" : undefined}
                   />
@@ -175,7 +175,7 @@ export function Contact() {
                     onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                     placeholder="Tell me about the project, role, or idea..."
                     className={`w-full px-4 py-2.5 rounded-lg text-sm bg-[var(--bg-2)] border transition-colors outline-none resize-none
-                      focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/30 placeholder:text-[var(--fg-2)]
+                      focus:border-[var(--fig-purple)] focus:ring-1 focus:ring-[var(--fig-purple)]/30 placeholder:text-[var(--fg-2)]
                       ${errors.message ? "border-red-500" : "border-[var(--border)]"}`}
                     aria-describedby={errors.message ? "message-error" : undefined}
                   />

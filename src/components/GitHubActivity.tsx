@@ -29,17 +29,17 @@ interface GitHubActivityProps {
 }
 
 const LANGUAGE_COLORS: Record<string, string> = {
-  Python: "#3572A5",
-  TypeScript: "#2b7489",
-  JavaScript: "#f1e05a",
-  HTML: "#e34c26",
-  CSS: "#563d7c",
-  "Jupyter Notebook": "#DA5B0B",
+  Python: "#555555",
+  TypeScript: "#333333",
+  JavaScript: "#888888",
+  HTML: "#444444",
+  CSS: "#666666",
+  "Jupyter Notebook": "#777777",
 };
 
 export function GitHubActivity({ repos }: GitHubActivityProps) {
   return (
-    <SectionWrapper id="github">
+    <SectionWrapper id="github" index={5}>
       <div className="section-divider" />
       <h2 className="section-heading mb-2">GitHub Activity</h2>
       <p className="section-sub mb-12">
@@ -49,7 +49,7 @@ export function GitHubActivity({ repos }: GitHubActivityProps) {
           target="_blank"
           rel="noopener noreferrer"
           className="hover:underline"
-          style={{ color: "var(--accent)" }}
+          style={{ color: "var(--fig-purple)" }}
         >
           github.com/Limeload
         </a>
@@ -58,13 +58,13 @@ export function GitHubActivity({ repos }: GitHubActivityProps) {
       <div className="fig-panel p-6 mb-10 overflow-x-auto">
         <GitHubCalendar
           username="Limeload"
-          colorScheme="dark"
+          colorScheme="light"
           blockSize={12}
           blockMargin={4}
           fontSize={12}
           theme={{
-            dark: ["#2c2c2c", "#4c1d95", "#7c3aed", "#a259ff", "#c084fc"],
-            light: ["#ebebeb", "#ddd6fe", "#a78bfa", "#7c3aed", "#4c1d95"],
+            light: ["#e8e8e8", "#c0c0c0", "#909090", "#606060", "#1a1a1a"],
+            dark:  ["#e8e8e8", "#c0c0c0", "#909090", "#606060", "#1a1a1a"],
           }}
         />
       </div>
@@ -131,7 +131,7 @@ export function GitHubActivity({ repos }: GitHubActivityProps) {
               target="_blank"
               rel="noopener noreferrer"
               className="hover:underline"
-              style={{ color: "var(--accent)" }}
+              style={{ color: "var(--fig-purple)" }}
             >
               View on GitHub &rarr;
             </a>

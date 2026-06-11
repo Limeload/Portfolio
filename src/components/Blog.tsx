@@ -36,14 +36,14 @@ function PublicationCard({ pub }: { pub: (typeof publications)[number] }) {
             <span className="font-mono text-xs text-[var(--fg-muted)]">{pub.year}</span>
           </div>
           <h4 className="font-semibold text-sm text-[var(--fg)] leading-snug">{pub.title}</h4>
-          <p className="text-xs font-mono mt-1" style={{ color: "var(--accent)" }}>{pub.venue}</p>
+          <p className="text-xs font-mono mt-1" style={{ color: "var(--fig-purple)" }}>{pub.venue}</p>
         </div>
         {pub.link && (
           <a
             href={pub.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors"
+            className="shrink-0 text-[var(--fg-muted)] hover:text-violet-400 transition-colors"
             aria-label="View publication"
           >
             <ExternalLink size={14} />
@@ -55,7 +55,7 @@ function PublicationCard({ pub }: { pub: (typeof publications)[number] }) {
         <>
           <button
             onClick={() => setExpanded((v) => !v)}
-            className="mt-3 flex items-center gap-1 text-xs text-[var(--fg-2)] transition-colors font-mono hover:text-[var(--accent)]"
+            className="mt-3 flex items-center gap-1 text-xs text-[var(--fg-2)] transition-colors font-mono hover:text-[var(--fig-purple)]"
             aria-expanded={expanded}
           >
             {expanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
@@ -82,7 +82,7 @@ function PublicationCard({ pub }: { pub: (typeof publications)[number] }) {
 
 export function Blog({ posts }: BlogProps) {
   return (
-    <SectionWrapper id="blog">
+    <SectionWrapper id="blog" tinted index={4}>
       <div className="section-divider" />
       <h2 className="section-heading mb-2">Blog & Publications</h2>
       <p className="section-sub mb-16">Writing on ML systems, LLMs, and engineering craft.</p>
@@ -91,7 +91,7 @@ export function Blog({ posts }: BlogProps) {
       <div className="mb-16">
         <div className="flex items-center justify-between mb-8">
           <h3 className="text-xl font-bold text-[var(--fg)] flex items-center gap-2">
-            <BookOpen size={18} style={{ color: "var(--accent)" }} />
+            <BookOpen size={18} style={{ color: "var(--fig-purple)" }} />
             Medium Articles
           </h3>
           <a
@@ -99,7 +99,7 @@ export function Blog({ posts }: BlogProps) {
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm hover:underline font-mono flex items-center gap-1"
-          style={{ color: "var(--accent)" }}
+          style={{ color: "var(--fig-purple)" }}
           >
             View all <ExternalLink size={12} />
           </a>
@@ -115,7 +115,7 @@ export function Blog({ posts }: BlogProps) {
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex items-center gap-1.5 text-sm hover:underline"
-              style={{ color: "var(--accent)" }}
+              style={{ color: "var(--fig-purple)" }}
             >
               Read on Medium <ExternalLink size={12} />
             </a>

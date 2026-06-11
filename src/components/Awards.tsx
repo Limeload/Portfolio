@@ -18,7 +18,7 @@ const CATEGORY_META: Record<
 
 export function Awards() {
   return (
-    <SectionWrapper id="awards">
+    <SectionWrapper id="awards" index={9}>
       <div className="section-divider" />
       <h2 className="section-heading mb-2">Accomplishments & Awards</h2>
       <p className="section-sub mb-12">Credentials, competitions, and community contributions.</p>
@@ -45,7 +45,7 @@ export function Awards() {
                     href={award.credentialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[var(--fg-3)] transition-colors hover:text-[var(--accent)]"
+                    className="text-[var(--fg-3)] transition-colors hover:text-[var(--fig-purple)]"
                     aria-label="View credential"
                   >
                     <ExternalLink size={13} />
