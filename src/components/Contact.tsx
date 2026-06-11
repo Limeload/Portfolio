@@ -9,8 +9,8 @@ const SOCIAL_LINKS = [
   { href: "https://github.com/Limeload", icon: Code2, label: "GitHub", handle: "Limeload" },
   { href: "https://linkedin.com/in/shraddharaom", icon: Layers, label: "LinkedIn", handle: "shraddharaom" },
   { href: "https://medium.com/@shraddharao_", icon: BookOpen, label: "Medium", handle: "@shraddharao_" },
-  { href: "https://twitter.com/yourhandle", icon: ExternalLink, label: "X / Twitter", handle: "@yourhandle" },
-  { href: "https://youtube.com/@yourhandle", icon: ExternalLink, label: "YouTube", handle: "@yourhandle" },
+  { href: "https://twitter.com/LameSource", icon: ExternalLink, label: "X / Twitter", handle: "@LameSource" },
+  { href: "https://youtube.com/@livedthroughbooks", icon: ExternalLink, label: "YouTube", handle: "@livedthroughbooks" },
 ];
 
 type FormState = "idle" | "submitting" | "success" | "error";
