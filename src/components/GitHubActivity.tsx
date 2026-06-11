@@ -49,7 +49,7 @@ export function GitHubActivity({ repos }: GitHubActivityProps) {
           target="_blank"
           rel="noopener noreferrer"
           className="hover:underline"
-          style={{ color: "var(--fig-purple)" }}
+          style={{ color: "var(--accent)" }}
         >
           github.com/Limeload
         </a>
@@ -131,7 +131,7 @@ export function GitHubActivity({ repos }: GitHubActivityProps) {
               target="_blank"
               rel="noopener noreferrer"
               className="hover:underline"
-              style={{ color: "var(--fig-purple)" }}
+              style={{ color: "var(--accent)" }}
             >
               View on GitHub &rarr;
             </a>

@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, Layers } from "lucide-react";
-import { ThemeToggle } from "./ThemeToggle";
 
 const NAV_LINKS = [
   { label: "Resume",     href: "#resume" },
@@ -53,7 +52,7 @@ export function Nav() {
           {/* Figma-style app icon */}
           <span className="
             w-6 h-6 rounded flex items-center justify-center text-white text-[11px] font-bold
-            bg-[var(--fig-purple)] group-hover:opacity-90 transition-opacity
+            bg-[var(--accent)] group-hover:opacity-90 transition-opacity
           ">
             S
           </span>
@@ -97,7 +96,6 @@ export function Nav() {
             <Layers size={12} />
             Hire me
           </a>
-          <ThemeToggle />
           <button
             className="md:hidden p-1.5 rounded text-[var(--fg-3)] hover:text-[var(--fg)] hover:bg-[var(--bg-hover)] transition-colors"
             onClick={() => setOpen((v) => !v)}

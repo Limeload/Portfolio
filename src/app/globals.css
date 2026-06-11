@@ -3,96 +3,52 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────────────────────────────────
-   FIGMA DESIGN TOKENS
-   Exact values taken from Figma's own app UI
+   FIGMA DESIGN TOKENS  —  Light mode only, blue primary accent
 ───────────────────────────────────────────────────────────────────────── */
 @layer base {
   :root {
-    /* Surface layers */
+    /* Surface layers — Figma light panel hierarchy */
     --bg:          #ffffff;
     --bg-2:        #f5f5f5;
     --bg-3:        #ebebeb;
     --bg-4:        #e0e0e0;
-    --bg-hover:    rgba(0,0,0,0.06);
-    --bg-selected: rgba(24,160,251,0.12);
+    --bg-hover:    rgba(0,0,0,0.05);
+    --bg-selected: rgba(13,153,255,0.10);
 
-    /* Text */
-    --fg:          #1e1e1e;
+    /* Text — Figma's exact label hierarchy */
+    --fg:          #1a1a1a;
     --fg-2:        #5e5e5e;
     --fg-3:        #8c8c8c;
     --fg-4:        #b3b3b3;
 
     /* Borders */
-    --border:      #e6e6e6;
-    --border-2:    #d0d0d0;
+    --border:      #e0e0e0;
+    --border-2:    #c8c8c8;
 
-    /* Figma brand purple */
-    --fig-purple:  #9747ff;
-    --fig-purple-2:#7b2fd0;
-    --fig-purple-t:rgba(151,71,255,0.12);
-
-    /* Figma brand blue */
+    /* Figma blue — primary accent */
     --fig-blue:    #0d99ff;
-    --fig-blue-t:  rgba(13,153,255,0.12);
+    --fig-blue-2:  #0b7fd4;
+    --fig-blue-t:  rgba(13,153,255,0.10);
 
-    /* Figma status colors */
+    /* Figma status palette */
     --fig-green:   #14ae5c;
+    --fig-green-t: rgba(20,174,92,0.10);
     --fig-red:     #f24e1e;
+    --fig-red-t:   rgba(242,78,30,0.10);
     --fig-yellow:  #ffc107;
-    --fig-pink:    #e040fb;
 
-    /* Interactive */
-    --accent:      var(--fig-purple);
-    --accent-t:    var(--fig-purple-t);
-    --accent-2:    var(--fig-purple-2);
+    /* Accent aliases */
+    --accent:      var(--fig-blue);
+    --accent-2:    var(--fig-blue-2);
+    --accent-t:    var(--fig-blue-t);
 
-    /* Canvas */
-    --canvas-dot:  rgba(0,0,0,0.1);
+    /* Canvas dot grid */
+    --canvas-dot:  rgba(0,0,0,0.07);
 
-    /* Legacy aliases */
-    --fg-muted:    var(--fg-2);
-    --fg-faint:    var(--fg-3);
-    --bg-secondary:var(--bg-2);
-    --bg-tertiary: var(--bg-3);
-  }
-
-  .dark {
-    /* Figma dark app surfaces */
-    --bg:          #1e1e1e;
-    --bg-2:        #2c2c2c;
-    --bg-3:        #383838;
-    --bg-4:        #444444;
-    --bg-hover:    rgba(255,255,255,0.06);
-    --bg-selected: rgba(24,160,251,0.15);
-
-    /* Text */
-    --fg:          #e5e5e5;
-    --fg-2:        #b3b3b3;
-    --fg-3:        #858585;
-    --fg-4:        #545454;
-
-    /* Borders */
-    --border:      #3d3d3d;
-    --border-2:    #555555;
-
-    /* Figma brand — brighter in dark mode */
-    --fig-purple:  #a259ff;
-    --fig-purple-2:#c084fc;
-    --fig-purple-t:rgba(162,89,255,0.15);
-    --fig-blue:    #18a0fb;
-    --fig-blue-t:  rgba(24,160,251,0.15);
-    --fig-green:   #1bc47d;
-    --fig-red:     #f56b46;
-    --fig-yellow:  #ffcd29;
-    --fig-pink:    #ea5aff;
-
-    --accent:      var(--fig-purple);
-    --accent-t:    var(--fig-purple-t);
-    --accent-2:    var(--fig-purple-2);
-
-    --canvas-dot:  rgba(255,255,255,0.07);
-
-    /* Legacy aliases */
+    /* Legacy compat */
+    --fig-purple:  var(--fig-blue);
+    --fig-purple-2:var(--fig-blue-2);
+    --fig-purple-t:var(--fig-blue-t);
     --fg-muted:    var(--fg-2);
     --fg-faint:    var(--fg-3);
     --bg-secondary:var(--bg-2);
@@ -103,35 +59,32 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-feature-settings: "cv02","cv03","cv04","cv11","ss01";
+    /* Figma's exact font features */
+    font-feature-settings: "cv02","cv03","cv04","cv11","ss01","kern";
   }
 
   body {
     @apply bg-[var(--bg)] text-[var(--fg)] font-sans;
     font-size: 13px;
     line-height: 1.5;
-    transition: background-color 0.2s, color 0.2s;
+    letter-spacing: -0.003em;
   }
 
+  /* Figma's selection color */
   ::selection {
     background: var(--fig-blue-t);
     color: var(--fg);
   }
 
   /* Figma thin scrollbar */
-  ::-webkit-scrollbar { width: 4px; height: 4px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb {
-    background: var(--border-2);
-    border-radius: 999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--fg-3);
-  }
+  ::-webkit-scrollbar          { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track    { background: transparent; }
+  ::-webkit-scrollbar-thumb    { background: var(--border-2); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--fg-3); }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   FIGMA DOT-GRID CANVAS PATTERN
+   FIGMA DOT-GRID CANVAS
 ───────────────────────────────────────────────────────────────────────── */
 .canvas-bg {
   background-image: radial-gradient(circle, var(--canvas-dot) 1px, transparent 1px);
@@ -143,9 +96,9 @@
 ───────────────────────────────────────────────────────────────────────── */
 @layer components {
 
-  /* ── Figma toolbar / panel glass ────────────────────────────────────── */
+  /* ── Figma toolbar / panel glass ─────────────────────────────────────── */
   .fig-glass {
-    background: color-mix(in srgb, var(--bg-2) 88%, transparent);
+    background: rgba(255,255,255,0.88);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
   }
@@ -158,16 +111,16 @@
   }
   .fig-panel:hover { border-color: var(--border-2); }
 
-  /* ── Figma file card (thumbnail + footer) ────────────────────────────── */
+  /* ── Figma file card ─────────────────────────────────────────────────── */
   .fig-card {
     @apply rounded-lg border bg-[var(--bg-2)] overflow-hidden cursor-pointer;
     border-color: var(--border);
     transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
   }
   .fig-card:hover {
-    border-color: var(--fig-purple);
+    border-color: var(--fig-blue);
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    box-shadow: 0 8px 24px rgba(13,153,255,0.10);
   }
 
   /* ── Figma layer row ─────────────────────────────────────────────────── */
@@ -175,16 +128,10 @@
     @apply flex items-center gap-2 px-3 py-1.5 rounded text-[12px] text-[var(--fg-2)] cursor-pointer;
     transition: background 0.1s, color 0.1s;
   }
-  .fig-layer:hover {
-    background: var(--bg-hover);
-    color: var(--fg);
-  }
-  .fig-layer.active {
-    background: var(--bg-selected);
-    color: var(--fig-blue);
-  }
+  .fig-layer:hover  { background: var(--bg-hover); color: var(--fg); }
+  .fig-layer.active { background: var(--bg-selected); color: var(--fig-blue); }
 
-  /* ── Chip / token badge ─────────────────────────────────────────────── */
+  /* ── Chips ───────────────────────────────────────────────────────────── */
   .chip {
     @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono border leading-none;
   }
@@ -194,15 +141,9 @@
     transition: border-color 0.1s, color 0.1s, background 0.1s;
   }
   .chip-default:hover {
-    border-color: var(--fig-purple);
-    color: var(--fig-purple);
-    background: var(--fig-purple-t);
-  }
-  .chip-purple {
-    @apply chip;
-    background: var(--fig-purple-t);
-    border-color: var(--fig-purple);
-    color: var(--fig-purple);
+    border-color: var(--fig-blue);
+    color: var(--fig-blue);
+    background: var(--fig-blue-t);
   }
   .chip-blue {
     @apply chip;
@@ -210,23 +151,24 @@
     border-color: var(--fig-blue);
     color: var(--fig-blue);
   }
+  .chip-purple { @apply chip-blue; }
   .chip-green {
     @apply chip;
-    background: rgba(20,174,92,0.12);
+    background: var(--fig-green-t);
     border-color: var(--fig-green);
     color: var(--fig-green);
   }
 
-  /* ── Buttons — Figma action style ───────────────────────────────────── */
+  /* ── Buttons ─────────────────────────────────────────────────────────── */
   .btn-primary {
     @apply inline-flex items-center gap-1.5 px-3.5 py-[7px] rounded-lg font-medium text-[13px] text-white leading-none;
-    background: var(--fig-purple);
+    background: var(--fig-blue);
     transition: background 0.15s, opacity 0.15s;
   }
-  .btn-primary:hover { background: var(--fig-purple-2); }
+  .btn-primary:hover { background: var(--fig-blue-2); }
   .btn-primary:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fig-purple);
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fig-blue);
   }
   .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -244,28 +186,24 @@
   }
   .btn-ghost:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fig-purple);
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fig-blue);
   }
 
-  /* ── Legacy aliases (used by existing components) ───────────────────── */
-  .card {
-    @apply fig-panel;
-  }
-  .btn-outline {
-    @apply btn-ghost;
-  }
+  /* Legacy aliases */
+  .card        { @apply fig-panel; }
+  .btn-outline { @apply btn-ghost; }
 
-  /* ── Input — Figma property field ──────────────────────────────────── */
+  /* ── Input — Figma property field ────────────────────────────────────── */
   .fig-input {
     @apply w-full px-3 py-[6px] rounded text-[12px] font-mono outline-none;
     background: var(--bg-3);
     border: 1px solid transparent;
     color: var(--fg);
-    caret-color: var(--fig-purple);
+    caret-color: var(--fig-blue);
     transition: border-color 0.15s, background 0.15s;
   }
   .fig-input::placeholder { color: var(--fg-4); }
-  .fig-input:hover { border-color: var(--border-2); }
+  .fig-input:hover        { border-color: var(--border-2); }
   .fig-input:focus {
     border-color: var(--fig-blue);
     background: var(--bg-2);
@@ -274,12 +212,12 @@
 
   /* ── Section label — Figma panel section header ─────────────────────── */
   .fig-section-label {
-    @apply text-[11px] font-semibold uppercase tracking-wider;
+    @apply text-[11px] font-medium uppercase tracking-widest;
     color: var(--fg-3);
     letter-spacing: 0.08em;
   }
 
-  /* ── Section heading ────────────────────────────────────────────────── */
+  /* ── Section heading ─────────────────────────────────────────────────── */
   .section-heading {
     @apply text-[26px] font-semibold text-[var(--fg)] leading-tight;
     letter-spacing: -0.022em;
@@ -288,15 +226,15 @@
     @apply text-[13px] text-[var(--fg-2)] mt-1.5 leading-relaxed max-w-xl;
   }
 
-  /* ── Figma accent bar (section divider) ─────────────────────────────── */
+  /* ── Accent bar ──────────────────────────────────────────────────────── */
   .section-divider {
     @apply w-6 h-0.5 rounded-full mb-4;
-    background: var(--fig-purple);
+    background: var(--fig-blue);
   }
 
-  /* ── Figma purple gradient text ─────────────────────────────────────── */
+  /* ── Blue gradient text ──────────────────────────────────────────────── */
   .gradient-text {
-    background: linear-gradient(135deg, var(--fig-purple) 0%, var(--fig-blue) 60%, var(--fig-purple) 100%);
+    background: linear-gradient(135deg, var(--fig-blue) 0%, #00c8ff 50%, var(--fig-green) 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -304,11 +242,11 @@
     animation: gradient-shift 6s linear infinite;
   }
 
-  /* ── Figma status dot ───────────────────────────────────────────────── */
+  /* ── Status dot ──────────────────────────────────────────────────────── */
   .status-dot {
     @apply inline-block w-1.5 h-1.5 rounded-full;
     background: var(--fig-green);
-    box-shadow: 0 0 0 3px rgba(27,196,125,0.2);
+    box-shadow: 0 0 0 3px rgba(20,174,92,0.2);
     animation: pulse-dot 2.5s ease-in-out infinite;
   }
 }
@@ -322,8 +260,8 @@
   100% { background-position: 0% 50%; }
 }
 @keyframes pulse-dot {
-  0%,100% { box-shadow: 0 0 0 3px rgba(27,196,125,0.2); }
-  50%      { box-shadow: 0 0 0 5px rgba(27,196,125,0.1); }
+  0%,100% { box-shadow: 0 0 0 3px rgba(20,174,92,0.2); }
+  50%      { box-shadow: 0 0 0 5px rgba(20,174,92,0.08); }
 }
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(14px); }
@@ -343,11 +281,7 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-  /* Figma separator line */
-  .fig-sep {
-    height: 1px;
-    background: var(--border);
-  }
+  .fig-sep { height: 1px; background: var(--border); }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────

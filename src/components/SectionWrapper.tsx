@@ -17,12 +17,12 @@ export function SectionWrapper({ id, children, className = "" }: SectionWrapperP
     <section
       id={id}
       ref={ref}
-      className={`py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto ${className}`}
+      className={`relative py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden ${className}`}
     >
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 28 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.6, ease: "easeOut" }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
       >
         {children}
       </motion.div>

@@ -67,14 +67,14 @@ function SessionCard({ session }: { session: (typeof agentSessions)[number] }) {
         </div>
 
         <div className="mb-5">
-          <p className="text-xs font-mono text-[var(--fig-purple)] mb-2.5 flex items-center gap-1.5">
+          <p className="text-xs font-mono text-[var(--accent)] mb-2.5 flex items-center gap-1.5">
             <Lightbulb size={11} />
             key_takeaways:
           </p>
           <ul className="space-y-1.5">
             {session.takeaways.map((t, i) => (
               <li key={i} className="flex gap-2 text-xs text-[var(--fg-2)] font-mono leading-relaxed">
-                <span className="text-[var(--fig-purple)] shrink-0">&rarr;</span>
+                <span className="text-[var(--accent)] shrink-0">&rarr;</span>
                 {t}
               </li>
             ))}
@@ -87,7 +87,7 @@ function SessionCard({ session }: { session: (typeof agentSessions)[number] }) {
               href={session.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs font-mono text-[var(--fg-2)] hover:text-[var(--fig-purple)] transition-colors"
+              className="flex items-center gap-1.5 text-xs font-mono text-[var(--fg-2)] hover:text-[var(--accent)] transition-colors"
             >
               <Code2 size={12} /> repo
             </a>
@@ -97,7 +97,7 @@ function SessionCard({ session }: { session: (typeof agentSessions)[number] }) {
               href={session.recordingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs font-mono text-[var(--fg-2)] hover:text-[var(--fig-purple)] transition-colors"
+              className="flex items-center gap-1.5 text-xs font-mono text-[var(--fg-2)] hover:text-[var(--accent)] transition-colors"
             >
               <Play size={12} /> recording
             </a>

@@ -44,26 +44,6 @@ export function Resume() {
         </a>
       </div>
 
-      {/* PDF Viewer */}
-      <div className="mb-16 rounded-xl overflow-hidden border bg-[var(--bg-2)]" style={{ borderColor: "var(--border)" }}>
-        <div className="flex items-center gap-2 px-4 py-3 border-b" style={{ borderColor: "var(--border)" }}>
-          <div className="flex gap-1.5">
-            <div className="w-3 h-3 rounded-full bg-red-500/60" />
-            <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
-            <div className="w-3 h-3 rounded-full bg-green-500/60" />
-          </div>
-          <span className="font-mono text-xs text-[var(--fg-muted)] ml-2">resume.pdf</span>
-        </div>
-        <div className="relative" style={{ paddingBottom: "56.25%" }}>
-          <iframe
-            src="/resume.pdf"
-            title="Shraddha Rao — Resume"
-            className="absolute inset-0 w-full h-full"
-            aria-label="Resume PDF viewer"
-          />
-        </div>
-      </div>
-
       {/* Skills */}
       <div className="mb-16">
         <h3 className="text-xl font-bold text-[var(--fg)] mb-6">Skills</h3>
@@ -81,7 +61,7 @@ export function Resume() {
                   ? "text-white"
                   : "text-[var(--fg-2)] border border-[var(--border)] bg-[var(--bg-3)]"
               }`}
-              style={activeFilter === cat ? { background: "var(--fig-purple)" } : {}}
+              style={activeFilter === cat ? { background: "var(--accent)" } : {}}
             >
               {cat}
             </button>
@@ -118,19 +98,19 @@ export function Resume() {
         {/* Certifications */}
         <div>
           <h3 className="text-xl font-bold text-[var(--fg)] mb-6 flex items-center gap-2">
-            <Award size={18} style={{ color: "var(--fig-purple)" }} />
+            <Award size={18} style={{ color: "var(--accent)" }} />
             Certifications
           </h3>
           <ul className="space-y-4">
             {certifications.map((cert) => (
               <li key={cert.title} className="fig-panel p-4 flex items-start gap-4">
-                <div className="mt-0.5 w-2 h-2 rounded-full shrink-0" style={{ background: "var(--fig-purple)" }} />
+                <div className="mt-0.5 w-2 h-2 rounded-full shrink-0" style={{ background: "var(--accent)" }} />
                 <div className="flex-1 min-w-0">
                   <a
                     href={cert.credentialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-sm text-[var(--fg)] transition-colors flex items-center gap-1 flex-wrap hover:text-[var(--fig-purple)]"
+                    className="font-semibold text-sm text-[var(--fg)] transition-colors flex items-center gap-1 flex-wrap hover:text-[var(--accent)]"
                   >
                     {cert.title}
                     <ExternalLink size={12} className="shrink-0 opacity-60" />
@@ -156,7 +136,7 @@ export function Resume() {
                 <div className="mt-0.5 w-2 h-2 rounded-full shrink-0" style={{ background: "var(--fig-blue)" }} />
                 <div>
                   <p className="font-semibold text-sm text-[var(--fg)]">{edu.school}</p>
-                  <p className="text-xs font-mono mt-0.5" style={{ color: "var(--fig-purple)" }}>{edu.program}</p>
+                  <p className="text-xs font-mono mt-0.5" style={{ color: "var(--accent)" }}>{edu.program}</p>
                   <p className="text-xs text-[var(--fg-2)] mt-0.5">
                     {edu.location} · {edu.period}
                   </p>

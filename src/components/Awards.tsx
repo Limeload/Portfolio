@@ -45,7 +45,7 @@ export function Awards() {
                     href={award.credentialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[var(--fg-3)] transition-colors hover:text-[var(--fig-purple)]"
+                    className="text-[var(--fg-3)] transition-colors hover:text-[var(--accent)]"
                     aria-label="View credential"
                   >
                     <ExternalLink size={13} />

@@ -25,7 +25,7 @@ function VideoCard({ video }: { video: (typeof videos)[number] }) {
             aria-label={`Play: ${video.title}`}
           >
             <div className="relative">
-              <div className="w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-colors" style={{ background: "var(--fig-purple)" }}>
+              <div className="w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-colors" style={{ background: "var(--accent)" }}>
                 <Play size={22} className="text-white ml-0.5" fill="white" />
               </div>
             </div>

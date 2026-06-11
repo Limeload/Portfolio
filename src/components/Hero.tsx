@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Mail, MapPin, ExternalLink, FileText, Code2, Layers } from "lucide-react";
+import { ArchBackground } from "./ArchBackground";
 
 const SOCIAL_LINKS = [
   { href: "https://github.com/Limeload", icon: Code2, label: "GitHub" },
@@ -22,31 +23,25 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center px-4 sm:px-6 lg:px-8 overflow-hidden canvas-bg"
+      className="relative min-h-screen flex flex-col justify-center px-4 sm:px-6 lg:px-8 overflow-hidden bg-[var(--bg)]"
       aria-label="Hero"
     >
-      {/* Purple radial glow — top center */}
+      {/* System architecture diagram — decorative background */}
+      <ArchBackground className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none" style={{ opacity: 0.055 }} />
+
+      {/* Subtle blue radial glow at top */}
       <div
-        className="absolute inset-0 -z-10"
+        className="absolute inset-0 -z-10 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 80% 55% at 50% -5%, rgba(151,71,255,0.14) 0%, transparent 65%)",
-        }}
-        aria-hidden="true"
-      />
-      {/* Blue accent glow — bottom right */}
-      <div
-        className="absolute bottom-0 right-0 w-[600px] h-[400px] -z-10"
-        style={{
-          background:
-            "radial-gradient(ellipse 60% 60% at 80% 100%, rgba(13,153,255,0.08) 0%, transparent 70%)",
+            "radial-gradient(ellipse 70% 50% at 50% -5%, rgba(13,153,255,0.09) 0%, transparent 65%)",
         }}
         aria-hidden="true"
       />
 
-      <div className="max-w-7xl mx-auto w-full pt-20">
-        {/* Figma-style floating panel */}
+      <div className="relative max-w-7xl mx-auto w-full pt-20">
         <div className="max-w-2xl">
+
           {/* Location chip */}
           <motion.div
             custom={0}
@@ -56,7 +51,7 @@ export function Hero() {
             className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[var(--fg-3)] mb-8
                        px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--bg-2)]"
           >
-            <MapPin size={10} className="text-[var(--fig-purple)]" />
+            <MapPin size={10} style={{ color: "var(--fig-blue)" }} />
             Chicago, IL &mdash; open to work, no sponsorship needed
             <span className="status-dot ml-1" />
           </motion.div>
@@ -67,7 +62,7 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="font-semibold tracking-tight text-[var(--fg)] leading-[1.1] mb-3"
+            className="font-semibold text-[var(--fg)] leading-[1.08] mb-3"
             style={{ fontSize: "clamp(36px, 7vw, 68px)", letterSpacing: "-0.03em" }}
           >
             Manikonda Shraddha Rao
@@ -79,7 +74,7 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="text-lg font-mono gradient-text mb-5 font-medium"
+            className="text-[18px] font-mono gradient-text mb-5 font-medium"
             style={{ letterSpacing: "-0.01em" }}
           >
             Full-Stack AI/ML Engineer
@@ -91,9 +86,9 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="text-[14px] text-[var(--fg-2)] leading-[1.65] max-w-[480px] mb-10"
+            className="text-[14px] text-[var(--fg-2)] leading-[1.65] max-w-[500px] mb-10"
           >
-            I build end-to-end intelligent systems &mdash; from ML pipelines and LLM integrations to
+            I build end-to-end intelligent systems — from ML pipelines and LLM integrations to
             production web apps. GPT-4o, Gemini, Llama, FastAPI, Next.js, Docker.
           </motion.p>
 
@@ -151,7 +146,7 @@ export function Hero() {
                 <Icon size={16} />
               </a>
             ))}
-            <span className="mx-2 text-[var(--border)] text-base select-none">·</span>
+            <span className="mx-2 text-[var(--border-2)] select-none">·</span>
             <a
               href="https://medium.com/@shraddharao_"
               target="_blank"
@@ -176,10 +171,7 @@ export function Hero() {
             animate={{ y: [0, 5, 0] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
             className="w-px h-10"
-            style={{
-              background: `linear-gradient(to bottom, var(--fig-purple), transparent)`,
-              opacity: 0.5,
-            }}
+            style={{ background: "linear-gradient(to bottom, var(--fig-blue), transparent)", opacity: 0.45 }}
           />
         </motion.div>
       </div>
