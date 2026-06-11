@@ -78,6 +78,8 @@
     font-size: 13px;
     line-height: 1.5;
     letter-spacing: -0.003em;
+    background-image: radial-gradient(circle, var(--canvas-dot) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 
   ::selection {
