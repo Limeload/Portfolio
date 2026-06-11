@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ── Figma-inspired design tokens ───────────────────────────────────── */
+  :root {
+    /* Light mode (Figma-light) */
+    --bg: #ffffff;
+    --bg-secondary: #f5f5f5;
+    --bg-tertiary: #ebebeb;
+    --bg-hover: #e8e8e8;
+    --fg: #1e1e1e;
+    --fg-muted: #767676;
+    --fg-faint: #b3b3b3;
+    --border: #e6e6e6;
+    --border-strong: #cccccc;
+    --accent: #7b61ff;      /* Figma purple */
+    --accent-hover: #6147d8;
+    --accent-pink: #f24e1e; /* Figma orange-red */
+    --accent-green: #1bc47d;
+    --accent-blue: #0d99ff; /* Figma blue */
+    --shadow: rgba(0,0,0,0.08);
+    --shadow-lg: rgba(0,0,0,0.14);
+  }
+
+  .dark {
+    /* Dark mode (Figma-dark) */
+    --bg: #1e1e1e;
+    --bg-secondary: #2c2c2c;
+    --bg-tertiary: #383838;
+    --bg-hover: #444444;
+    --fg: #e5e5e5;
+    --fg-muted: #b3b3b3;
+    --fg-faint: #767676;
+    --border: #3d3d3d;
+    --border-strong: #555555;
+    --accent: #a259ff;      /* Figma purple — brighter in dark mode */
+    --accent-hover: #b87dff;
+    --accent-pink: #f56b46;
+    --accent-green: #1bc47d;
+    --accent-blue: #0d99ff;
+    --shadow: rgba(0,0,0,0.4);
+    --shadow-lg: rgba(0,0,0,0.6);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-[var(--bg)] text-[var(--fg)] font-sans transition-colors duration-200;
+    font-feature-settings: "cv02","cv03","cv04","cv11";
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 30%, transparent);
+    color: var(--fg);
+  }
+
+  /* Figma-style scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--fg-faint);
+  }
+}
+
+@layer components {
+  /* ── Typography ─────────────────────────────────────────────────────── */
+  .section-heading {
+    @apply text-[28px] md:text-[32px] font-semibold tracking-tight leading-tight text-[var(--fg)];
+    letter-spacing: -0.02em;
+  }
+
+  .section-sub {
+    @apply text-[var(--fg-muted)] text-sm md:text-base mt-2 max-w-xl leading-relaxed;
+  }
+
+  /* ── Figma-style accent divider ─────────────────────────────────────── */
+  .section-divider {
+    @apply w-8 h-0.5 rounded-full bg-[var(--accent)] mb-5 opacity-90;
+  }
+
+  /* ── Chip / Badge ───────────────────────────────────────────────────── */
+  .chip {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono
+           border leading-none;
+  }
+
+  .chip-default {
+    @apply chip bg-[var(--bg-tertiary)] border-[var(--border)] text-[var(--fg-muted)] transition-colors;
+  }
+  .chip-default:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    opacity: 0.9;
+  }
+
+  /* ── Buttons ─────────────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-[13px]
+           bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white
+           transition-all duration-150 shadow-sm
+           focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2
+           focus-visible:ring-offset-[var(--bg)];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-[13px]
+           border border-[var(--border)] text-[var(--fg-muted)]
+           hover:border-[var(--border-strong)] hover:text-[var(--fg)]
+           hover:bg-[var(--bg-secondary)]
+           bg-transparent transition-all duration-150
+           focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2
+           focus-visible:ring-offset-[var(--bg)];
+  }
+
+  /* ── Card — Figma panel style ────────────────────────────────────────── */
+  .card {
+    @apply rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)]
+           transition-all duration-200;
+  }
+
+  .card:hover {
+    border-color: var(--border-strong);
+  }
+
+  /* ── Figma-style gradient text ───────────────────────────────────────── */
+  .gradient-text {
+    @apply bg-gradient-to-r from-[var(--accent)] via-[var(--accent-blue)] to-[var(--accent)]
+           bg-clip-text text-transparent bg-[length:200%_auto]
+           animate-[gradient-x_5s_ease_infinite];
+  }
+
+  /* ── Figma-style input ───────────────────────────────────────────────── */
+  .figma-input {
+    @apply w-full px-3 py-2 rounded-lg text-[13px] font-normal
+           bg-[var(--bg-tertiary)] border border-[var(--border)]
+           text-[var(--fg)] placeholder:text-[var(--fg-faint)]
+           outline-none transition-all duration-150
+           focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/30
+           hover:border-[var(--border-strong)];
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Figma-style glass panel */
+  .glass {
+    background: color-mix(in srgb, var(--bg-secondary) 85%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
