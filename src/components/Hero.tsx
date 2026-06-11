@@ -34,7 +34,7 @@ export function Hero() {
         className="absolute inset-0 -z-10 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 70% 50% at 50% -5%, rgba(13,153,255,0.09) 0%, transparent 65%)",
+            "radial-gradient(ellipse 70% 50% at 50% -5%, rgba(0,147,121,0.08) 0%, transparent 65%)",
         }}
         aria-hidden="true"
       />
@@ -51,7 +51,7 @@ export function Hero() {
             className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[var(--fg-3)] mb-8
                        px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--bg-2)]"
           >
-            <MapPin size={10} style={{ color: "var(--fig-blue)" }} />
+            <MapPin size={10} style={{ color: "var(--accent)" }} />
             Chicago, IL &mdash; open to work, no sponsorship needed
             <span className="status-dot ml-1" />
           </motion.div>
@@ -171,7 +171,7 @@ export function Hero() {
             animate={{ y: [0, 5, 0] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
             className="w-px h-10"
-            style={{ background: "linear-gradient(to bottom, var(--fig-blue), transparent)", opacity: 0.45 }}
+            style={{ background: "linear-gradient(to bottom, var(--accent), transparent)", opacity: 0.45 }}
           />
         </motion.div>
       </div>
