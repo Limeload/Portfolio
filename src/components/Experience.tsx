@@ -15,7 +15,8 @@ export function Experience() {
       <div className="relative">
         {/* Vertical line */}
         <div
-          className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-violet-500/60 via-[var(--border)] to-transparent hidden sm:block"
+          className="absolute left-6 top-0 bottom-0 w-px hidden sm:block"
+          style={{ background: `linear-gradient(to bottom, var(--fig-purple), var(--border), transparent)` }}
           aria-hidden="true"
         />
 
@@ -31,18 +32,19 @@ export function Experience() {
             >
               {/* Timeline dot */}
               <div
-                className="hidden sm:flex absolute left-0 top-1 w-12 h-12 rounded-xl bg-violet-600/20 border border-violet-500/30 items-center justify-center"
+                className="hidden sm:flex absolute left-0 top-1 w-12 h-12 rounded-xl items-center justify-center"
+                style={{ background: "var(--fig-purple-t)", border: "1px solid var(--fig-purple)", opacity: 0.8 }}
                 aria-hidden="true"
               >
-                <Briefcase size={18} className="text-violet-400" />
+                <Briefcase size={18} style={{ color: "var(--fig-purple)" }} />
               </div>
 
               {/* Card */}
-              <div className="card p-6 sm:p-8">
+              <div className="fig-panel p-6 sm:p-8">
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
                   <div>
                     <h3 className="text-lg font-bold text-[var(--fg)]">{item.role}</h3>
-                    <p className="text-violet-400 font-semibold text-sm mt-0.5">
+                    <p className="font-semibold text-sm mt-0.5" style={{ color: "var(--fig-purple)" }}>
                       {item.company}
                       {item.companyUrl && (
                         <a
@@ -58,11 +60,11 @@ export function Experience() {
                     </p>
                   </div>
                   <div className="flex flex-col items-start sm:items-end gap-1 shrink-0">
-                    <div className="flex items-center gap-1.5 text-xs text-[var(--fg-muted)] font-mono">
+                    <div className="flex items-center gap-1.5 text-xs text-[var(--fg-2)] font-mono">
                       <Calendar size={11} />
                       {item.startDate} — {item.current ? "Present" : item.endDate}
                     </div>
-                    <div className="flex items-center gap-1.5 text-xs text-[var(--fg-muted)]">
+                    <div className="flex items-center gap-1.5 text-xs text-[var(--fg-2)]">
                       <MapPin size={11} />
                       {item.location}
                     </div>
@@ -71,8 +73,8 @@ export function Experience() {
 
                 <ul className="space-y-2.5 mb-5">
                   {item.description.map((bullet, j) => (
-                    <li key={j} className="flex gap-3 text-sm text-[var(--fg-muted)] leading-relaxed">
-                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-violet-500/60 shrink-0" aria-hidden="true" />
+                    <li key={j} className="flex gap-3 text-sm text-[var(--fg-2)] leading-relaxed">
+                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--fig-purple)", opacity: 0.6 }} aria-hidden="true" />
                       {bullet}
                     </li>
                   ))}

@@ -76,31 +76,31 @@ export function Contact() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-4 p-3.5 rounded-xl border border-[var(--border)] hover:border-violet-500/50 bg-[var(--bg-secondary)] hover:bg-violet-500/5 transition-all group"
+                    className="flex items-center gap-4 p-3.5 rounded-xl border border-[var(--border)] hover:border-[var(--fig-purple)]/50 bg-[var(--bg-2)] hover:bg-[var(--fig-purple-t)] transition-all group"
                   >
-                    <div className="w-9 h-9 rounded-lg bg-violet-500/10 flex items-center justify-center group-hover:bg-violet-500/20 transition-colors">
-                      <Icon size={16} className="text-violet-400" />
+                    <div className="w-9 h-9 rounded-lg bg-[var(--fig-purple-t)] flex items-center justify-center group-hover:bg-[var(--fig-purple-t)] transition-colors">
+                      <Icon size={16} className="text-[var(--fig-purple)]" />
                     </div>
                     <div className="flex-1">
                       <p className="text-sm font-semibold text-[var(--fg)]">{label}</p>
-                      <p className="text-xs text-[var(--fg-muted)] font-mono">{handle}</p>
+                      <p className="text-xs text-[var(--fg-2)] font-mono">{handle}</p>
                     </div>
-                    <ExternalLink size={13} className="text-[var(--fg-muted)] group-hover:text-violet-400 transition-colors" />
+                    <ExternalLink size={13} className="text-[var(--fg-2)] group-hover:text-[var(--fig-purple)] transition-colors" />
                   </a>
                 </li>
               ))}
             </ul>
 
             <div className="mt-8 p-5 card">
-              <p className="text-sm text-[var(--fg-muted)] mb-2">Direct contact</p>
+              <p className="text-sm text-[var(--fg-2)] mb-2">Direct contact</p>
               <a
                 href="mailto:raoshraddham@gmail.com"
-                className="text-violet-400 font-mono text-sm hover:underline flex items-center gap-2"
+                className="text-[var(--fig-purple)] font-mono text-sm hover:underline flex items-center gap-2"
               >
                 <Mail size={14} />
                 raoshraddham@gmail.com
               </a>
-              <p className="mt-2 text-[var(--fg-muted)] font-mono text-sm">+1 (815) 333-6718</p>
+              <p className="mt-2 text-[var(--fg-2)] font-mono text-sm">+1 (815) 333-6718</p>
             </div>
           </div>
 
@@ -111,11 +111,11 @@ export function Contact() {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="card p-8 text-center"
+                className="fig-panel p-8 text-center"
               >
                 <CheckCircle size={40} className="text-emerald-400 mx-auto mb-4" />
                 <h4 className="font-bold text-[var(--fg)] mb-2">Message sent!</h4>
-                <p className="text-sm text-[var(--fg-muted)]">
+                <p className="text-sm text-[var(--fg-2)]">
                   Thanks for reaching out. I&apos;ll get back to you within 24 hours.
                 </p>
                 <button onClick={() => setState("idle")} className="mt-6 btn-outline text-sm">
@@ -134,8 +134,8 @@ export function Contact() {
                     value={form.name}
                     onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                     placeholder="Your name"
-                    className={`w-full px-4 py-2.5 rounded-lg text-sm bg-[var(--bg-secondary)] border transition-colors outline-none
-                      focus:border-violet-500 focus:ring-1 focus:ring-violet-500/30 placeholder:text-[var(--fg-muted)]
+                    className={`w-full px-4 py-2.5 rounded-lg text-sm bg-[var(--bg-2)] border transition-colors outline-none
+                      focus:border-[var(--fig-purple)] focus:ring-1 focus:ring-[var(--fig-purple)]/30 placeholder:text-[var(--fg-2)]
                       ${errors.name ? "border-red-500" : "border-[var(--border)]"}`}
                     aria-describedby={errors.name ? "name-error" : undefined}
                   />
@@ -154,8 +154,8 @@ export function Contact() {
                     value={form.email}
                     onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                     placeholder="you@example.com"
-                    className={`w-full px-4 py-2.5 rounded-lg text-sm bg-[var(--bg-secondary)] border transition-colors outline-none
-                      focus:border-violet-500 focus:ring-1 focus:ring-violet-500/30 placeholder:text-[var(--fg-muted)]
+                    className={`w-full px-4 py-2.5 rounded-lg text-sm bg-[var(--bg-2)] border transition-colors outline-none
+                      focus:border-[var(--fig-purple)] focus:ring-1 focus:ring-[var(--fig-purple)]/30 placeholder:text-[var(--fg-2)]
                       ${errors.email ? "border-red-500" : "border-[var(--border)]"}`}
                     aria-describedby={errors.email ? "email-error" : undefined}
                   />
@@ -174,8 +174,8 @@ export function Contact() {
                     value={form.message}
                     onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                     placeholder="Tell me about the project, role, or idea..."
-                    className={`w-full px-4 py-2.5 rounded-lg text-sm bg-[var(--bg-secondary)] border transition-colors outline-none resize-none
-                      focus:border-violet-500 focus:ring-1 focus:ring-violet-500/30 placeholder:text-[var(--fg-muted)]
+                    className={`w-full px-4 py-2.5 rounded-lg text-sm bg-[var(--bg-2)] border transition-colors outline-none resize-none
+                      focus:border-[var(--fig-purple)] focus:ring-1 focus:ring-[var(--fig-purple)]/30 placeholder:text-[var(--fg-2)]
                       ${errors.message ? "border-red-500" : "border-[var(--border)]"}`}
                     aria-describedby={errors.message ? "message-error" : undefined}
                   />
@@ -206,7 +206,7 @@ export function Contact() {
       </SectionWrapper>
 
       <footer className="border-t border-[var(--border)] py-8 px-4">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--fg-muted)] font-mono">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--fg-2)] font-mono">
           <p>&copy; {new Date().getFullYear()} Manikonda Shraddha Rao. Built with Next.js + Tailwind.</p>
           <p className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />

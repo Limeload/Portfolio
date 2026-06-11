@@ -14,10 +14,10 @@ function VideoCard({ video }: { video: (typeof videos)[number] }) {
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="card overflow-hidden flex flex-col"
+      className="fig-card overflow-hidden flex flex-col"
     >
       {/* Lazy-load YouTube iframe — only renders when in viewport */}
-      <div className="relative bg-ink-900" style={{ paddingBottom: "56.25%" }}>
+      <div className="relative bg-[var(--bg-3)]" style={{ paddingBottom: "56.25%" }}>
         {!loaded ? (
           <button
             className="absolute inset-0 flex flex-col items-center justify-center gap-3 group"
@@ -25,11 +25,11 @@ function VideoCard({ video }: { video: (typeof videos)[number] }) {
             aria-label={`Play: ${video.title}`}
           >
             <div className="relative">
-              <div className="w-14 h-14 rounded-full bg-violet-600 flex items-center justify-center shadow-lg shadow-violet-900/40 group-hover:bg-violet-500 transition-colors">
+              <div className="w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-colors" style={{ background: "var(--fig-purple)" }}>
                 <Play size={22} className="text-white ml-0.5" fill="white" />
               </div>
             </div>
-            <span className="text-xs font-mono text-[var(--fg-muted)] px-4 text-center">
+            <span className="text-xs font-mono text-[var(--fg-2)] px-4 text-center">
               Click to load video
             </span>
           </button>
@@ -53,10 +53,10 @@ function VideoCard({ video }: { video: (typeof videos)[number] }) {
         <h3 className="font-semibold text-sm text-[var(--fg)] leading-snug mb-2 flex-1">
           {video.title}
         </h3>
-        <p className="text-xs text-[var(--fg-muted)] leading-relaxed mb-4 line-clamp-2">
+        <p className="text-xs text-[var(--fg-2)] leading-relaxed mb-4 line-clamp-2">
           {video.description}
         </p>
-        <div className="flex items-center gap-1.5 text-xs text-[var(--fg-muted)] font-mono mt-auto">
+        <div className="flex items-center gap-1.5 text-xs text-[var(--fg-2)] font-mono mt-auto">
           <Calendar size={10} />
           {new Date(video.date).toLocaleDateString("en-US", {
             month: "short",

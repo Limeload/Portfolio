@@ -44,21 +44,21 @@ function StaticTweetCard({ tweet }: { tweet: (typeof tweets)[number] }) {
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="card p-5 flex flex-col gap-3"
+      className="fig-panel p-5 flex flex-col gap-3"
     >
       <div className="flex items-center gap-2">
-        <div className="w-8 h-8 rounded-full bg-violet-500/20 flex items-center justify-center">
-          <MessageSquare size={14} className="text-violet-400" />
+        <div className="w-8 h-8 rounded-full bg-[var(--fig-purple-t)] flex items-center justify-center">
+          <MessageSquare size={14} style={{ color: "var(--fig-purple)" }} />
         </div>
         <div>
           <p className="font-semibold text-sm text-[var(--fg)]">Shraddha Rao</p>
-          <p className="text-xs text-[var(--fg-muted)] font-mono">{xHandle}</p>
+          <p className="text-xs text-[var(--fg-2)] font-mono">{xHandle}</p>
         </div>
       </div>
 
       <p className="text-sm text-[var(--fg)] leading-relaxed">{tweet.text}</p>
 
-      <div className="flex items-center gap-4 text-xs text-[var(--fg-muted)] pt-1">
+      <div className="flex items-center gap-4 text-xs text-[var(--fg-2)] pt-1">
         <span>
           {new Date(tweet.date).toLocaleDateString("en-US", {
             month: "short",
@@ -92,14 +92,14 @@ export function XFeed() {
           href={`https://twitter.com/${xHandle.replace("@", "")}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-violet-400 hover:underline font-mono"
+          className="hover:underline font-mono" style={{ color: "var(--fig-purple)" }}
         >
           {xHandle}
         </a>
       </p>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div className="card p-4 overflow-hidden">
+        <div className="fig-panel p-4 overflow-hidden">
           <EmbeddedTimeline />
         </div>
 

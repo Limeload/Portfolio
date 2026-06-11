@@ -1,104 +1,134 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, X, Layers } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 
 const NAV_LINKS = [
-  { label: "Resume", href: "#resume" },
+  { label: "Resume",     href: "#resume" },
   { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Blog", href: "#blog" },
-  { label: "GitHub", href: "#github" },
-  { label: "Videos", href: "#videos" },
-  { label: "Sessions", href: "#sessions" },
-  { label: "Contact", href: "#contact" },
+  { label: "Projects",   href: "#projects" },
+  { label: "Blog",       href: "#blog" },
+  { label: "GitHub",     href: "#github" },
+  { label: "Videos",     href: "#videos" },
+  { label: "Sessions",   href: "#sessions" },
+  { label: "Contact",    href: "#contact" },
 ];
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen]         = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const fn = () => setScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", fn, { passive: true });
+    return () => window.removeEventListener("scroll", fn);
   }, []);
 
-  function handleNavClick(href: string) {
-    setMenuOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+  function go(href: string) {
+    setOpen(false);
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
   }
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
-        scrolled
-          ? "bg-[var(--bg)]/92 glass border-b border-[var(--border)]"
-          : "bg-transparent"
-      }`}
+      className={`
+        fixed top-0 inset-x-0 z-50 transition-all duration-200
+        ${scrolled
+          ? "fig-glass border-b"
+          : "bg-transparent border-b border-transparent"}
+      `}
+      style={{ borderColor: scrolled ? "var(--border)" : "transparent" }}
     >
-      <nav
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[52px] flex items-center justify-between"
-        aria-label="Main navigation"
-      >
-        {/* Figma-style logo — monospace file path */}
+      {/* ── Figma toolbar row ── */}
+      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 h-[48px] flex items-center justify-between gap-4">
+
+        {/* Logo — Figma's "file name" style */}
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="font-mono text-[12px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors"
-          aria-label="Scroll to top"
+          className="flex items-center gap-2 shrink-0 group"
+          aria-label="Back to top"
         >
-          <span className="text-[var(--fg-faint)]">~/</span>shraddha.portfolio
+          {/* Figma-style app icon */}
+          <span className="
+            w-6 h-6 rounded flex items-center justify-center text-white text-[11px] font-bold
+            bg-[var(--fig-purple)] group-hover:opacity-90 transition-opacity
+          ">
+            S
+          </span>
+          <span className="font-medium text-[13px] text-[var(--fg-2)] group-hover:text-[var(--fg)] transition-colors hidden sm:block">
+            shraddha.portfolio
+          </span>
+          {/* Figma's "unsaved" indicator — always show as saved */}
+          <span className="hidden sm:block w-1.5 h-1.5 rounded-full bg-[var(--fg-3)] opacity-40" />
         </button>
 
-        {/* Desktop nav — Figma-style subtle text links */}
-        <ul className="hidden md:flex items-center gap-0.5">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
+        {/* Center — tool links (Figma toolbar center section) */}
+        <nav aria-label="Main navigation" className="hidden md:flex items-center">
+          {/* Outer pill container mimicking Figma's toolbar pill */}
+          <div
+            className="flex items-center gap-0.5 px-1 py-0.5 rounded-lg"
+            style={{ background: "var(--bg-3)", border: "1px solid var(--border)" }}
+          >
+            {NAV_LINKS.map((link) => (
               <button
-                onClick={() => handleNavClick(link.href)}
-                className="px-2.5 py-1 text-[12px] font-medium text-[var(--fg-muted)] hover:text-[var(--fg)]
-                           rounded hover:bg-[var(--bg-tertiary)] transition-all"
+                key={link.href}
+                onClick={() => go(link.href)}
+                className="
+                  px-2.5 py-1 rounded text-[12px] font-medium text-[var(--fg-3)]
+                  hover:text-[var(--fg)] hover:bg-[var(--bg-hover)]
+                  transition-all duration-100 leading-none
+                "
               >
                 {link.label}
               </button>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </div>
+        </nav>
 
-        <div className="flex items-center gap-1">
+        {/* Right — Figma's right toolbar section */}
+        <div className="flex items-center gap-1 shrink-0">
+          {/* "Share" style button */}
+          <a
+            href="mailto:raoshraddham@gmail.com"
+            className="hidden sm:flex btn-primary text-[12px] gap-1.5 py-[5px]"
+          >
+            <Layers size={12} />
+            Hire me
+          </a>
           <ThemeToggle />
           <button
-            className="md:hidden p-2 rounded text-[var(--fg-muted)] hover:text-[var(--fg)]
-                       hover:bg-[var(--bg-tertiary)] transition-colors"
-            onClick={() => setMenuOpen((v) => !v)}
+            className="md:hidden p-1.5 rounded text-[var(--fg-3)] hover:text-[var(--fg)] hover:bg-[var(--bg-hover)] transition-colors"
+            onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
-            aria-expanded={menuOpen}
           >
-            {menuOpen ? <X size={16} /> : <Menu size={16} />}
+            {open ? <X size={16} /> : <Menu size={16} />}
           </button>
         </div>
-      </nav>
+      </div>
 
+      {/* ── Mobile drawer ── */}
       <AnimatePresence>
-        {menuOpen && (
+        {open && (
           <motion.div
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.12 }}
-            className="md:hidden glass border-b border-[var(--border)] px-4 pb-3"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.15 }}
+            className="md:hidden overflow-hidden fig-glass border-b"
+            style={{ borderColor: "var(--border)" }}
           >
-            <ul className="flex flex-col gap-0.5 pt-2">
+            <ul className="px-3 py-2 flex flex-col gap-0.5">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <button
-                    onClick={() => handleNavClick(link.href)}
-                    className="w-full text-left px-2.5 py-2 text-[12px] font-medium
-                               text-[var(--fg-muted)] hover:text-[var(--fg)]
-                               rounded hover:bg-[var(--bg-tertiary)] transition-all"
+                    onClick={() => go(link.href)}
+                    className="
+                      w-full text-left px-3 py-2 rounded text-[13px]
+                      text-[var(--fg-2)] hover:text-[var(--fg)]
+                      hover:bg-[var(--bg-hover)] transition-all
+                    "
                   >
                     {link.label}
                   </button>

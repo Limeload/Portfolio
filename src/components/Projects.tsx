@@ -26,7 +26,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.95, opacity: 0 }}
         transition={{ duration: 0.2 }}
-        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto card bg-[var(--bg)] p-6 sm:p-8"
+        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto fig-panel bg-[var(--bg-2)] p-6 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -39,7 +39,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
         <div className="flex flex-wrap gap-2 mb-4">
           {project.category.map((cat) => (
-            <span key={cat} className="chip bg-violet-500/15 border-violet-500/30 text-violet-400 text-xs">
+            <span key={cat} className="chip-purple text-xs">
               {cat}
             </span>
           ))}
@@ -54,28 +54,28 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
         <div className="mb-6">
           <h4 className="font-semibold text-sm text-[var(--fg)] mb-3 flex items-center gap-2">
-            <ChevronRight size={14} className="text-violet-400" />
+            <ChevronRight size={14} style={{ color: "var(--fig-purple)" }} />
             Key Features
           </h4>
           <ul className="space-y-2">
             {project.bullets.map((b, i) => (
-              <li key={i} className="flex gap-3 text-sm text-[var(--fg-muted)] leading-relaxed">
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-violet-500/60 shrink-0" />
+              <li key={i} className="flex gap-3 text-sm text-[var(--fg-2)] leading-relaxed">
+                <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--fig-purple)", opacity: 0.6 }} />
                 {b}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="mb-6 p-4 rounded-lg bg-violet-500/8 border border-violet-500/20">
-          <h4 className="font-semibold text-sm text-violet-400 mb-3 flex items-center gap-2">
+        <div className="mb-6 p-4 rounded-lg" style={{ background: "var(--fig-purple-t)", border: "1px solid var(--fig-purple)" }}>
+          <h4 className="font-semibold text-sm mb-3 flex items-center gap-2" style={{ color: "var(--fig-purple)" }}>
             <Lightbulb size={14} />
             Lessons Learned
           </h4>
           <ul className="space-y-2">
             {project.lessonsLearned.map((lesson, i) => (
-              <li key={i} className="flex gap-3 text-sm text-[var(--fg-muted)] leading-relaxed">
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-violet-500/40 shrink-0" />
+              <li key={i} className="flex gap-3 text-sm text-[var(--fg-2)] leading-relaxed">
+                <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--fig-purple)", opacity: 0.4 }} />
                 {lesson}
               </li>
             ))}
@@ -94,7 +94,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-outline text-xs"
+              className="btn-ghost text-xs"
             >
               <Code2 size={14} /> GitHub
             </a>
@@ -123,23 +123,20 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }}
       transition={{ duration: 0.3 }}
-      className="card group cursor-pointer hover:-translate-y-1 hover:shadow-xl hover:shadow-violet-900/20 flex flex-col overflow-hidden"
+      className="fig-card group cursor-pointer flex flex-col overflow-hidden"
       onClick={onClick}
       tabIndex={0}
       role="button"
       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onClick()}
       aria-label={`View ${project.title} details`}
     >
-      <div className="relative h-44 bg-gradient-to-br from-violet-900/30 to-ink-800 overflow-hidden">
+      <div className="relative h-44 overflow-hidden canvas-bg" style={{ background: "var(--bg-3)" }}>
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="font-mono text-xs text-violet-400/60">{project.title}</span>
+          <span className="font-mono text-xs" style={{ color: "var(--fig-purple)", opacity: 0.5 }}>{project.title}</span>
         </div>
         <div className="absolute top-3 left-3 flex gap-1.5">
           {project.category.map((cat) => (
-            <span
-              key={cat}
-              className="chip bg-[var(--bg)]/80 border-violet-500/40 text-violet-400 text-[10px] backdrop-blur-sm"
-            >
+            <span key={cat} className="chip-purple text-[10px] backdrop-blur-sm">
               {cat}
             </span>
           ))}
@@ -147,10 +144,10 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
       </div>
 
       <div className="p-5 flex flex-col flex-1">
-        <h3 className="font-bold text-base text-[var(--fg)] group-hover:text-violet-400 transition-colors mb-1.5">
+        <h3 className="font-bold text-base text-[var(--fg)] transition-colors mb-1.5" style={{ color: "var(--fg)" }}>
           {project.title}
         </h3>
-        <p className="text-xs text-[var(--fg-muted)] leading-relaxed mb-4 line-clamp-2 flex-1">
+        <p className="text-xs text-[var(--fg-2)] leading-relaxed mb-4 line-clamp-2 flex-1">
           {project.tagline}
         </p>
 
@@ -170,7 +167,7 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="text-[var(--fg-muted)] hover:text-violet-400 transition-colors"
+              className="text-[var(--fg-3)] transition-colors hover:text-[var(--fig-purple)]"
               aria-label="GitHub repository"
             >
               <Code2 size={15} />
@@ -182,14 +179,15 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="text-[var(--fg-muted)] hover:text-violet-400 transition-colors"
+              className="text-[var(--fg-3)] transition-colors hover:text-[var(--fig-purple)]"
               aria-label="Live demo"
             >
               <ExternalLink size={15} />
             </a>
           )}
           <button
-            className="ml-auto text-xs text-violet-400 font-mono hover:underline"
+            className="ml-auto text-xs font-mono hover:underline"
+            style={{ color: "var(--fig-purple)" }}
             tabIndex={-1}
           >
             Details &rarr;
@@ -227,11 +225,12 @@ export function Projects() {
               role="tab"
               aria-selected={activeFilter === f}
               onClick={() => setActiveFilter(f)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+              className={`px-3 py-1.5 rounded text-[12px] font-medium transition-all ${
                 activeFilter === f
-                  ? "bg-violet-600 text-white shadow-lg shadow-violet-900/30"
-                  : "bg-[var(--bg-secondary)] text-[var(--fg-muted)] hover:text-[var(--fg)] border border-[var(--border)]"
+                  ? "text-white"
+                  : "text-[var(--fg-2)] hover:text-[var(--fg)] border border-[var(--border)] bg-[var(--bg-3)]"
               }`}
+              style={activeFilter === f ? { background: "var(--fig-purple)" } : {}}
             >
               {f}
             </button>

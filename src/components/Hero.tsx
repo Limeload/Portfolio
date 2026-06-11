@@ -22,42 +22,46 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center px-4 sm:px-6 lg:px-8 overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center px-4 sm:px-6 lg:px-8 overflow-hidden canvas-bg"
       aria-label="Hero"
     >
-      {/* Figma-style subtle radial glow */}
+      {/* Purple radial glow — top center */}
       <div
         className="absolute inset-0 -z-10"
         style={{
-          background: "radial-gradient(ellipse 80% 60% at 50% -10%, rgba(162,89,255,0.12) 0%, transparent 60%)",
+          background:
+            "radial-gradient(ellipse 80% 55% at 50% -5%, rgba(151,71,255,0.14) 0%, transparent 65%)",
         }}
         aria-hidden="true"
       />
-      {/* Secondary glow — blue accent */}
+      {/* Blue accent glow — bottom right */}
       <div
         className="absolute bottom-0 right-0 w-[600px] h-[400px] -z-10"
         style={{
-          background: "radial-gradient(ellipse 60% 60% at 80% 100%, rgba(13,153,255,0.08) 0%, transparent 70%)",
+          background:
+            "radial-gradient(ellipse 60% 60% at 80% 100%, rgba(13,153,255,0.08) 0%, transparent 70%)",
         }}
         aria-hidden="true"
       />
 
       <div className="max-w-7xl mx-auto w-full pt-20">
+        {/* Figma-style floating panel */}
         <div className="max-w-2xl">
-          {/* Location chip — Figma-style small label */}
+          {/* Location chip */}
           <motion.div
             custom={0}
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[var(--fg-muted)] mb-8
-                       px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--bg-secondary)]"
+            className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[var(--fg-3)] mb-8
+                       px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--bg-2)]"
           >
-            <MapPin size={10} className="text-[var(--accent)]" />
+            <MapPin size={10} className="text-[var(--fig-purple)]" />
             Chicago, IL &mdash; open to work, no sponsorship needed
+            <span className="status-dot ml-1" />
           </motion.div>
 
-          {/* Name — Figma-weight: 600, tight tracking */}
+          {/* Name */}
           <motion.h1
             custom={0.08}
             initial="hidden"
@@ -81,13 +85,13 @@ export function Hero() {
             Full-Stack AI/ML Engineer
           </motion.p>
 
-          {/* Tagline — Figma body text: weight 400, 14px */}
+          {/* Tagline */}
           <motion.p
             custom={0.24}
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="text-[14px] text-[var(--fg-muted)] leading-[1.65] max-w-[480px] mb-10"
+            className="text-[14px] text-[var(--fg-2)] leading-[1.65] max-w-[480px] mb-10"
           >
             I build end-to-end intelligent systems &mdash; from ML pipelines and LLM integrations to
             production web apps. GPT-4o, Gemini, Llama, FastAPI, Next.js, Docker.
@@ -112,17 +116,22 @@ export function Hero() {
               <FileText size={13} />
               View Resume
             </a>
-            <a href="mailto:raoshraddham@gmail.com" className="btn-outline">
+            <a href="mailto:raoshraddham@gmail.com" className="btn-ghost">
               <Mail size={13} />
               Email Me
             </a>
-            <a href="https://github.com/Limeload" target="_blank" rel="noopener noreferrer" className="btn-outline">
+            <a
+              href="https://github.com/Limeload"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost"
+            >
               <Code2 size={13} />
               GitHub
             </a>
           </motion.div>
 
-          {/* Social icons — Figma icon button style */}
+          {/* Social icons */}
           <motion.div
             custom={0.4}
             initial="hidden"
@@ -137,7 +146,7 @@ export function Hero() {
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
                 aria-label={label}
-                className="p-2 rounded text-[var(--fg-faint)] hover:text-[var(--fg)] hover:bg-[var(--bg-tertiary)] transition-all"
+                className="p-2 rounded text-[var(--fg-3)] hover:text-[var(--fg)] hover:bg-[var(--bg-hover)] transition-all"
               >
                 <Icon size={16} />
               </a>
@@ -148,14 +157,14 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Medium blog"
-              className="text-[11px] font-mono text-[var(--fg-faint)] hover:text-[var(--fg)] transition-colors flex items-center gap-1"
+              className="text-[11px] font-mono text-[var(--fg-3)] hover:text-[var(--fg)] transition-colors flex items-center gap-1"
             >
               Medium <ExternalLink size={9} />
             </a>
           </motion.div>
         </div>
 
-        {/* Scroll hint */}
+        {/* Scroll indicator */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -166,7 +175,11 @@ export function Hero() {
           <motion.div
             animate={{ y: [0, 5, 0] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-            className="w-px h-10 bg-gradient-to-b from-[var(--accent)]/50 to-transparent"
+            className="w-px h-10"
+            style={{
+              background: `linear-gradient(to bottom, var(--fig-purple), transparent)`,
+              opacity: 0.5,
+            }}
           />
         </motion.div>
       </div>

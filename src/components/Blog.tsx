@@ -25,18 +25,18 @@ function PublicationCard({ pub }: { pub: (typeof publications)[number] }) {
   return (
     <motion.div
       layout
-      className="card p-5"
+      className="fig-panel p-5"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="chip bg-sky-500/10 border-sky-500/30 text-sky-400 text-[10px]">
+            <span className="chip-blue text-[10px]">
               {pub.type}
             </span>
             <span className="font-mono text-xs text-[var(--fg-muted)]">{pub.year}</span>
           </div>
           <h4 className="font-semibold text-sm text-[var(--fg)] leading-snug">{pub.title}</h4>
-          <p className="text-xs text-violet-400 font-mono mt-1">{pub.venue}</p>
+          <p className="text-xs font-mono mt-1" style={{ color: "var(--fig-purple)" }}>{pub.venue}</p>
         </div>
         {pub.link && (
           <a
@@ -55,7 +55,7 @@ function PublicationCard({ pub }: { pub: (typeof publications)[number] }) {
         <>
           <button
             onClick={() => setExpanded((v) => !v)}
-            className="mt-3 flex items-center gap-1 text-xs text-[var(--fg-muted)] hover:text-violet-400 transition-colors font-mono"
+            className="mt-3 flex items-center gap-1 text-xs text-[var(--fg-2)] transition-colors font-mono hover:text-[var(--fig-purple)]"
             aria-expanded={expanded}
           >
             {expanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
@@ -91,29 +91,31 @@ export function Blog({ posts }: BlogProps) {
       <div className="mb-16">
         <div className="flex items-center justify-between mb-8">
           <h3 className="text-xl font-bold text-[var(--fg)] flex items-center gap-2">
-            <BookOpen size={18} className="text-violet-400" />
+            <BookOpen size={18} style={{ color: "var(--fig-purple)" }} />
             Medium Articles
           </h3>
           <a
             href="https://medium.com/@shraddharao_"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-violet-400 hover:underline font-mono flex items-center gap-1"
+            className="text-sm hover:underline font-mono flex items-center gap-1"
+          style={{ color: "var(--fig-purple)" }}
           >
             View all <ExternalLink size={12} />
           </a>
         </div>
 
         {posts.length === 0 ? (
-          <div className="card p-8 text-center">
-            <p className="text-[var(--fg-muted)] text-sm">
+          <div className="fig-panel p-8 text-center">
+            <p className="text-[var(--fg-2)] text-sm">
               No articles loaded — check that the Medium RSS feed is reachable at build time.
             </p>
             <a
               href="https://medium.com/@shraddharao_"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm text-violet-400 hover:underline"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm hover:underline"
+              style={{ color: "var(--fig-purple)" }}
             >
               Read on Medium <ExternalLink size={12} />
             </a>
@@ -130,7 +132,7 @@ export function Blog({ posts }: BlogProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.07 }}
-                className="card p-5 flex flex-col hover:-translate-y-0.5 group"
+                className="fig-card p-5 flex flex-col"
               >
                 {post.thumbnail && (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -146,7 +148,7 @@ export function Blog({ posts }: BlogProps) {
                     <span key={cat} className="chip-default text-[10px]">{cat}</span>
                   ))}
                 </div>
-                <h4 className="font-semibold text-sm text-[var(--fg)] group-hover:text-violet-400 transition-colors leading-snug mb-2 flex-1">
+                <h4 className="font-semibold text-sm text-[var(--fg)] transition-colors leading-snug mb-2 flex-1">
                   {post.title}
                 </h4>
                 <p className="text-xs text-[var(--fg-muted)] leading-relaxed line-clamp-2 mb-4">

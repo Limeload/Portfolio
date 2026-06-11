@@ -21,13 +21,13 @@ export function BeyondKeyboard() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.07, duration: 0.4 }}
-            className="card p-5 flex flex-col items-center text-center gap-3 hover:-translate-y-1 transition-transform"
+            className="fig-panel p-5 flex flex-col items-center text-center gap-3 hover:-translate-y-1 transition-transform"
           >
             <span className="text-3xl" role="img" aria-label={hobby.name}>
               {hobby.emoji}
             </span>
             <h3 className="font-semibold text-sm text-[var(--fg)]">{hobby.name}</h3>
-            <p className="text-xs text-[var(--fg-muted)] leading-relaxed">{hobby.description}</p>
+            <p className="text-xs text-[var(--fg-2)] leading-relaxed">{hobby.description}</p>
           </motion.div>
         ))}
       </div>

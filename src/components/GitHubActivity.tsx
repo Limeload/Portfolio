@@ -48,13 +48,14 @@ export function GitHubActivity({ repos }: GitHubActivityProps) {
           href="https://github.com/Limeload"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-violet-400 hover:underline"
+          className="hover:underline"
+          style={{ color: "var(--fig-purple)" }}
         >
           github.com/Limeload
         </a>
       </p>
 
-      <div className="card p-6 mb-10 overflow-x-auto">
+      <div className="fig-panel p-6 mb-10 overflow-x-auto">
         <GitHubCalendar
           username="Limeload"
           colorScheme="dark"
@@ -62,7 +63,8 @@ export function GitHubActivity({ repos }: GitHubActivityProps) {
           blockMargin={4}
           fontSize={12}
           theme={{
-            dark: ["#1e1e38", "#4c1d95", "#7c3aed", "#a78bfa", "#ddd6fe"],
+            dark: ["#2c2c2c", "#4c1d95", "#7c3aed", "#a259ff", "#c084fc"],
+            light: ["#ebebeb", "#ddd6fe", "#a78bfa", "#7c3aed", "#4c1d95"],
           }}
         />
       </div>
@@ -81,12 +83,12 @@ export function GitHubActivity({ repos }: GitHubActivityProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.07 }}
-                className="card p-5 flex flex-col gap-3 hover:-translate-y-0.5 group"
+                className="fig-card p-5 flex flex-col gap-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Code2 size={14} className="text-[var(--fg-muted)]" />
-                    <span className="font-semibold text-sm text-[var(--fg)] group-hover:text-violet-400 transition-colors">
+                    <span className="font-semibold text-sm text-[var(--fg)] transition-colors">
                       {repo.name}
                     </span>
                   </div>
@@ -121,14 +123,15 @@ export function GitHubActivity({ repos }: GitHubActivityProps) {
           </div>
         </div>
       ) : (
-        <div className="card p-6 text-center">
-          <p className="text-sm text-[var(--fg-muted)]">
+        <div className="fig-panel p-6 text-center">
+          <p className="text-sm text-[var(--fg-2)]">
             Repository data unavailable &mdash; GitHub API rate limit or network error.{" "}
             <a
               href="https://github.com/Limeload"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-violet-400 hover:underline"
+              className="hover:underline"
+              style={{ color: "var(--fig-purple)" }}
             >
               View on GitHub &rarr;
             </a>

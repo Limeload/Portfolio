@@ -45,8 +45,8 @@ export function Resume() {
       </div>
 
       {/* PDF Viewer */}
-      <div className="mb-16 rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--bg-secondary)]">
-        <div className="flex items-center gap-2 px-4 py-3 border-b border-[var(--border)]">
+      <div className="mb-16 rounded-xl overflow-hidden border bg-[var(--bg-2)]" style={{ borderColor: "var(--border)" }}>
+        <div className="flex items-center gap-2 px-4 py-3 border-b" style={{ borderColor: "var(--border)" }}>
           <div className="flex gap-1.5">
             <div className="w-3 h-3 rounded-full bg-red-500/60" />
             <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
@@ -76,11 +76,12 @@ export function Resume() {
               role="tab"
               aria-selected={activeFilter === cat}
               onClick={() => setActiveFilter(cat)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all ${
+              className={`px-3 py-1.5 rounded text-[11px] font-mono font-medium transition-all ${
                 activeFilter === cat
-                  ? "bg-violet-600 text-white"
-                  : "bg-[var(--bg-secondary)] text-[var(--fg-muted)] hover:border-violet-500/50 border border-[var(--border)]"
+                  ? "text-white"
+                  : "text-[var(--fg-2)] border border-[var(--border)] bg-[var(--bg-3)]"
               }`}
+              style={activeFilter === cat ? { background: "var(--fig-purple)" } : {}}
             >
               {cat}
             </button>
@@ -95,9 +96,9 @@ export function Resume() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.06 }}
-              className="card p-5"
+              className="fig-panel p-5"
             >
-              <h4 className="font-mono text-xs font-semibold text-violet-400 uppercase tracking-widest mb-4">
+              <h4 className="fig-section-label mb-4">
                 {group.category}
               </h4>
               <div className="flex flex-wrap gap-2">
@@ -117,24 +118,24 @@ export function Resume() {
         {/* Certifications */}
         <div>
           <h3 className="text-xl font-bold text-[var(--fg)] mb-6 flex items-center gap-2">
-            <Award size={18} className="text-violet-400" />
+            <Award size={18} style={{ color: "var(--fig-purple)" }} />
             Certifications
           </h3>
           <ul className="space-y-4">
             {certifications.map((cert) => (
-              <li key={cert.title} className="card p-4 flex items-start gap-4">
-                <div className="mt-0.5 w-2 h-2 rounded-full bg-violet-500 shrink-0" />
+              <li key={cert.title} className="fig-panel p-4 flex items-start gap-4">
+                <div className="mt-0.5 w-2 h-2 rounded-full shrink-0" style={{ background: "var(--fig-purple)" }} />
                 <div className="flex-1 min-w-0">
                   <a
                     href={cert.credentialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-sm text-[var(--fg)] hover:text-violet-400 transition-colors flex items-center gap-1 flex-wrap"
+                    className="font-semibold text-sm text-[var(--fg)] transition-colors flex items-center gap-1 flex-wrap hover:text-[var(--fig-purple)]"
                   >
                     {cert.title}
                     <ExternalLink size={12} className="shrink-0 opacity-60" />
                   </a>
-                  <p className="text-xs text-[var(--fg-muted)] mt-0.5">
+                  <p className="text-xs text-[var(--fg-2)] mt-0.5">
                     {cert.issuer} · {cert.validity}
                   </p>
                 </div>
@@ -146,17 +147,17 @@ export function Resume() {
         {/* Education */}
         <div>
           <h3 className="text-xl font-bold text-[var(--fg)] mb-6 flex items-center gap-2">
-            <GraduationCap size={18} className="text-violet-400" />
+            <GraduationCap size={18} style={{ color: "var(--fig-blue)" }} />
             Education
           </h3>
           <ul className="space-y-4">
             {education.map((edu) => (
-              <li key={edu.school} className="card p-4 flex items-start gap-4">
-                <div className="mt-0.5 w-2 h-2 rounded-full bg-sky-400 shrink-0" />
+              <li key={edu.school} className="fig-panel p-4 flex items-start gap-4">
+                <div className="mt-0.5 w-2 h-2 rounded-full shrink-0" style={{ background: "var(--fig-blue)" }} />
                 <div>
                   <p className="font-semibold text-sm text-[var(--fg)]">{edu.school}</p>
-                  <p className="text-xs text-violet-400 font-mono mt-0.5">{edu.program}</p>
-                  <p className="text-xs text-[var(--fg-muted)] mt-0.5">
+                  <p className="text-xs font-mono mt-0.5" style={{ color: "var(--fig-purple)" }}>{edu.program}</p>
+                  <p className="text-xs text-[var(--fg-2)] mt-0.5">
                     {edu.location} · {edu.period}
                   </p>
                 </div>

@@ -7,43 +7,13 @@ import { awards, type AwardCategory } from "@/data/awards";
 
 const CATEGORY_META: Record<
   AwardCategory,
-  { label: string; icon: React.ReactNode; color: string; bg: string; border: string }
+  { label: string; icon: React.ReactNode; chipClass: string }
 > = {
-  certification: {
-    label: "Certification",
-    icon: <Award size={14} />,
-    color: "text-violet-400",
-    bg: "bg-violet-500/10",
-    border: "border-violet-500/30",
-  },
-  hackathon: {
-    label: "Hackathon",
-    icon: <Trophy size={14} />,
-    color: "text-yellow-400",
-    bg: "bg-yellow-500/10",
-    border: "border-yellow-500/30",
-  },
-  scholarship: {
-    label: "Scholarship",
-    icon: <Star size={14} />,
-    color: "text-sky-400",
-    bg: "bg-sky-500/10",
-    border: "border-sky-500/30",
-  },
-  recognition: {
-    label: "Recognition",
-    icon: <Star size={14} />,
-    color: "text-pink-400",
-    bg: "bg-pink-500/10",
-    border: "border-pink-500/30",
-  },
-  speaking: {
-    label: "Speaking",
-    icon: <Mic size={14} />,
-    color: "text-emerald-400",
-    bg: "bg-emerald-500/10",
-    border: "border-emerald-500/30",
-  },
+  certification: { label: "Certification", icon: <Award size={14} />, chipClass: "chip-purple" },
+  hackathon:     { label: "Hackathon",     icon: <Trophy size={14} />, chipClass: "chip-blue" },
+  scholarship:   { label: "Scholarship",   icon: <Star size={14} />,   chipClass: "chip-blue" },
+  recognition:   { label: "Recognition",   icon: <Star size={14} />,   chipClass: "chip-purple" },
+  speaking:      { label: "Speaking",      icon: <Mic size={14} />,    chipClass: "chip-green" },
 };
 
 export function Awards() {
@@ -63,10 +33,10 @@ export function Awards() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.06 }}
-              className="card p-5 flex flex-col gap-3"
+              className="fig-panel p-5 flex flex-col gap-3"
             >
               <div className="flex items-start justify-between gap-3">
-                <span className={`chip ${meta.bg} ${meta.border} ${meta.color} text-xs`}>
+                <span className={`${meta.chipClass} text-xs`}>
                   {meta.icon}
                   <span className="ml-1">{meta.label}</span>
                 </span>
@@ -75,7 +45,7 @@ export function Awards() {
                     href={award.credentialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[var(--fg-muted)] hover:text-violet-400 transition-colors"
+                    className="text-[var(--fg-3)] transition-colors hover:text-[var(--fig-purple)]"
                     aria-label="View credential"
                   >
                     <ExternalLink size={13} />
@@ -85,13 +55,13 @@ export function Awards() {
 
               <div>
                 <h3 className="font-semibold text-sm text-[var(--fg)] leading-snug">{award.title}</h3>
-                <p className="text-xs font-mono text-[var(--fg-muted)] mt-1">
+                <p className="text-xs font-mono text-[var(--fg-2)] mt-1">
                   {award.issuer} · {award.date}
                 </p>
               </div>
 
               {award.description && (
-                <p className="text-xs text-[var(--fg-muted)] leading-relaxed">{award.description}</p>
+                <p className="text-xs text-[var(--fg-2)] leading-relaxed">{award.description}</p>
               )}
             </motion.div>
           );
