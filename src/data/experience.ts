@@ -16,7 +16,7 @@ export const experience: ExperienceItem[] = [
     id: "patient-studio",
     role: "UI Engineer Intern",
     company: "Patient Studio",
-    location: "Remote",
+    location: "USA, Remote",
     startDate: "Sep 2021",
     endDate: "Mar 2022",
     description: [
@@ -27,4 +27,19 @@ export const experience: ExperienceItem[] = [
     ],
     skills: ["React Native", "Apollo GraphQL", "TypeScript", "REST APIs", "WebSockets"],
   },
+  {
+    id: "streamoid",
+    role: "Fashion Consultant",
+    company: "Streamoid - AI for Fashion Retail",
+    location: "India, On-site",
+    startDate: "Aug 2018",
+    endDate: "Jan 2019",
+    description: [
+      "Structured high-quality metadata for fashion products to support ML model training and visual search.",
+      "Built a pipeline for inventory categorization and created thousands of activewear image combinations.",
+      "Helped streamline AI-powered fashion tagging systems by annotating product images with bounding boxes.",
+    ],
+    skills: ["Data Annotation", "Metadata Structuring", "Inventory Categorization", "Visual Search", "Computer Vision"],
+
+  }
 ];

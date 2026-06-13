@@ -71,7 +71,7 @@ export function Hero() {
             className="font-semibold tracking-tight text-[var(--fg)] leading-[1.1] mb-3"
             style={{ fontSize: "clamp(36px, 7vw, 68px)", letterSpacing: "-0.03em" }}
           >
-            Manikonda Shraddha Rao
+          Shraddha Rao
           </motion.h1>
 
           {/* Gradient subtitle */}
@@ -94,8 +94,7 @@ export function Hero() {
             variants={fadeUp}
             className="text-[14px] text-[var(--fg-2)] leading-[1.65] max-w-[480px] mb-10"
           >
-            I build end-to-end intelligent systems &mdash; from ML pipelines and LLM integrations to
-            production web apps. GPT-4o, Gemini, Llama, FastAPI, Next.js, Docker.
+           Turning &quot;what if...&quot; into working software. Building AI agents, LLM applications, and production systems with GPT-4o, Gemini, Llama, FastAPI, Next.js, and Docker.
           </motion.p>
 
           {/* CTA row */}
