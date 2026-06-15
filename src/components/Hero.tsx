@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Mail, MapPin, ExternalLink, FileText, Code2 } from "lucide-react";
 import { LinkedInIcon } from "./icons/LinkedInIcon";
+import { VoiceAgent } from "./VoiceAgent";
 
 const SOCIAL_LINKS = [
   { href: "https://github.com/Limeload", icon: Code2, label: "GitHub" },
@@ -46,8 +47,9 @@ export function Hero() {
       />
 
       <div className="max-w-7xl mx-auto w-full pt-20">
-        {/* Figma-style floating panel */}
-        <div className="max-w-2xl">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        {/* Bio panel */}
+        <div>
           {/* Location chip */}
           <motion.div
             custom={0}
@@ -162,6 +164,10 @@ export function Hero() {
               Medium <ExternalLink size={9} />
             </a>
           </motion.div>
+        </div>
+
+        {/* Voice Agent — right column */}
+        <VoiceAgent />
         </div>
 
         {/* Scroll indicator */}

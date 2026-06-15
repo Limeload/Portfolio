@@ -257,4 +257,47 @@ export const projects: Project[] = [
     image: "/projects/computer-vision-app.png",
     featured: true,
   },
+  {
+    id: "nlp-text-analysis",
+    title: "NLP Text Analysis",
+    tagline: "An NLP application that analyzes and interprets textual data using AI techniques.",
+    description: "A full-stack application that leverages NLP techniques to analyze and interpret textual data. The system integrates with various data sources to provide comprehensive insights.",
+    bullets: [
+      "AI-powered NLP for text analysis and interpretation.",
+      "Integration with multiple data sources for comprehensive insights.",
+      "User-friendly interface for easy interaction.",
+      "Continuous learning from user interactions to improve analysis accuracy.",
+    ],
+    lessonsLearned: [
+      "NLP techniques can provide valuable insights but require careful data preprocessing.",
+      "Integration with multiple data sources improves the comprehensiveness of analysis.",
+      "User-friendly interfaces are crucial for effective interaction with AI systems.",
+    ],
+    category: ["AI-ML", "Full-Stack"],
+    tech: ["Python", "JavaScript", "Node.js", "React", "LLMs", "Docker"],
+    githubUrl: "https://github.com/Limeload/nlp-text-analysis",
+    demoUrl: "",
+    image: "/projects/nlp-text-analysis.png",
+    featured: true,
+  },
+  {id: "ai-ml-research", title: "AI/ML Research",
+   tagline: "A collection of AI/ML research projects and experiments.",
+   description: "A repository of various AI/ML research projects and experiments, showcasing different techniques and methodologies in the field of artificial intelligence and machine learning.",
+   bullets: [
+    "Exploration of various AI/ML algorithms and techniques.",
+    "Implementation of research experiments and prototypes.",
+    "Documentation of findings and insights from research activities."
+  ],
+  lessonsLearned: [
+    "Research in AI/ML requires continuous learning and adaptation to new techniques.",
+    "Experimentation is key to understanding the strengths and limitations of different algorithms.",
+    "Collaboration and knowledge sharing enhance the research process."
+  ],
+  category: ["AI-ML"],
+  tech: ["Python", "TensorFlow", "PyTorch", "scikit-learn"],
+  githubUrl: "https://github.com/Limeload/ai-ml-research",
+  demoUrl: "",
+  image: "/projects/ai-ml-research.png",
+  featured: true
+}
 ];
