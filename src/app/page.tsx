@@ -13,14 +13,20 @@ import { Contact } from "@/components/Contact";
 
 async function getMediumPosts() {
   try {
-    const baseUrl =
-      process.env.NEXT_PUBLIC_BASE_URL ?? "https://manikonda-shraddha-rao.vercel.app";
-    const res = await fetch(`${baseUrl}/api/medium`, {
-      next: { revalidate: 3600 },
-    });
+    const res = await fetch(
+      "https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@shraddharao_",
+      { next: { revalidate: 3600 } }
+    );
     if (!res.ok) return [];
     const data = await res.json();
-    return data.items ?? [];
+    return (data.items ?? []).slice(0, 6).map((item: Record<string, unknown>) => ({
+      title: item.title as string,
+      link: item.link as string,
+      pubDate: item.pubDate as string,
+      thumbnail: item.thumbnail as string | undefined,
+      description: ((item.description as string) ?? "").replace(/<[^>]*>/g, "").slice(0, 200),
+      categories: (item.categories as string[] | undefined) ?? [],
+    }));
   } catch {
     return [];
   }
