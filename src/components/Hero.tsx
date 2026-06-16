@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Mail, MapPin, ExternalLink, FileText, Code2 } from "lucide-react";
 import { LinkedInIcon } from "./icons/LinkedInIcon";
+import { VoiceAgent } from "./VoiceAgent";
 
 const SOCIAL_LINKS = [
   { href: "https://github.com/Limeload", icon: Code2, label: "GitHub" },
@@ -46,8 +47,9 @@ export function Hero() {
       />
 
       <div className="max-w-7xl mx-auto w-full pt-20">
-        {/* Figma-style floating panel */}
-        <div className="max-w-2xl">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        {/* Bio panel */}
+        <div>
           {/* Location chip */}
           <motion.div
             custom={0}
@@ -71,7 +73,7 @@ export function Hero() {
             className="font-semibold tracking-tight text-[var(--fg)] leading-[1.1] mb-3"
             style={{ fontSize: "clamp(36px, 7vw, 68px)", letterSpacing: "-0.03em" }}
           >
-            Manikonda Shraddha Rao
+          Shraddha Rao
           </motion.h1>
 
           {/* Gradient subtitle */}
@@ -94,8 +96,7 @@ export function Hero() {
             variants={fadeUp}
             className="text-[14px] text-[var(--fg-2)] leading-[1.65] max-w-[480px] mb-10"
           >
-            I build end-to-end intelligent systems &mdash; from ML pipelines and LLM integrations to
-            production web apps. GPT-4o, Gemini, Llama, FastAPI, Next.js, Docker.
+           Turning &quot;what if...&quot; into working software. Building AI agents, LLM applications, and production systems with GPT-4o, Gemini, Llama, FastAPI, Next.js, and Docker.
           </motion.p>
 
           {/* CTA row */}
@@ -163,6 +164,10 @@ export function Hero() {
               Medium <ExternalLink size={9} />
             </a>
           </motion.div>
+        </div>
+
+        {/* Voice Agent — right column */}
+        <VoiceAgent />
         </div>
 
         {/* Scroll indicator */}
