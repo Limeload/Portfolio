@@ -44,24 +44,26 @@ export function Nav() {
       {/* ── Figma toolbar row ── */}
       <div className="max-w-screen-xl mx-auto px-4 sm:px-6 h-[48px] flex items-center justify-between gap-4">
 
-        {/* Logo — Figma's "file name" style */}
+        {/* Logo — geometric SR monogram */}
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="flex items-center gap-2 shrink-0 group"
+          className="shrink-0 group transition-opacity hover:opacity-70"
           aria-label="Back to top"
         >
-          {/* Figma-style app icon */}
-          <span className="
-            w-6 h-6 rounded flex items-center justify-center text-white text-[11px] font-bold
-            bg-[var(--colors-primary)] group-hover:opacity-90 transition-opacity
-          ">
-            S
-          </span>
-          <span className="font-medium text-[13px] text-[var(--fg-2)] group-hover:text-[var(--fg)] transition-colors hidden sm:block">
-            shraddha.portfolio
-          </span>
-          {/* Figma's "unsaved" indicator — always show as saved */}
-          <span className="hidden sm:block w-1.5 h-1.5 rounded-full bg-[var(--fg-3)] opacity-40" />
+          <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden>
+            {/* Outer circle */}
+            <circle cx="21" cy="21" r="19.5" stroke="currentColor" strokeWidth="1.5" fill="none" />
+            {/* Inner circle (double-ring classic effect) */}
+            <circle cx="21" cy="21" r="16" stroke="currentColor" strokeWidth="0.6" strokeOpacity="0.35" fill="none" />
+            {/* SR initials */}
+            <text
+              x="50%" y="55%" dominantBaseline="middle" textAnchor="middle"
+               font-family= "Major Mono Display, monospace" fontWeight="400" fontSize="22"
+              fill="currentColor"
+            >
+              SR
+            </text>
+          </svg>
         </button>
 
         {/* Center — tool links (Figma toolbar center section) */}

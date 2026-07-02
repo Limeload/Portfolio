@@ -11,15 +11,24 @@ import { Awards } from "@/components/Awards";
 import { XFeed } from "@/components/XFeed";
 import { Contact } from "@/components/Contact";
 
-async function getMediumPosts() {
+interface BlogPost {
+  title: string;
+  link: string;
+  pubDate: string;
+  thumbnail?: string;
+  description: string;
+  categories: string[];
+}
+
+async function fetchRss2JsonPosts(rssUrl: string, limit = 6): Promise<BlogPost[]> {
   try {
     const res = await fetch(
-      "https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@shraddharao_",
+      `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`,
       { next: { revalidate: 3600 } }
     );
     if (!res.ok) return [];
     const data = await res.json();
-    return (data.items ?? []).slice(0, 6).map((item: Record<string, unknown>) => ({
+    return (data.items ?? []).slice(0, limit).map((item: Record<string, unknown>) => ({
       title: item.title as string,
       link: item.link as string,
       pubDate: item.pubDate as string,
@@ -30,6 +39,14 @@ async function getMediumPosts() {
   } catch {
     return [];
   }
+}
+
+function getMediumPosts() {
+  return fetchRss2JsonPosts("https://medium.com/feed/@shraddharao_");
+}
+
+function getSubstackPosts() {
+  return fetchRss2JsonPosts("https://livedthebook.substack.com/feed");
 }
 
 async function getGitHubRepos() {
@@ -69,8 +86,9 @@ async function getGitHubRepos() {
 }
 
 export default async function Home() {
-  const [mediumPosts, githubRepos] = await Promise.all([
+  const [mediumPosts, substackPosts, githubRepos] = await Promise.all([
     getMediumPosts(),
+    getSubstackPosts(),
     getGitHubRepos(),
   ]);
 
@@ -80,7 +98,7 @@ export default async function Home() {
       <Resume />
       <Experience />
       <Projects />
-      <Blog posts={mediumPosts} />
+      <Blog posts={mediumPosts} substackPosts={substackPosts} />
       <GitHubActivity repos={githubRepos} />
       <Videos />
       <AgentSessions />
