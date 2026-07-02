@@ -6,7 +6,7 @@ import { ExternalLink, Calendar, ChevronDown, ChevronUp, BookOpen } from "lucide
 import { SectionWrapper } from "./SectionWrapper";
 import { publications } from "@/data/publications";
 
-interface MediumPost {
+interface BlogPost {
   title: string;
   link: string;
   pubDate: string;
@@ -16,7 +16,8 @@ interface MediumPost {
 }
 
 interface BlogProps {
-  posts: MediumPost[];
+  posts: BlogPost[];
+  substackPosts: BlogPost[];
 }
 
 function PublicationCard({ pub }: { pub: (typeof publications)[number] }) {
@@ -80,7 +81,75 @@ function PublicationCard({ pub }: { pub: (typeof publications)[number] }) {
   );
 }
 
-export function Blog({ posts }: BlogProps) {
+function PostGrid({ posts, emptyHref, emptyLabel }: { posts: BlogPost[]; emptyHref: string; emptyLabel: string }) {
+  if (posts.length === 0) {
+    return (
+      <div className="fig-panel p-8 text-center">
+        <p className="text-[var(--fg-2)] text-sm">No articles loaded.</p>
+        <a
+          href={emptyHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-flex items-center gap-1.5 text-sm hover:underline"
+          style={{ color: "var(--fig-purple)" }}
+        >
+          {emptyLabel} <ExternalLink size={12} />
+        </a>
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {posts.map((post, i) => (
+        <motion.a
+          key={post.link}
+          href={post.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: i * 0.07 }}
+          className="fig-card p-5 flex flex-col"
+        >
+          {post.thumbnail && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={post.thumbnail}
+              alt={post.title}
+              className="w-full h-36 object-cover rounded-lg mb-4"
+              loading="lazy"
+            />
+          )}
+          <div className="flex flex-wrap gap-1.5 mb-2">
+            {post.categories.slice(0, 3).map((cat) => (
+              <span key={cat} className="chip-default text-[10px]">{cat}</span>
+            ))}
+          </div>
+          <h4 className="font-semibold text-sm text-[var(--fg)] transition-colors leading-snug mb-2 flex-1">
+            {post.title}
+          </h4>
+          <p className="text-xs text-[var(--fg-muted)] leading-relaxed line-clamp-2 mb-4">
+            {post.description.replace(/<[^>]*>/g, "")}
+          </p>
+          <div className="flex items-center gap-3 text-xs text-[var(--fg-muted)] font-mono mt-auto">
+            <span className="flex items-center gap-1">
+              <Calendar size={10} />
+              {new Date(post.pubDate).toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+              })}
+            </span>
+          </div>
+        </motion.a>
+      ))}
+    </div>
+  );
+}
+
+export function Blog({ posts, substackPosts }: BlogProps) {
   return (
     <SectionWrapper id="blog" tinted index={4}>
       <div className="section-divider" />
@@ -99,75 +168,32 @@ export function Blog({ posts }: BlogProps) {
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm hover:underline font-mono flex items-center gap-1"
-          style={{ color: "var(--fig-purple)" }}
+            style={{ color: "var(--fig-purple)" }}
           >
             View all <ExternalLink size={12} />
           </a>
         </div>
+        <PostGrid posts={posts} emptyHref="https://medium.com/@shraddharao_" emptyLabel="Read on Medium" />
+      </div>
 
-        {posts.length === 0 ? (
-          <div className="fig-panel p-8 text-center">
-            <p className="text-[var(--fg-2)] text-sm">
-              No articles loaded — check that the Medium RSS feed is reachable at build time.
-            </p>
-            <a
-              href="https://medium.com/@shraddharao_"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm hover:underline"
-              style={{ color: "var(--fig-purple)" }}
-            >
-              Read on Medium <ExternalLink size={12} />
-            </a>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {posts.map((post, i) => (
-              <motion.a
-                key={post.link}
-                href={post.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.07 }}
-                className="fig-card p-5 flex flex-col"
-              >
-                {post.thumbnail && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={post.thumbnail}
-                    alt={post.title}
-                    className="w-full h-36 object-cover rounded-lg mb-4"
-                    loading="lazy"
-                  />
-                )}
-                <div className="flex flex-wrap gap-1.5 mb-2">
-                  {post.categories.slice(0, 3).map((cat) => (
-                    <span key={cat} className="chip-default text-[10px]">{cat}</span>
-                  ))}
-                </div>
-                <h4 className="font-semibold text-sm text-[var(--fg)] transition-colors leading-snug mb-2 flex-1">
-                  {post.title}
-                </h4>
-                <p className="text-xs text-[var(--fg-muted)] leading-relaxed line-clamp-2 mb-4">
-                  {post.description.replace(/<[^>]*>/g, "")}
-                </p>
-                <div className="flex items-center gap-3 text-xs text-[var(--fg-muted)] font-mono mt-auto">
-                  <span className="flex items-center gap-1">
-                    <Calendar size={10} />
-                    {new Date(post.pubDate).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                      year: "numeric",
-                    })}
-                  </span>
-                </div>
-              </motion.a>
-            ))}
-          </div>
-        )}
+      {/* Substack posts */}
+      <div className="mb-16">
+        <div className="flex items-center justify-between mb-8">
+          <h3 className="text-xl font-bold text-[var(--fg)] flex items-center gap-2">
+            <BookOpen size={18} style={{ color: "var(--fig-purple)" }} />
+            Substack
+          </h3>
+          <a
+            href="https://livedthebook.substack.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm hover:underline font-mono flex items-center gap-1"
+            style={{ color: "var(--fig-purple)" }}
+          >
+            View all <ExternalLink size={12} />
+          </a>
+        </div>
+        <PostGrid posts={substackPosts} emptyHref="https://livedthebook.substack.com" emptyLabel="Read on Substack" />
       </div>
 
       {/* Publications */}
