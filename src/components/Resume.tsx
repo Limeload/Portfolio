@@ -34,7 +34,7 @@ export function Resume() {
           <p className="section-sub">Skills, certifications, and education at a glance.</p>
         </div>
         <a
-          href="/resume.pdf"
+          href="/Manikonda_Rao_Resume.pdf"
           download
           className="btn-primary shrink-0"
           aria-label="Download resume PDF"
