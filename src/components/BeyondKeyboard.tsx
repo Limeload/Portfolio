@@ -16,11 +16,11 @@ const HOBBY_ICONS: Record<string, LucideIcon> = {
 
 export function BeyondKeyboard() {
   return (
-    <SectionWrapper id="beyond" tinted index={8}>
+    <SectionWrapper id="beyond" tinted index={6}>
       <div className="section-divider" />
-      <h2 className="section-heading mb-2">Beyond the Keyboard</h2>
+      <h2 className="section-heading mb-2">Beyond the Studio</h2>
       <p className="section-sub mb-12">
-        The things that keep me curious, grounded, and human outside of engineering.
+        The things that keep me curious, observant, and human outside of design work.
       </p>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">

@@ -71,10 +71,10 @@ function VideoCard({ video }: { video: (typeof videos)[number] }) {
 
 export function Videos() {
   return (
-    <SectionWrapper id="videos" tinted index={6}>
+    <SectionWrapper id="videos" tinted index={5}>
       <div className="section-divider" />
       <h2 className="section-heading mb-2">Talks & Videos</h2>
-      <p className="section-sub mb-12">Walkthroughs, talks, and technical deep-dives.</p>
+      <p className="section-sub mb-12">Design walkthroughs, research process breakdowns, and critique sessions.</p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {videos.map((v) => (

@@ -18,7 +18,7 @@ const CATEGORY_META: Record<
 
 export function Awards() {
   return (
-    <SectionWrapper id="awards" index={9}>
+    <SectionWrapper id="awards" index={7}>
       <div className="section-divider" />
       <h2 className="section-heading mb-2">Accomplishments & Awards</h2>
       <p className="section-sub mb-12">Credentials, competitions, and community contributions.</p>

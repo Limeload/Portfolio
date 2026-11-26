@@ -11,28 +11,28 @@ export const videos: Video[] = [
   {
     id: "video-1",
     youtubeId: "PLACEHOLDER_VIDEO_ID_1",
-    title: "Building a Churn Prediction Pipeline — End to End",
+    title: "Figma Prototype Walkthrough — Trust Patterns for Private AI",
     description:
-      "A walkthrough of building the Bank/Telco churn ensemble system from data ingestion through FastAPI deployment.",
-    date: "2025-03-01",
-    tags: ["ML", "FastAPI", "Docker"],
+      "A screen-recorded walkthrough of the trust patterns design system: component architecture, variable token structure, and how the approval ledger interaction was prototyped.",
+    date: "2025-04-01",
+    tags: ["Figma", "Design Systems", "AI Product Design"],
   },
   {
     id: "video-2",
     youtubeId: "PLACEHOLDER_VIDEO_ID_2",
-    title: "Brain Tumor Classification: Transfer Learning Deep Dive",
+    title: "UX Research Process — Permit Review Inbox",
     description:
-      "Hands-on session covering Xception fine-tuning, class balancing, and Streamlit dashboard integration.",
-    date: "2025-01-15",
-    tags: ["Deep Learning", "TensorFlow", "Medical AI"],
+      "A process breakdown of the Chicago permit UX research project: interview synthesis, journey mapping, and how research findings drove the status model redesign.",
+    date: "2025-02-15",
+    tags: ["UX Research", "Journey Mapping", "Civic Design"],
   },
   {
     id: "video-3",
     youtubeId: "PLACEHOLDER_VIDEO_ID_3",
-    title: "LangChain Agents + Thompson Sampling for Feed Ranking",
+    title: "Accessibility Deep Dive — WCAG 2.2 Audit in Practice",
     description:
-      "Exploring how exploration strategies prevent filter bubbles in the X Recommendation Engine.",
-    date: "2024-11-20",
-    tags: ["LangChain", "LLM", "Recommendation Systems"],
+      "Live screen-reader testing session on the parent/teacher learning report — showing how VoiceOver and keyboard navigation informed the redesign.",
+    date: "2025-01-10",
+    tags: ["Accessibility", "WCAG 2.2", "Screen Reader"],
   },
 ];

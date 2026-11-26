@@ -10,9 +10,8 @@ const NAV_LINKS = [
   { label: "Experience", href: "#experience" },
   { label: "Projects",   href: "#projects" },
   { label: "Blog",       href: "#blog" },
-  { label: "GitHub",     href: "#github" },
   { label: "Videos",     href: "#videos" },
-  { label: "Sessions",   href: "#sessions" },
+  { label: "Awards",     href: "#awards" },
   { label: "Contact",    href: "#contact" },
 ];
 
