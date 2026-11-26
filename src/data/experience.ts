@@ -14,32 +14,33 @@ export interface ExperienceItem {
 export const experience: ExperienceItem[] = [
   {
     id: "patient-studio",
-    role: "UI Engineer Intern",
+    role: "UI Engineer — Design-to-Code",
     company: "Patient Studio",
     location: "USA, Remote",
     startDate: "Sep 2021",
     endDate: "Mar 2022",
     description: [
-      "Built React Native UI components with Apollo GraphQL queries and mutations for a patient management platform.",
-      "Facilitated daily stand-ups and coordinated cross-functional sprint delivery across design, backend, and QA teams.",
-      "Built dynamic patient form pages with reusable components and REST/GraphQL API integrations, reducing form build time by ~40%.",
-      "Launched a real-time patient–doctor chat widget with WebSocket integration, improving in-app communication response times.",
+      "Partnered with product and design to implement React Native UI components from Figma specs — including patient intake forms, appointment flows, and in-app messaging.",
+      "Translated design system components into reusable React Native primitives, reducing time-to-implementation for new screens by ~40% across the team.",
+      "Collaborated in daily design reviews, contributing UX feedback on component states, edge cases, and accessibility issues before development hand-off.",
+      "Built a real-time patient–doctor chat widget with WebSocket integration — contributed to the interaction spec alongside the design lead.",
+      "Coordinated cross-functional sprint delivery across design, backend, and QA, acting as the bridge between Figma prototypes and production implementation.",
     ],
-    skills: ["React Native", "Apollo GraphQL", "TypeScript", "REST APIs", "WebSockets"],
+    skills: ["React Native", "Figma hand-off", "Design Systems", "Component Architecture", "UX Collaboration"],
   },
   {
     id: "streamoid",
-    role: "Fashion Consultant",
-    company: "Streamoid - AI for Fashion Retail",
+    role: "Visual Taxonomy & Fashion Consultant",
+    company: "Streamoid — AI for Fashion Retail",
     location: "India, On-site",
     startDate: "Aug 2018",
     endDate: "Jan 2019",
     description: [
-      "Structured high-quality metadata for fashion products to support ML model training and visual search.",
-      "Built a pipeline for inventory categorization and created thousands of activewear image combinations.",
-      "Helped streamline AI-powered fashion tagging systems by annotating product images with bounding boxes.",
+      "Defined structured visual taxonomies for fashion product metadata, directly shaping the ontology used by Streamoid's AI-powered visual search and recommendation models.",
+      "Applied fashion design expertise (Raffles Design Institute graduate) to annotate product images with bounding boxes, style attributes, and category labels — building the training dataset for ML classification models.",
+      "Collaborated with engineers to validate visual search output quality, surfacing labeling inconsistencies that degraded model accuracy.",
+      "Built and documented activewear image combination pipelines, creating thousands of outfit compositions used in lookbook recommendation features.",
     ],
-    skills: ["Data Annotation", "Metadata Structuring", "Inventory Categorization", "Visual Search", "Computer Vision"],
-
-  }
+    skills: ["Visual Design", "Information Architecture", "Data Annotation", "Fashion Taxonomy", "Visual Search"],
+  },
 ];

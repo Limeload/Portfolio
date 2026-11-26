@@ -2,80 +2,119 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, X, ChevronRight, Lightbulb, Code2 } from "lucide-react";
+import { ExternalLink, X, ChevronRight, Lightbulb, BookOpen } from "lucide-react";
 import { SectionWrapper } from "./SectionWrapper";
 import { projects, type Project, type ProjectCategory } from "@/data/projects";
 
 type Filter = "All" | ProjectCategory;
-const FILTERS: Filter[] = ["All", "AI-ML", "LLM", "Full-Stack"];
+const FILTERS: Filter[] = [
+  "All",
+  "Prototyping",
+  "UI Design",
+  "Interaction Design",
+  "AI Product Design",
+  "UX Research",
+  "UX Writing",
+  "Accessibility",
+  "Design Systems",
+];
+
+/* Warhol 6-color cycle for cards */
+const CARD_COLORS = ["#FFE033", "#E8004D", "#00C8FF", "#FF5A1F", "#A8E63D", "#9B00FF"];
+const CARD_TEXT   = ["#0A0A0A", "#ffffff", "#0A0A0A", "#ffffff", "#0A0A0A", "#ffffff"];
 
 function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
+  const color = CARD_COLORS[projects.indexOf(project) % 6];
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      style={{ background: "rgba(10,10,10,0.75)" }}
       onClick={onClose}
       role="dialog"
       aria-modal
       aria-label={project.title}
     >
       <motion.div
-        initial={{ scale: 0.95, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.95, opacity: 0 }}
-        transition={{ duration: 0.2 }}
-        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto fig-panel bg-[var(--bg-2)] p-6 sm:p-8"
+        initial={{ scale: 0.9, opacity: 0, rotate: -1 }}
+        animate={{ scale: 1, opacity: 1, rotate: 0 }}
+        exit={{ scale: 0.9, opacity: 0 }}
+        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto"
+        style={{
+          background: "#FAFAF5",
+          border: "3px solid #0A0A0A",
+          borderRadius: "4px",
+          boxShadow: `8px 8px 0 ${color}, 12px 12px 0 #0A0A0A`,
+          padding: "32px",
+        }}
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-lg text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--bg-secondary)] transition-colors"
+          className="absolute top-4 right-4 p-2 font-black transition-colors"
+          style={{ color: "#0A0A0A", borderRadius: "2px" }}
+          onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#FFE033")}
+          onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = "transparent")}
           aria-label="Close modal"
         >
           <X size={18} />
         </button>
 
+        {/* Stage label */}
+        <p className="text-[10px] font-black uppercase tracking-widest mb-3" style={{ color: "var(--fg-4)" }}>
+          {project.stage}
+        </p>
+
         <div className="flex flex-wrap gap-2 mb-4">
           {project.category.map((cat) => (
-            <span key={cat} className="chip-purple text-xs">
-              {cat}
-            </span>
+            <span key={cat} className="chip-purple text-xs">{cat}</span>
           ))}
         </div>
 
-        <h3 className="text-2xl font-bold text-[var(--fg)] mb-2">{project.title}</h3>
-        <p className="text-[var(--fg-muted)] text-sm leading-relaxed mb-6">{project.description}</p>
-
-        <div className="rounded-lg border border-dashed border-[var(--border)] p-6 mb-6 text-center">
-          <p className="text-xs font-mono text-[var(--fg-muted)]">[ Architecture diagram &mdash; add your image here ]</p>
-        </div>
+        <h3
+          className="text-2xl font-black text-[var(--fg)] mb-2 uppercase"
+          style={{ fontFamily: "var(--font-anton), Anton, sans-serif", textShadow: `2px 2px 0 ${color}` }}
+        >
+          {project.title}
+        </h3>
+        <p className="text-sm leading-relaxed mb-6" style={{ color: "var(--fg-3)" }}>{project.description}</p>
 
         <div className="mb-6">
-          <h4 className="font-semibold text-sm text-[var(--fg)] mb-3 flex items-center gap-2">
-            <ChevronRight size={14} style={{ color: "var(--fig-purple)" }} />
-            Key Features
+          <h4 className="font-black text-sm text-[var(--fg)] mb-3 flex items-center gap-2 uppercase tracking-wide">
+            <ChevronRight size={14} style={{ color: "#E8004D" }} />
+            Key Design Decisions
           </h4>
           <ul className="space-y-2">
             {project.bullets.map((b, i) => (
-              <li key={i} className="flex gap-3 text-sm text-[var(--fg-2)] leading-relaxed">
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--fig-purple)", opacity: 0.6 }} />
+              <li key={i} className="flex gap-3 text-sm leading-relaxed" style={{ color: "var(--fg-2)" }}>
+                <span
+                  className="mt-1.5 w-2 h-2 shrink-0"
+                  style={{ background: CARD_COLORS[i % 6], border: "1.5px solid #0A0A0A", borderRadius: "1px" }}
+                />
                 {b}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="mb-6 p-4 rounded-lg" style={{ background: "var(--fig-purple-t)", border: "1px solid var(--fig-purple)" }}>
-          <h4 className="font-semibold text-sm mb-3 flex items-center gap-2" style={{ color: "var(--fig-purple)" }}>
+        <div
+          className="p-4 mb-6"
+          style={{ background: "rgba(255,224,51,0.2)", border: "2px solid #FFE033", boxShadow: "3px 3px 0 #0A0A0A" }}
+        >
+          <h4 className="font-black text-sm mb-3 flex items-center gap-2 uppercase tracking-wide" style={{ color: "#E8004D" }}>
             <Lightbulb size={14} />
             Lessons Learned
           </h4>
           <ul className="space-y-2">
             {project.lessonsLearned.map((lesson, i) => (
-              <li key={i} className="flex gap-3 text-sm text-[var(--fg-2)] leading-relaxed">
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--fig-purple)", opacity: 0.4 }} />
+              <li key={i} className="flex gap-3 text-sm leading-relaxed" style={{ color: "var(--fg-2)" }}>
+                <span
+                  className="mt-1.5 w-2 h-2 shrink-0"
+                  style={{ background: "#FFE033", border: "1.5px solid #0A0A0A", borderRadius: "1px" }}
+                />
                 {lesson}
               </li>
             ))}
@@ -88,41 +127,36 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           ))}
         </div>
 
-        <div className="flex gap-3">
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost text-xs"
-            >
-              <Code2 size={14} /> GitHub
-            </a>
-          )}
-          {project.demoUrl && (
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary text-xs"
-            >
-              <ExternalLink size={14} /> Live Demo
-            </a>
-          )}
-        </div>
+        {project.resourceUrl && (
+          <a
+            href={project.resourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-ghost text-xs inline-flex"
+          >
+            <BookOpen size={13} /> Reference Resource
+          </a>
+        )}
       </motion.div>
     </motion.div>
   );
 }
 
-function ProjectCard({ project, onClick }: { project: Project; onClick: () => void }) {
+function ProjectCard({
+  project, onClick, colorIndex,
+}: {
+  project: Project; onClick: () => void; colorIndex: number;
+}) {
+  const bg   = CARD_COLORS[colorIndex % 6];
+  const text = CARD_TEXT[colorIndex % 6];
+
   return (
     <motion.article
       layout
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 20, rotate: -0.5 }}
+      animate={{ opacity: 1, y: 0, rotate: 0 }}
       exit={{ opacity: 0, y: -10 }}
-      transition={{ duration: 0.3 }}
+      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       className="fig-card group cursor-pointer flex flex-col overflow-hidden"
       onClick={onClick}
       tabIndex={0}
@@ -130,13 +164,31 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onClick()}
       aria-label={`View ${project.title} details`}
     >
-      <div className="relative h-44 overflow-hidden canvas-bg" style={{ background: "var(--bg-3)" }}>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className="font-mono text-xs" style={{ color: "var(--fig-purple)", opacity: 0.5 }}>{project.title}</span>
-        </div>
-        <div className="absolute top-3 left-3 flex gap-1.5">
+      {/* Color block header */}
+      <div
+        className="relative h-36 flex flex-col items-start justify-between p-4"
+        style={{ background: bg, borderBottom: "2px solid #0A0A0A" }}
+      >
+        {/* Stage label */}
+        <span
+          className="text-[9px] font-black uppercase tracking-widest opacity-60"
+          style={{ color: text }}
+        >
+          {project.stage.split("—")[0].trim()}
+        </span>
+        {/* Categories */}
+        <div className="flex flex-wrap gap-1.5">
           {project.category.map((cat) => (
-            <span key={cat} className="chip-purple text-[10px] backdrop-blur-sm">
+            <span
+              key={cat}
+              className="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5"
+              style={{
+                background: "#0A0A0A",
+                color: bg,
+                border: "1px solid #0A0A0A",
+                borderRadius: "1px",
+              }}
+            >
               {cat}
             </span>
           ))}
@@ -144,53 +196,47 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
       </div>
 
       <div className="p-5 flex flex-col flex-1">
-        <h3 className="font-bold text-base text-[var(--fg)] transition-colors mb-1.5" style={{ color: "var(--fg)" }}>
+        <h3
+          className="font-black text-sm text-[var(--fg)] mb-1.5 uppercase tracking-wide leading-tight"
+          style={{ fontFamily: "var(--font-anton), Anton, sans-serif" }}
+        >
           {project.title}
         </h3>
-        <p className="text-xs text-[var(--fg-2)] leading-relaxed mb-4 line-clamp-2 flex-1">
+        <p className="text-xs leading-relaxed mb-4 flex-1 line-clamp-3" style={{ color: "var(--fg-3)" }}>
           {project.tagline}
         </p>
 
         <div className="flex flex-wrap gap-1.5 mb-4">
-          {project.tech.slice(0, 5).map((t) => (
+          {project.tech.slice(0, 4).map((t) => (
             <span key={t} className="chip-default text-[10px]">{t}</span>
           ))}
-          {project.tech.length > 5 && (
-            <span className="chip-default text-[10px]">+{project.tech.length - 5}</span>
+          {project.tech.length > 4 && (
+            <span className="chip-default text-[10px]">+{project.tech.length - 4}</span>
           )}
         </div>
 
         <div className="flex items-center gap-3 mt-auto">
-          {project.githubUrl && (
+          {project.resourceUrl && (
             <a
-              href={project.githubUrl}
+              href={project.resourceUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="text-[var(--fg-3)] transition-colors hover:text-[var(--fig-purple)]"
-              aria-label="GitHub repository"
+              className="transition-colors"
+              style={{ color: "var(--fg-3)" }}
+              onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "#00C8FF")}
+              onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--fg-3)")}
+              aria-label="Reference resource"
             >
-              <Code2 size={15} />
-            </a>
-          )}
-          {project.demoUrl && (
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="text-[var(--fg-3)] transition-colors hover:text-[var(--fig-purple)]"
-              aria-label="Live demo"
-            >
-              <ExternalLink size={15} />
+              <ExternalLink size={14} />
             </a>
           )}
           <button
-            className="ml-auto text-xs font-mono hover:underline"
-            style={{ color: "var(--fig-purple)" }}
+            className="ml-auto text-[10px] font-black uppercase tracking-wider"
+            style={{ color: bg === "#FAFAF5" ? "#E8004D" : bg }}
             tabIndex={-1}
           >
-            Details &rarr;
+            Case Study →
           </button>
         </div>
       </div>
@@ -212,45 +258,67 @@ export function Projects() {
       <SectionWrapper id="projects" index={3}>
         <div className="section-divider" />
         <h2 className="section-heading mb-2">Projects</h2>
-        <p className="section-sub mb-10">End-to-end systems, shipped and documented.</p>
+        <p className="section-sub mb-10">
+          20 UX/UI projects across 6 learning stages — prototyping, service design, UX writing, accessibility, AI product design, and design systems.
+        </p>
 
+        {/* Filter buttons */}
         <div
           className="flex flex-wrap gap-2 mb-10"
           role="tablist"
           aria-label="Filter projects by category"
         >
-          {FILTERS.map((f) => (
-            <button
-              key={f}
-              role="tab"
-              aria-selected={activeFilter === f}
-              onClick={() => setActiveFilter(f)}
-              className={`px-3 py-1.5 rounded text-[12px] font-medium transition-all ${
-                activeFilter === f
-                  ? "text-white"
-                  : "text-[var(--fg-2)] hover:text-[var(--fg)] border border-[var(--border)] bg-[var(--bg-3)]"
-              }`}
-              style={activeFilter === f ? { background: "var(--fig-purple)" } : {}}
-            >
-              {f}
-            </button>
-          ))}
+          {FILTERS.map((f, i) => {
+            const isActive = activeFilter === f;
+            const col = CARD_COLORS[i % 6];
+            return (
+              <button
+                key={f}
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveFilter(f)}
+                className="px-3 py-1.5 text-[10px] font-black uppercase tracking-wider transition-all"
+                style={isActive
+                  ? {
+                      background: col,
+                      color: CARD_TEXT[i % 6],
+                      border: "2px solid #0A0A0A",
+                      borderRadius: "2px",
+                      boxShadow: "3px 3px 0 #0A0A0A",
+                      transform: "translate(-1px,-1px)",
+                    }
+                  : {
+                      background: "transparent",
+                      color: "var(--fg-3)",
+                      border: "2px solid #0A0A0A",
+                      borderRadius: "2px",
+                      boxShadow: "2px 2px 0 #0A0A0A",
+                    }}
+              >
+                {f}
+              </button>
+            );
+          })}
         </div>
 
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
-            {filtered.map((project) => (
+            {filtered.map((project, i) => (
               <ProjectCard
                 key={project.id}
                 project={project}
+                colorIndex={projects.indexOf(project)}
                 onClick={() => setSelectedProject(project)}
               />
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {filtered.length === 0 && (
+          <p className="text-center py-16 font-mono font-bold uppercase tracking-widest" style={{ color: "var(--fg-4)" }}>
+            No projects in this category yet.
+          </p>
+        )}
       </SectionWrapper>
 
       <AnimatePresence>

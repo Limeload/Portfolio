@@ -3,154 +3,177 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────────────────────────────────
-   FIGMA DESIGN TOKENS  (light-only, no dark mode)
+   ANDY WARHOL POP ART DESIGN TOKENS
+   Inspired by: screen-print misregistration, flat bold color fields,
+   halftone dots, Campbell's Soup / Marilyn / Brillo Box aesthetics
 ───────────────────────────────────────────────────────────────────────── */
 @layer base {
   :root {
-    /* Surface layers — white to light gray */
-    --bg:          #ffffff;
-    --bg-2:        #f7f7f7;
-    --bg-3:        #efefef;
-    --bg-4:        #e4e4e4;
-    --bg-hover:    rgba(0,0,0,0.05);
-    --bg-selected: rgba(0,0,0,0.08);
+    /* Warhol signature palette */
+    --warhol-yellow:  #FFE033;
+    --warhol-magenta: #E8004D;
+    --warhol-cyan:    #00C8FF;
+    --warhol-orange:  #FF5A1F;
+    --warhol-lime:    #A8E63D;
+    --warhol-purple:  #9B00FF;
+    --warhol-black:   #0A0A0A;
+    --warhol-white:   #FAFAF5;
 
-    /* Text — true black shades */
-    --fg:          #0a0a0a;
-    --fg-2:        #4a4a4a;
-    --fg-3:        #888888;
-    --fg-4:        #b8b8b8;
+    /* 6-color cycling array (used by nth-child rules) */
+    --pop-1: #FFE033;
+    --pop-2: #E8004D;
+    --pop-3: #00C8FF;
+    --pop-4: #FF5A1F;
+    --pop-5: #A8E63D;
+    --pop-6: #9B00FF;
 
-    /* Borders — neutral grays */
-    --border:      #e2e2e2;
-    --border-2:    #cccccc;
+    /* Surface layers */
+    --bg:          #FAFAF5;
+    --bg-2:        #FFF9E0;
+    --bg-3:        #F2EED8;
+    --bg-4:        #E8E2C8;
+    --bg-hover:    rgba(255,224,51,0.20);
+    --bg-selected: rgba(255,224,51,0.35);
 
-    /* Black & white brand palette */
-    --colors-primary:         #0a0a0a;   /* near-black             */
-    --colors-secondary-bg:    #444444;   /* dark gray              */
-    --colors-secondary-border:#cccccc;   /* light gray             */
-    --colors-secondary-text:  #1a1a1a;   /* readable dark          */
+    /* Text */
+    --fg:   #0A0A0A;
+    --fg-2: #1E1E1E;
+    --fg-3: #4A4A4A;
+    --fg-4: #808080;
 
-    /* Accent shortcuts */
-    --accent:      var(--colors-primary);
-    --accent-2:    #333333;
-    --accent-t:    rgba(0,0,0,0.07);
+    /* Borders — thick, Warhol black */
+    --border:   #0A0A0A;
+    --border-2: #333333;
 
-    /* Canvas dot grid — subtle dark dots */
-    --canvas-dot:  rgba(0,0,0,0.10);
+    /* Brand */
+    --colors-primary:         #0A0A0A;
+    --colors-secondary-bg:    #FFE033;
+    --colors-secondary-border:#0A0A0A;
+    --colors-secondary-text:  #0A0A0A;
 
-    /* Status colors — gray shades */
-    --fig-green:   #555555;
-    --fig-red:     #222222;
-    --fig-yellow:  #888888;
-    --fig-pink:    #aaaaaa;
+    /* Accents */
+    --accent:   #E8004D;
+    --accent-2: #FF5A1F;
+    --accent-t: rgba(232,0,77,0.10);
 
-    /* Legacy aliases */
-    --fig-purple:    var(--colors-primary);
-    --fig-purple-2:  var(--accent-2);
-    --fig-purple-t:  var(--accent-t);
-    --fig-blue:      var(--colors-secondary-bg);
-    --fig-blue-t:    rgba(0,0,0,0.06);
-    --fg-muted:      var(--fg-2);
-    --fg-faint:      var(--fg-3);
-    --bg-secondary:  var(--bg-2);
-    --bg-tertiary:   var(--bg-3);
+    /* Canvas halftone dot */
+    --canvas-dot: rgba(255,224,51,0.55);
+
+    /* Status colors */
+    --fig-green:  #A8E63D;
+    --fig-red:    #E8004D;
+    --fig-yellow: #FFE033;
+    --fig-pink:   #FF1D8E;
+
+    /* Legacy aliases → Warhol equivalents */
+    --fig-purple:   #E8004D;
+    --fig-purple-2: #9B00FF;
+    --fig-purple-t: rgba(232,0,77,0.10);
+    --fig-blue:     #00C8FF;
+    --fig-blue-t:   rgba(0,200,255,0.10);
+    --fg-muted:     var(--fg-3);
+    --fg-faint:     var(--fg-4);
+    --bg-secondary: var(--bg-2);
+    --bg-tertiary:  var(--bg-3);
   }
 
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-feature-settings: "cv02","cv03","cv04","cv11","ss01";
   }
 
   body {
     font-size: 13px;
     line-height: 1.5;
-    color: var(--colors-secondary-text);
+    color: var(--fg);
     font-family: 'Inter', sans-serif;
-    /* Figma dot-grid canvas — explicit, no Tailwind shorthand conflict */
-    background-color: #ffffff;
-    background-image: radial-gradient(circle, var(--canvas-dot) 1px, transparent 1px);
-    background-size: 24px 24px;
+    /* Pop-art halftone dot grid */
+    background-color: var(--warhol-white);
+    background-image: radial-gradient(circle, var(--canvas-dot) 1.5px, transparent 1.5px);
+    background-size: 20px 20px;
     background-position: center center;
   }
 
   ::selection {
-    background: var(--accent-t);
-    color: var(--fg);
+    background: var(--warhol-yellow);
+    color: var(--warhol-black);
   }
 
-  /* Figma thin scrollbar */
-  ::-webkit-scrollbar { width: 4px; height: 4px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb {
-    background: var(--border-2);
-    border-radius: 999px;
-  }
-  ::-webkit-scrollbar-thumb:hover { background: var(--fg-3); }
+  /* Bold pop-art scrollbar */
+  ::-webkit-scrollbar         { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track   { background: var(--warhol-yellow); }
+  ::-webkit-scrollbar-thumb   { background: var(--warhol-black); border-radius: 0; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--warhol-magenta); }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   COMPONENT TOKENS
+   COMPONENT TOKENS — POP ART EDITION
 ───────────────────────────────────────────────────────────────────────── */
 @layer components {
 
-  /* ── Figma toolbar / panel glass ────────────────────────────────────── */
+  /* ── Glass (nav) — slight warm-tint frost ───────────────────────────── */
   .fig-glass {
-    background: color-mix(in srgb, var(--bg-2) 88%, transparent);
+    background: rgba(250,250,245,0.92);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
   }
 
-  /* ── Panel — Figma property inspector card ──────────────────────────── */
+  /* ── Panel — thick black border, offset pop shadow ─────────────────── */
   .fig-panel {
     position: relative;
-    background: #ffffff;
-    border-radius: 8px;
-    border: 1.5px solid var(--border);
-    box-shadow: 0px 4px 12px rgba(0,0,0,0.07);
-    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #FAFAF5;
+    border-radius: 4px;
+    border: 2px solid var(--warhol-black);
+    box-shadow: 4px 4px 0px var(--warhol-black);
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
   }
   .fig-panel:hover {
-    border-color: var(--colors-primary);
-    box-shadow: 0px 4px 20px rgba(0,0,0,0.12);
+    box-shadow: 6px 6px 0px var(--warhol-magenta);
+    transform: translate(-1px, -1px);
   }
 
-  /* ── card-shadow — Figma card spec ─────────────────────────────────── */
+  /* ── card-shadow ────────────────────────────────────────────────────── */
   .card-shadow {
-    background: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    background: #FAFAF5;
+    border-radius: 4px;
+    box-shadow: 4px 4px 0px var(--warhol-black);
+    border: 2px solid var(--warhol-black);
   }
 
-  /* ── Figma file card — gradient border on hover ─────────────────────── */
+  /* ── Figma file card → Pop Art card ─────────────────────────────────── */
   .fig-card {
     position: relative;
-    background: #ffffff;
-    border-radius: 8px;
-    border: 1.5px solid var(--border);
-    box-shadow: 0px 4px 12px rgba(0,0,0,0.07);
+    background: #FAFAF5;
+    border-radius: 4px;
+    border: 2px solid var(--warhol-black);
+    box-shadow: 4px 4px 0px var(--warhol-black);
     overflow: hidden;
     cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
-  /* gradient border pseudo-element */
   .fig-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--border-2);
-    box-shadow: 0px 8px 28px rgba(0,0,0,0.12);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--warhol-magenta);
   }
 
-  /* ── Featured card — mid-gray accent border ─────────────────────────── */
+  /* Cycling Warhol accent colors per card */
+  .fig-card:nth-child(6n+1) { --card-accent: var(--warhol-yellow); }
+  .fig-card:nth-child(6n+2) { --card-accent: var(--warhol-magenta); }
+  .fig-card:nth-child(6n+3) { --card-accent: var(--warhol-cyan); }
+  .fig-card:nth-child(6n+4) { --card-accent: var(--warhol-orange); }
+  .fig-card:nth-child(6n+5) { --card-accent: var(--warhol-lime); }
+  .fig-card:nth-child(6n+6) { --card-accent: var(--warhol-purple); }
+
+  /* ── Featured card ───────────────────────────────────────────────────── */
   .fig-card-featured {
-    border-color: var(--border-2);
-    box-shadow: 0px 4px 16px rgba(0,0,0,0.10);
+    border-color: var(--warhol-black);
+    box-shadow: 6px 6px 0px var(--warhol-yellow);
   }
 
-  /* ── Figma layer row ─────────────────────────────────────────────────── */
+  /* ── Layer row ───────────────────────────────────────────────────────── */
   .fig-layer {
-    @apply flex items-center gap-2 px-3 py-1.5 rounded text-[12px] text-[var(--fg-2)] cursor-pointer;
+    @apply flex items-center gap-2 px-3 py-1.5 rounded text-[12px] text-[var(--fg-3)] cursor-pointer;
     transition: background 0.1s, color 0.1s;
   }
   .fig-layer:hover {
@@ -158,170 +181,189 @@
     color: var(--fg);
   }
   .fig-layer.active {
-    background: var(--accent-t);
-    color: var(--accent);
+    background: var(--warhol-yellow);
+    color: var(--warhol-black);
+    border: 1px solid var(--warhol-black);
   }
 
   /* ── Chip / token badge ─────────────────────────────────────────────── */
   .chip {
-    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono border leading-none;
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-mono border-2 leading-none font-bold;
   }
   .chip-default {
-    @apply chip bg-[var(--bg-3)] text-[var(--fg-3)];
-    border-color: var(--border);
-    transition: border-color 0.1s, color 0.1s, background 0.1s;
+    @apply chip bg-[var(--bg-3)] text-[var(--fg-2)];
+    border-color: var(--warhol-black);
+    transition: background 0.1s, color 0.1s;
   }
   .chip-default:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-t);
+    background: var(--warhol-yellow);
+    color: var(--warhol-black);
   }
   .chip-purple {
     @apply chip;
-    background: var(--accent-t);
-    border-color: var(--accent);
-    color: var(--accent);
+    background: var(--warhol-magenta);
+    border-color: var(--warhol-black);
+    color: #fff;
   }
   .chip-blue {
     @apply chip;
-    background: rgba(51,102,255,0.12);
-    border-color: var(--colors-secondary-bg);
-    color: var(--colors-secondary-bg);
+    background: var(--warhol-cyan);
+    border-color: var(--warhol-black);
+    color: var(--warhol-black);
   }
   .chip-green {
     @apply chip;
-    background: rgba(20,174,92,0.12);
-    border-color: var(--fig-green);
-    color: var(--fig-green);
+    background: var(--warhol-lime);
+    border-color: var(--warhol-black);
+    color: var(--warhol-black);
   }
 
-  /* ── Buttons — exact Figma button spec ─────────────────────────────── */
+  /* ── Buttons — flat pop art ─────────────────────────────────────────── */
   .btn-primary {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    padding: 12px 24px;
+    padding: 10px 22px;
     gap: 8px;
-    border-radius: 8px;
-    border: none;
+    border-radius: 2px;
+    border: 2px solid var(--warhol-black);
     cursor: pointer;
-    background: var(--colors-primary);
-    color: #ffffff;
+    background: var(--warhol-yellow);
+    color: var(--warhol-black);
     font-family: 'Inter', sans-serif;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 800;
     line-height: 1.5;
-    transition: all 0.2s ease-in-out;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    box-shadow: 3px 3px 0px var(--warhol-black);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
   }
-  .btn-primary:hover { background: var(--accent-2); }
+  .btn-primary:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px var(--warhol-magenta);
+    background: var(--warhol-yellow);
+  }
+  .btn-primary:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px var(--warhol-black);
+  }
   .btn-primary:focus-visible {
-    outline: 2px solid var(--colors-primary);
+    outline: 3px solid var(--warhol-cyan);
     outline-offset: 2px;
-  }
-  .btn-primary:disabled {
-    background: #E5E7EB;
-    color: #9CA3AF;
-    cursor: not-allowed;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center gap-1.5 px-3.5 py-[7px] rounded-lg font-medium text-[13px] leading-none;
-    color: var(--fg-2);
-    border: 1px solid var(--border);
+    @apply inline-flex items-center gap-1.5 px-3.5 py-[7px] font-bold text-[12px] leading-none uppercase tracking-wide;
+    color: var(--fg);
+    border: 2px solid var(--warhol-black);
+    border-radius: 2px;
     background: transparent;
-    transition: border-color 0.15s, color 0.15s, background 0.15s;
+    box-shadow: 2px 2px 0px var(--warhol-black);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
   }
   .btn-ghost:hover {
-    border-color: var(--border-2);
-    color: var(--fg);
-    background: var(--bg-hover);
+    background: var(--warhol-cyan);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px var(--warhol-black);
   }
   .btn-ghost:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+    outline: 3px solid var(--warhol-magenta);
+    outline-offset: 2px;
   }
 
-  /* ── Glass button — Figma blur/translucent spec ─────────────────────── */
+  /* ── Glass button ───────────────────────────────────────────────────── */
   .btn-glass {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    padding: 14px 28px;
+    padding: 12px 26px;
     gap: 10px;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.45);
-    color: #1F2937;
+    border-radius: 2px;
+    background: rgba(255,224,51,0.6);
+    color: var(--warhol-black);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.4);
-    box-shadow: 0 4px 30px rgba(0,0,0,0.05);
-    font-family: 'Inter', sans-serif;
-    font-size: 16px;
-    font-weight: 500;
+    border: 2px solid var(--warhol-black);
+    box-shadow: 3px 3px 0px var(--warhol-black);
+    font-weight: 800;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
   }
-  .btn-glass:hover { background: rgba(255,255,255,0.6); }
+  .btn-glass:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px var(--warhol-magenta);
+  }
 
-  /* ── FigJam sticky note / shape block ───────────────────────────────── */
+  /* ── FigJam sticky → Warhol sticky ─────────────────────────────────── */
   .figjam-square {
     width: 150px;
     height: 150px;
-    background-color: #ffeb3b;
-    border: 2px solid #1e1e1e;
-    border-radius: 8px;
-    box-shadow: 2px 2px 0px #1e1e1e;
+    background-color: var(--warhol-yellow);
+    border: 3px solid var(--warhol-black);
+    border-radius: 2px;
+    box-shadow: 4px 4px 0px var(--warhol-black);
   }
 
-  /* ── Legacy aliases (used by existing components) ───────────────────── */
-  .card     { @apply fig-panel; }
+  /* ── Legacy aliases ─────────────────────────────────────────────────── */
+  .card        { @apply fig-panel; }
   .btn-outline { @apply btn-ghost; }
 
-  /* ── Input — Figma property field ──────────────────────────────────── */
+  /* ── Input ──────────────────────────────────────────────────────────── */
   .fig-input {
-    @apply w-full px-3 py-[6px] rounded text-[12px] font-mono outline-none;
+    @apply w-full px-3 py-[6px] rounded-none text-[12px] font-mono outline-none font-bold;
     background: var(--bg-3);
-    border: 1px solid transparent;
+    border: 2px solid var(--warhol-black);
     color: var(--fg);
-    caret-color: var(--accent);
-    transition: border-color 0.15s, background 0.15s;
+    caret-color: var(--warhol-magenta);
+    transition: border-color 0.1s, background 0.1s;
   }
   .fig-input::placeholder { color: var(--fg-4); }
-  .fig-input:hover { border-color: var(--border-2); }
+  .fig-input:hover         { border-color: var(--warhol-magenta); }
   .fig-input:focus {
-    border-color: var(--accent);
-    background: var(--bg-2);
-    box-shadow: 0 0 0 1px var(--accent);
+    border-color: var(--warhol-magenta);
+    background: #fff;
+    box-shadow: 3px 3px 0px var(--warhol-magenta);
   }
 
-  /* ── Section label — Figma panel section header ─────────────────────── */
+  /* ── Section label ──────────────────────────────────────────────────── */
   .fig-section-label {
-    @apply text-[11px] font-semibold uppercase tracking-wider;
+    @apply text-[11px] font-black uppercase tracking-widest;
     color: var(--fg-3);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.12em;
   }
 
-  /* ── Section heading — matches Figma heading-primary spec ──────────── */
+  /* ── Section heading — Anton display font with offset shadow ─────────── */
   .section-heading {
-    @apply text-[32px] font-bold text-[var(--fg)];
-    font-family: 'Inter', sans-serif;
-    line-height: 140%;
-    letter-spacing: -0.02em;
+    font-family: var(--font-anton), 'Anton', 'Inter', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    color: var(--warhol-black);
+    text-shadow: 3px 3px 0 var(--warhol-magenta), 6px 6px 0 var(--warhol-cyan);
   }
   .section-sub {
-    @apply text-[13px] text-[var(--fg-2)] mt-1.5 leading-relaxed max-w-xl;
+    @apply text-[13px] mt-2 leading-relaxed max-w-xl font-medium;
+    color: var(--fg-3);
   }
 
-  /* ── Figma heading-primary (standalone utility) ─────────────────────── */
+  /* ── heading-primary ────────────────────────────────────────────────── */
   .heading-primary {
-    font-family: 'Inter', sans-serif;
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 140%;
-    letter-spacing: -0.02em;
+    font-family: var(--font-anton), 'Anton', 'Inter', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    text-shadow: 3px 3px 0 var(--warhol-magenta), 6px 6px 0 var(--warhol-cyan);
   }
 
-  /* ── Figma auto-layout → flexbox ────────────────────────────────────── */
+  /* ── auto-layout-frame ──────────────────────────────────────────────── */
   .auto-layout-frame {
     display: flex;
     flex-direction: row;
@@ -331,50 +373,121 @@
     padding: 24px 16px;
   }
 
-  /* ── Figma accent bar (section divider) ─────────────────────────────── */
+  /* ── Section divider → Warhol yellow bar ───────────────────────────── */
   .section-divider {
-    @apply w-6 h-0.5 rounded-full mb-4;
-    background: var(--colors-primary);
+    @apply w-8 h-1 mb-4;
+    background: var(--warhol-yellow);
+    border: 1.5px solid var(--warhol-black);
+    border-radius: 0;
+    box-shadow: 2px 2px 0 var(--warhol-black);
   }
 
-  /* ── Gradient text — black → gray ──────────────────────────────────── */
+  /* ── gradient-text → Warhol rainbow ────────────────────────────────── */
   .gradient-text {
-    background: linear-gradient(135deg, #0a0a0a 0%, #666666 60%, #0a0a0a 100%);
-    background-size: 200% auto;
+    background: linear-gradient(90deg,
+      var(--warhol-magenta) 0%,
+      var(--warhol-orange)  25%,
+      var(--warhol-yellow)  50%,
+      var(--warhol-cyan)    75%,
+      var(--warhol-purple)  100%
+    );
+    background-size: 300% auto;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: gradient-shift 6s linear infinite;
+    animation: warhol-rainbow 4s linear infinite;
   }
 
-  /* ── Figma status dot ───────────────────────────────────────────────── */
+  /* ── Status dot → hot pink ──────────────────────────────────────────── */
   .status-dot {
-    @apply inline-block w-1.5 h-1.5 rounded-full;
-    background: var(--fig-green);
-    box-shadow: 0 0 0 3px rgba(27,196,125,0.2);
-    animation: pulse-dot 2.5s ease-in-out infinite;
+    @apply inline-block w-2 h-2 rounded-full;
+    background: var(--warhol-magenta);
+    box-shadow: 0 0 0 3px rgba(232,0,77,0.25);
+    animation: pulse-pop 2s ease-in-out infinite;
+  }
+
+  /* ── Pop shadow utility ─────────────────────────────────────────────── */
+  .pop-shadow {
+    box-shadow: 4px 4px 0px var(--warhol-black);
+  }
+
+  /* ── Screen-print offset text effect ───────────────────────────────── */
+  .screen-print-text {
+    text-shadow:
+      3px 3px 0 var(--warhol-magenta),
+      6px 6px 0 var(--warhol-cyan);
+  }
+
+  /* ── Pop art title (Anton + offset shadow) ──────────────────────────── */
+  .pop-title {
+    font-family: var(--font-anton), 'Anton', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
   }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
    KEYFRAMES
 ───────────────────────────────────────────────────────────────────────── */
+
+/* Warhol rainbow color-cycle for gradient text */
+@keyframes warhol-rainbow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 150% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+/* Legacy alias */
 @keyframes gradient-shift {
   0%   { background-position: 0% 50%; }
   50%  { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
-@keyframes pulse-dot {
-  0%,100% { box-shadow: 0 0 0 3px rgba(168,232,120,0.40); }
-  50%      { box-shadow: 0 0 0 5px rgba(168,232,120,0.15); }
+
+/* Pulsing hot-pink status dot */
+@keyframes pulse-pop {
+  0%,100% { box-shadow: 0 0 0 3px rgba(232,0,77,0.30); transform: scale(1); }
+  50%      { box-shadow: 0 0 0 6px rgba(232,0,77,0.10); transform: scale(1.15); }
 }
+
+/* Legacy dot pulse */
+@keyframes pulse-dot {
+  0%,100% { box-shadow: 0 0 0 3px rgba(232,0,77,0.30); }
+  50%      { box-shadow: 0 0 0 5px rgba(232,0,77,0.10); }
+}
+
+/* Fade up — same but slightly snappier */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+
+/* Pop bounce — Warhol "stamp" entrance */
+@keyframes pop-in {
+  0%   { opacity: 0; transform: scale(0.85) rotate(-1deg); }
+  60%  { opacity: 1; transform: scale(1.04) rotate(0.5deg); }
+  80%  { transform: scale(0.98) rotate(-0.3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Slow float */
 @keyframes float {
   0%,100% { transform: translateY(0); }
   50%      { transform: translateY(-8px); }
+}
+
+/* Color flash on hover */
+@keyframes color-flash {
+  0%   { filter: brightness(1) saturate(1); }
+  50%  { filter: brightness(1.15) saturate(1.4); }
+  100% { filter: brightness(1) saturate(1); }
+}
+
+/* Screen-print offset — text shadow settles */
+@keyframes screen-print {
+  0%   { text-shadow: 8px 8px 0 var(--warhol-magenta), 14px 14px 0 var(--warhol-cyan); }
+  100% { text-shadow: 3px 3px 0 var(--warhol-magenta), 6px 6px 0 var(--warhol-cyan); }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
@@ -387,8 +500,18 @@
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
   .fig-sep {
-    height: 1px;
-    background: var(--border);
+    height: 2px;
+    background: var(--warhol-black);
+  }
+
+  /* Animate pop-in */
+  .animate-pop-in {
+    animation: pop-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Screen-print settle */
+  .animate-screen-print {
+    animation: screen-print 0.8s ease-out forwards;
   }
 }
 

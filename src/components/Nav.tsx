@@ -33,55 +33,57 @@ export function Nav() {
 
   return (
     <header
-      className={`
-        fixed top-0 inset-x-0 z-50 transition-all duration-200
-        ${scrolled
-          ? "fig-glass border-b"
-          : "bg-transparent border-b border-transparent"}
-      `}
-      style={{ borderColor: scrolled ? "var(--border)" : "transparent" }}
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-200`}
+      style={{
+        background: scrolled ? "rgba(250,250,245,0.95)" : "transparent",
+        backdropFilter: scrolled ? "blur(16px)" : "none",
+        WebkitBackdropFilter: scrolled ? "blur(16px)" : "none",
+        borderBottom: scrolled ? "2px solid #0A0A0A" : "2px solid transparent",
+        boxShadow: scrolled ? "0 3px 0 #FFE033" : "none",
+      }}
     >
-      {/* ── Figma toolbar row ── */}
-      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 h-[48px] flex items-center justify-between gap-4">
+      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 h-[52px] flex items-center justify-between gap-4">
 
-        {/* Logo — geometric SR monogram */}
+        {/* Logo — SR monogram, Warhol style */}
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="shrink-0 group transition-opacity hover:opacity-70"
+          className="shrink-0 group transition-all hover:opacity-80"
           aria-label="Back to top"
         >
-          <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden>
-            {/* Outer circle */}
-            <circle cx="21" cy="21" r="19.5" stroke="currentColor" strokeWidth="1.5" fill="none" />
-            {/* Inner circle (double-ring classic effect) */}
-            <circle cx="21" cy="21" r="16" stroke="currentColor" strokeWidth="0.6" strokeOpacity="0.35" fill="none" />
-            {/* SR initials */}
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden>
+            <rect width="40" height="40" rx="2" fill="#FFE033" stroke="#0A0A0A" strokeWidth="2" />
+            <rect x="2" y="2" width="36" height="36" rx="1" fill="none" stroke="#0A0A0A" strokeWidth="0.5" />
             <text
               x="50%" y="55%" dominantBaseline="middle" textAnchor="middle"
-               font-family= "Major Mono Display, monospace" fontWeight="400" fontSize="22"
-              fill="currentColor"
+              fontFamily="Anton, Impact, sans-serif" fontWeight="400" fontSize="18"
+              fill="#0A0A0A" letterSpacing="1"
             >
               SR
             </text>
           </svg>
         </button>
 
-        {/* Center — tool links (Figma toolbar center section) */}
+        {/* Center nav — Warhol pill */}
         <nav aria-label="Main navigation" className="hidden md:flex items-center">
-          {/* Outer pill container mimicking Figma's toolbar pill */}
           <div
-            className="flex items-center gap-0.5 px-1 py-0.5 rounded-lg"
-            style={{ background: "var(--bg-3)", border: "1px solid var(--border)" }}
+            className="flex items-center gap-0.5 px-1 py-0.5"
+            style={{
+              background: "#0A0A0A",
+              border: "2px solid #0A0A0A",
+              borderRadius: "2px",
+              boxShadow: "3px 3px 0 #FFE033",
+            }}
           >
             {NAV_LINKS.map((link) => (
               <button
                 key={link.href}
                 onClick={() => go(link.href)}
                 className="
-                  px-2.5 py-1 rounded text-[12px] font-medium text-[var(--fg-3)]
-                  hover:text-[var(--fg)] hover:bg-[var(--bg-hover)]
-                  transition-all duration-100 leading-none
+                  px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider
+                  text-[#b0b0b0] hover:text-[#FFE033]
+                  transition-colors duration-100 leading-none
                 "
+                style={{ borderRadius: "1px" }}
               >
                 {link.label}
               </button>
@@ -89,27 +91,42 @@ export function Nav() {
           </div>
         </nav>
 
-        {/* Right — Figma's right toolbar section */}
-        <div className="flex items-center gap-1 shrink-0">
-          {/* "Share" style button */}
+        {/* Right — Hire me CTA */}
+        <div className="flex items-center gap-2 shrink-0">
           <a
             href="mailto:raoshraddham@gmail.com"
-            className="hidden sm:flex btn-primary text-[12px] gap-1.5 py-[5px]"
+            className="hidden sm:flex items-center gap-1.5 px-4 py-2 text-[11px] font-black uppercase tracking-wider"
+            style={{
+              background: "#E8004D",
+              color: "#fff",
+              border: "2px solid #0A0A0A",
+              borderRadius: "2px",
+              boxShadow: "3px 3px 0 #0A0A0A",
+              transition: "transform 0.1s ease, box-shadow 0.1s ease",
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLElement).style.transform = "translate(-1px,-1px)";
+              (e.currentTarget as HTMLElement).style.boxShadow = "4px 4px 0 #FFE033";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLElement).style.transform = "";
+              (e.currentTarget as HTMLElement).style.boxShadow = "3px 3px 0 #0A0A0A";
+            }}
           >
             <LinkedInIcon size={12} />
-            Hire me
+            Hire Me
           </a>
           <button
-            className="md:hidden p-1.5 rounded text-[var(--fg-3)] hover:text-[var(--fg)] hover:bg-[var(--bg-hover)] transition-colors"
+            className="md:hidden p-1.5 text-[var(--fg)] hover:text-[var(--warhol-magenta)] transition-colors"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
           >
-            {open ? <X size={16} /> : <Menu size={16} />}
+            {open ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
 
-      {/* ── Mobile drawer ── */}
+      {/* Mobile drawer */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -117,8 +134,12 @@ export function Nav() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.15 }}
-            className="md:hidden overflow-hidden fig-glass border-b"
-            style={{ borderColor: "var(--border)" }}
+            className="md:hidden overflow-hidden"
+            style={{
+              background: "#0A0A0A",
+              borderBottom: "2px solid #FFE033",
+              boxShadow: "0 4px 0 #FFE033",
+            }}
           >
             <ul className="px-3 py-2 flex flex-col gap-0.5">
               {NAV_LINKS.map((link) => (
@@ -126,10 +147,11 @@ export function Nav() {
                   <button
                     onClick={() => go(link.href)}
                     className="
-                      w-full text-left px-3 py-2 rounded text-[13px]
-                      text-[var(--fg-2)] hover:text-[var(--fg)]
-                      hover:bg-[var(--bg-hover)] transition-all
+                      w-full text-left px-4 py-2.5 text-[12px] font-bold uppercase tracking-wider
+                      text-[#888] hover:text-[#FFE033] hover:bg-[rgba(255,224,51,0.08)]
+                      transition-all
                     "
+                    style={{ borderRadius: "1px" }}
                   >
                     {link.label}
                   </button>
