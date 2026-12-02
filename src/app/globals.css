@@ -4,44 +4,46 @@
 
 @layer base {
   :root {
-    --warhol-yellow:  #FFE033;
-    --warhol-magenta: #E8004D;
-    --warhol-cyan:    #00C8FF;
-    --warhol-orange:  #FF5A1F;
-    --warhol-lime:    #A8E63D;
-    --warhol-purple:  #9B00FF;
-    --warhol-black:   #0A0A0A;
-    --warhol-white:   #FAFAF5;
+    /* Warhol palette — muted 15-20% from pure neon, keeps the hue */
+    --warhol-yellow:  #F2C94C;
+    --warhol-magenta: #BE185D;
+    --warhol-cyan:    #0EA5E9;
+    --warhol-orange:  #EA580C;
+    --warhol-lime:    #65A30D;
+    --warhol-purple:  #7C3AED;
+    --warhol-black:   #1A1A1A;
+    --warhol-white:   #FAFAF8;
 
-    --bg:          #FAFAF5;
-    --bg-2:        #FFF9E0;
-    --bg-3:        #F2EED8;
-    --bg-hover:    rgba(255,224,51,0.18);
-    --bg-selected: rgba(255,224,51,0.32);
+    --bg:          #FAFAF8;
+    --bg-2:        #F5F3EA;
+    --bg-3:        #EDE9D6;
+    --bg-hover:    rgba(242,201,76,0.14);
+    --bg-selected: rgba(242,201,76,0.24);
 
-    --fg:   #0A0A0A;
-    --fg-2: #1E1E1E;
-    --fg-3: #4A4A4A;
-    --fg-4: #808080;
+    --fg:   #18181B;
+    --fg-2: #27272A;
+    --fg-3: #52525B;
+    --fg-4: #71717A;
 
-    --border:   #0A0A0A;
-    --border-2: #333333;
+    --border:   #27272A;
+    --border-2: #3F3F46;
 
-    --accent:   #E8004D;
-    --accent-2: #FF5A1F;
-    --accent-t: rgba(232,0,77,0.10);
+    --accent:   #BE185D;
+    --accent-2: #EA580C;
+    --accent-t: rgba(190,24,93,0.10);
 
-    --canvas-dot: rgba(255,224,51,0.45);
+    /* Halftone — very subtle */
+    --canvas-dot: rgba(242,201,76,0.14);
 
-    --fig-green:  #A8E63D;
-    --fig-red:    #E8004D;
-    --fig-yellow: #FFE033;
-    --fig-pink:   #FF1D8E;
-    --fig-purple: #E8004D;
-    --fig-purple-2: #9B00FF;
-    --fig-purple-t: rgba(232,0,77,0.10);
-    --fig-blue:   #00C8FF;
-    --fig-blue-t: rgba(0,200,255,0.10);
+    --fig-green:    #65A30D;
+    --fig-red:      #BE185D;
+    --fig-yellow:   #F2C94C;
+    --fig-pink:     #DB2777;
+    --fig-purple:   #7C3AED;
+    --fig-purple-2: #6D28D9;
+    --fig-purple-t: rgba(124,58,237,0.10);
+    --fig-blue:     #0EA5E9;
+    --fig-blue-t:   rgba(14,165,233,0.10);
   }
 
   html {
@@ -66,15 +68,15 @@
   }
 
   ::-webkit-scrollbar         { width: 5px; height: 5px; }
-  ::-webkit-scrollbar-track   { background: var(--warhol-yellow); }
-  ::-webkit-scrollbar-thumb   { background: var(--warhol-black); border-radius: 0; }
+  ::-webkit-scrollbar-track   { background: var(--bg-3); }
+  ::-webkit-scrollbar-thumb   { background: var(--warhol-black); border-radius: 4px; }
   ::-webkit-scrollbar-thumb:hover { background: var(--warhol-magenta); }
 }
 
 @layer components {
 
   .fig-glass {
-    background: rgba(250,250,245,0.92);
+    background: rgba(250,250,248,0.92);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
   }
@@ -82,31 +84,31 @@
   /* ── Panel ───────────────────────────────────────────────────────────── */
   .fig-panel {
     position: relative;
-    background: #FAFAF5;
-    border-radius: 4px;
-    border: 2px solid var(--warhol-black);
-    box-shadow: 4px 4px 0 var(--warhol-black);
+    background: #FAFAF8;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    box-shadow: 3px 3px 0 var(--warhol-black);
     transition: box-shadow 0.15s ease, transform 0.15s ease;
   }
   .fig-panel:hover {
-    box-shadow: 6px 6px 0 var(--warhol-magenta);
+    box-shadow: 4px 4px 0 var(--warhol-magenta);
     transform: translate(-1px, -1px);
   }
 
   /* ── Project card ────────────────────────────────────────────────────── */
   .fig-card {
     position: relative;
-    background: #FAFAF5;
-    border-radius: 4px;
-    border: 2px solid var(--warhol-black);
-    box-shadow: 4px 4px 0 var(--warhol-black);
+    background: #FAFAF8;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    box-shadow: 3px 3px 0 var(--warhol-black);
     overflow: hidden;
     cursor: pointer;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
   .fig-card:hover {
     transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--warhol-magenta);
+    box-shadow: 5px 5px 0 var(--warhol-magenta);
   }
 
   .card-shadow { @apply fig-panel; }
@@ -115,37 +117,37 @@
   /* ── Chips ───────────────────────────────────────────────────────────── */
   .chip {
     @apply inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold leading-none;
-    border-radius: 2px;
+    border-radius: 4px;
   }
   .chip-default {
     @apply chip;
     background: var(--bg-3);
     color: var(--fg-2);
-    border: 1.5px solid var(--warhol-black);
+    border: 1px solid var(--border-2);
   }
   .chip-accent {
     @apply chip;
-    background: var(--warhol-yellow);
-    color: var(--warhol-black);
-    border: 1.5px solid var(--warhol-black);
+    background: rgba(242,201,76,0.25);
+    color: #92400E;
+    border: 1px solid rgba(242,201,76,0.6);
   }
   .chip-purple {
     @apply chip;
-    background: var(--warhol-magenta);
-    color: #fff;
-    border: 1.5px solid var(--warhol-black);
+    background: rgba(190,24,93,0.10);
+    color: var(--warhol-magenta);
+    border: 1px solid rgba(190,24,93,0.25);
   }
   .chip-blue {
     @apply chip;
-    background: var(--warhol-cyan);
-    color: var(--warhol-black);
-    border: 1.5px solid var(--warhol-black);
+    background: rgba(14,165,233,0.10);
+    color: #0369A1;
+    border: 1px solid rgba(14,165,233,0.30);
   }
   .chip-green {
     @apply chip;
-    background: var(--warhol-lime);
-    color: var(--warhol-black);
-    border: 1.5px solid var(--warhol-black);
+    background: rgba(101,163,13,0.10);
+    color: #3F6212;
+    border: 1px solid rgba(101,163,13,0.30);
   }
 
   /* ── Buttons ─────────────────────────────────────────────────────────── */
@@ -155,8 +157,8 @@
     align-items: center;
     padding: 10px 22px;
     gap: 8px;
-    border-radius: 2px;
-    border: 2px solid var(--warhol-black);
+    border-radius: 6px;
+    border: 1.5px solid var(--warhol-black);
     cursor: pointer;
     background: var(--warhol-yellow);
     color: var(--warhol-black);
@@ -165,12 +167,12 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    box-shadow: 3px 3px 0 var(--warhol-black);
+    box-shadow: 2px 2px 0 var(--warhol-black);
     transition: transform 0.1s ease, box-shadow 0.1s ease;
   }
   .btn-primary:hover {
     transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0 var(--warhol-magenta);
+    box-shadow: 3px 3px 0 var(--warhol-magenta);
   }
   .btn-primary:active  { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--warhol-black); }
   .btn-primary:focus-visible { outline: 3px solid var(--warhol-cyan); outline-offset: 2px; }
@@ -178,21 +180,23 @@
   .btn-ghost {
     @apply inline-flex items-center gap-1.5 px-4 py-[9px] font-bold text-[12px] uppercase tracking-wide leading-none;
     color: var(--fg);
-    border: 2px solid var(--warhol-black);
-    border-radius: 2px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
     background: transparent;
-    box-shadow: 2px 2px 0 var(--warhol-black);
+    box-shadow: 2px 2px 0 var(--border);
     transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
   }
   .btn-ghost:hover {
-    background: var(--warhol-cyan);
+    background: rgba(14,165,233,0.10);
+    color: #0369A1;
+    border-color: var(--warhol-cyan);
     transform: translate(-1px, -1px);
-    box-shadow: 3px 3px 0 var(--warhol-black);
+    box-shadow: 2px 2px 0 var(--warhol-cyan);
   }
   .btn-ghost:focus-visible { outline: 3px solid var(--warhol-magenta); outline-offset: 2px; }
   .btn-outline { @apply btn-ghost; }
 
-  /* ── Section heading — Anton + offset shadow ─────────────────────────── */
+  /* ── Section heading — Anton + single offset shadow ──────────────────── */
   .section-heading {
     font-family: var(--font-anton), 'Anton', Impact, sans-serif;
     font-size: clamp(28px, 5vw, 48px);
@@ -201,7 +205,7 @@
     letter-spacing: 0.02em;
     line-height: 1.1;
     color: var(--warhol-black);
-    text-shadow: 3px 3px 0 var(--warhol-magenta), 6px 6px 0 var(--warhol-cyan);
+    text-shadow: 2px 2px 0 var(--warhol-magenta);
   }
   .heading-primary { @apply section-heading; }
   .section-sub {
@@ -215,32 +219,27 @@
   /* ── Section divider ─────────────────────────────────────────────────── */
   .section-divider {
     width: 32px;
-    height: 4px;
+    height: 3px;
     background: var(--warhol-yellow);
-    border: 1.5px solid var(--warhol-black);
-    box-shadow: 2px 2px 0 var(--warhol-black);
-    border-radius: 0;
+    border-radius: 2px;
     margin-bottom: 16px;
   }
 
-  /* ── gradient-text — Warhol rainbow ─────────────────────────────────── */
+  /* ── gradient-text — static Warhol rainbow ──────────────────────────── */
   .gradient-text {
     background: linear-gradient(90deg,
-      var(--warhol-magenta) 0%, var(--warhol-orange) 25%,
-      var(--warhol-yellow) 50%, var(--warhol-cyan) 75%,
-      var(--warhol-purple) 100%);
-    background-size: 300% auto;
+      var(--warhol-magenta) 0%, var(--warhol-orange) 30%,
+      var(--warhol-cyan) 65%, var(--warhol-purple) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: warhol-rainbow 4s linear infinite;
   }
 
   /* ── Status dot ──────────────────────────────────────────────────────── */
   .status-dot {
     @apply inline-block w-2 h-2 rounded-full;
     background: var(--warhol-magenta);
-    box-shadow: 0 0 0 3px rgba(232,0,77,0.25);
+    box-shadow: 0 0 0 3px rgba(190,24,93,0.20);
     animation: pulse-pop 2s ease-in-out infinite;
   }
 
@@ -257,8 +256,8 @@
   .fig-input {
     @apply w-full px-3 py-2 text-[12px] font-mono outline-none;
     background: var(--bg-3);
-    border: 2px solid var(--warhol-black);
-    border-radius: 0;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
     color: var(--fg);
     transition: border-color 0.1s, box-shadow 0.1s;
   }
@@ -267,14 +266,14 @@
   .fig-input:focus {
     border-color: var(--warhol-magenta);
     background: #fff;
-    box-shadow: 3px 3px 0 var(--warhol-magenta);
+    box-shadow: 2px 2px 0 rgba(190,24,93,0.3);
   }
 
-  .pop-shadow { box-shadow: 4px 4px 0 var(--warhol-black); }
+  .pop-shadow { box-shadow: 3px 3px 0 var(--warhol-black); }
   .screen-print-text {
-    text-shadow: 3px 3px 0 var(--warhol-magenta), 6px 6px 0 var(--warhol-cyan);
+    text-shadow: 2px 2px 0 var(--warhol-magenta);
   }
-  .fig-sep { height: 2px; background: var(--warhol-black); }
+  .fig-sep { height: 1.5px; background: var(--border-2); }
 }
 
 @keyframes warhol-rainbow {
@@ -283,8 +282,8 @@
   100% { background-position: 300% 50%; }
 }
 @keyframes pulse-pop {
-  0%,100% { box-shadow: 0 0 0 3px rgba(232,0,77,0.30); transform: scale(1); }
-  50%      { box-shadow: 0 0 0 6px rgba(232,0,77,0.10); transform: scale(1.15); }
+  0%,100% { box-shadow: 0 0 0 3px rgba(190,24,93,0.25); transform: scale(1); }
+  50%      { box-shadow: 0 0 0 6px rgba(190,24,93,0.08); transform: scale(1.15); }
 }
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(16px); }

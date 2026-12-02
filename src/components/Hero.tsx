@@ -4,6 +4,10 @@ import { motion } from "framer-motion";
 import { Mail, MapPin, FileText, ExternalLink } from "lucide-react";
 import { LinkedInIcon } from "./icons/LinkedInIcon";
 import { VoiceAgent } from "./VoiceAgent";
+import {
+  DoodleStar, DoodleCircle, DoodleWave, DoodleZigzag,
+  DoodleSpiral, DoodleDots, DoodleArrow, DoodleSmallStar, DoodleCross,
+} from "@/components/ui/doodles";
 
 const popUp = {
   hidden:  { opacity: 0, y: 20, scale: 0.97 },
@@ -51,7 +55,7 @@ export function Hero() {
                 fontFamily: "var(--font-anton), Anton, Impact, sans-serif",
                 fontWeight: 400,
                 textTransform: "uppercase",
-                textShadow: "4px 4px 0 #E8004D, 8px 8px 0 #00C8FF",
+                textShadow: "3px 3px 0 #BE185D",
               }}
             >
               Shraddha<br />Rao
@@ -163,12 +167,31 @@ export function Hero() {
             style={{
               width: 2,
               height: 36,
-              background: "linear-gradient(to bottom, #E8004D, #FFE033, transparent)",
+              background: "linear-gradient(to bottom, #BE185D, #F2C94C, transparent)",
               borderRadius: "1px",
-              opacity: 0.6,
+              opacity: 0.5,
             }}
           />
         </motion.div>
+      </div>
+
+      {/* Pen-and-pencil doodles — decorative background layer */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        {/* Top-right cluster */}
+        <DoodleStar   className="absolute top-20 right-20"    color="#BE185D" opacity={0.14} />
+        <DoodleCircle className="absolute top-28 right-52"    color="#0EA5E9" opacity={0.11} />
+        <DoodleSmallStar className="absolute top-14 right-56" color="#EA580C" opacity={0.17} />
+        {/* Right mid */}
+        <DoodleDots   className="absolute top-1/2 right-10"   color="#F2C94C" opacity={0.18} />
+        <DoodleCross  className="absolute top-2/5 right-36"   color="#7C3AED" opacity={0.14} />
+        {/* Left side */}
+        <DoodleSpiral className="absolute top-1/3 left-6"     color="#7C3AED" opacity={0.13} />
+        <DoodleSmallStar className="absolute top-1/2 left-16" color="#BE185D" opacity={0.14} />
+        {/* Bottom area */}
+        <DoodleWave   className="absolute bottom-28 left-10"  color="#F2C94C" opacity={0.17} />
+        <DoodleZigzag className="absolute bottom-20 right-28" color="#65A30D" opacity={0.14} />
+        <DoodleArrow  className="absolute bottom-36 left-1/3" color="#EA580C" opacity={0.14} />
+        <DoodleDots   className="absolute bottom-16 left-1/2" color="#0EA5E9" opacity={0.14} />
       </div>
     </section>
   );

@@ -5,8 +5,8 @@ import { Calendar, MapPin, ExternalLink } from "lucide-react";
 import { SectionWrapper } from "./SectionWrapper";
 import { experience } from "@/data/experience";
 
-const WARHOL = ["#FFE033", "#E8004D", "#00C8FF", "#FF5A1F", "#A8E63D", "#9B00FF"];
-const WARHOL_TEXT = ["#0A0A0A", "#ffffff", "#0A0A0A", "#ffffff", "#0A0A0A", "#ffffff"];
+const WARHOL = ["#F2C94C", "#BE185D", "#0EA5E9", "#EA580C", "#65A30D", "#7C3AED"];
+const WARHOL_TEXT = ["#1A1A1A", "#ffffff", "#ffffff", "#ffffff", "#ffffff", "#ffffff"];
 
 export function Experience() {
   return (
@@ -21,8 +21,8 @@ export function Experience() {
           className="absolute left-6 top-0 bottom-0 w-[3px] hidden sm:block"
           style={{
             background: `linear-gradient(to bottom,
-              #FFE033 0%, #E8004D 20%, #00C8FF 40%,
-              #FF5A1F 60%, #A8E63D 80%, #9B00FF 100%)`,
+              #F2C94C 0%, #BE185D 20%, #0EA5E9 40%,
+              #EA580C 60%, #65A30D 80%, #7C3AED 100%)`,
           }}
           aria-hidden="true"
         />
