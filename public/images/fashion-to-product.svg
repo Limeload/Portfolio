@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="562" height="412" viewBox="0 0 562 412" role="img" aria-labelledby="title">
+<title id="title">From Fashion To Product</title>
+<defs>
+  <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.45" fill="#19171D"/>
+  </pattern>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M20 0H0V20" fill="none" stroke="#19171D" stroke-opacity=".25"/>
+  </pattern>
+  <style>
+    .line{stroke:#19171D;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+    .fine{fill:none;stroke:#19171D;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+    .label{font: bold 20px system-ui,sans-serif;letter-spacing:2px;fill:#19171D}
+    .light{fill:#F4EFE5}
+  </style>
+</defs>
+<g id="fashion-to-product">
+  <rect width="562" height="412" fill="#16243D"/>
+  <path d="M59 240Q38 83 268 51Q485 33 514 193Q506 319 292 328Q106 338 59 240Z" fill="#B99AF7"/>
+  <path d="M61 252Q38 89 268 59Q485 41 514 202Q506 334 292 341Q106 348 61 252Z" fill="url(#dots)" opacity=".7"/>
+  <g transform="translate(118 61) rotate(-13 91 114)">
+    <path d="M12 13H176L191 222L10 230Z" fill="#19171D"/>
+    <path d="M0 0H164L180 209L0 217Z" fill="#F4EFE5" class="line"/>
+    <path d="M43 29Q50 75 82 51Q100 36 98 15L136 24L147 178L34 188L20 64Z" fill="#FF684F" class="line"/>
+    <path d="M36 65L48 172L132 162L121 36M76 79L89 153" stroke-dasharray="4 6" class="fine"/>
+  </g>
+  <path d="M229 163C271 123 325 120 333 151S270 208 258 188S318 164 363 195" fill="none" stroke="#F4EFE5" stroke-width="9"/>
+  <path d="M229 163C271 123 325 120 333 151S270 208 258 188S318 164 363 195" fill="none" stroke="#19171D" stroke-width="3" stroke-dasharray="4 7"/>
+  <g transform="translate(321 132) rotate(10 54 89)">
+    <rect x="9" y="9" width="109" height="181" rx="13" fill="#19171D"/>
+    <rect width="109" height="181" rx="13" fill="#D8EF58" class="line"/>
+    <path d="M0 30H109M15 145H94M17 157H69" class="fine"/>
+    <path d="M15 44H94V126H15Z" fill="#F4EFE5" class="fine"/>
+    <path d="M29 97L48 72L63 94L79 66V109H29Z" fill="#B99AF7" class="fine"/>
+  </g>
+  <text x="24" y="385" class="label light">FROM FASHION TO PRODUCT</text>
+</g>
+</svg>

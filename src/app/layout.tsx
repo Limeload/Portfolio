@@ -8,7 +8,7 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -26,30 +26,30 @@ const anton = Anton({
 });
 
 export const metadata: Metadata = {
-  title: "Manikonda Shraddha Rao — Product Designer & UX/UI Designer",
+  title: "Shraddha Rao — Product Designer",
   description:
-    "Product designer and UX/UI designer specializing in AI product design, interaction design, accessibility, and design systems — based in Chicago, IL.",
+    "Product designer based in Chicago. I research, prototype, and ship UX for complex systems — civic, enterprise, and health.",
   keywords: [
     "Product Designer", "UX Designer", "UI Designer", "Figma", "Prototyping",
-    "Interaction Design", "Accessibility", "Design Systems", "AI Product Design",
-    "UX Research", "UX Writing", "Chicago",
+    "Interaction Design", "Accessibility", "Design Systems", "UX Research",
+    "UX Writing", "Chicago",
   ],
-  authors: [{ name: "Manikonda Shraddha Rao" }],
-  creator: "Manikonda Shraddha Rao",
+  authors: [{ name: "Shraddha Rao" }],
+  creator: "Shraddha Rao",
   metadataBase: new URL("https://manikonda-shraddha-rao.vercel.app"),
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://manikonda-shraddha-rao.vercel.app",
-    title: "Manikonda Shraddha Rao — Product Designer & UX/UI Designer",
-    description: "Designing for complex domains — AI products, civic systems, accessibility, and enterprise UX — from research to shipped interfaces.",
-    siteName: "Shraddha Rao Portfolio",
+    title: "Shraddha Rao — Product Designer",
+    description: "Product designer based in Chicago. I design for people navigating complex systems.",
+    siteName: "Shraddha Rao",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Shraddha Rao Portfolio" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Manikonda Shraddha Rao — Product Designer & UX/UI Designer",
-    description: "Designing for complex domains — AI products, civic systems, accessibility, and enterprise UX.",
+    title: "Shraddha Rao — Product Designer",
+    description: "Product designer based in Chicago.",
     images: ["/og-image.png"],
   },
   robots: { index: true, follow: true },

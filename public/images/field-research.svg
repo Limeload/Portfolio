@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="562" height="412" viewBox="0 0 562 412" role="img" aria-labelledby="title">
+<title id="title">Field Research</title>
+<defs>
+  <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.45" fill="#19171D"/>
+  </pattern>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M20 0H0V20" fill="none" stroke="#19171D" stroke-opacity=".25"/>
+  </pattern>
+  <style>
+    .line{stroke:#19171D;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+    .fine{fill:none;stroke:#19171D;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+    .label{font: bold 20px system-ui,sans-serif;letter-spacing:2px;fill:#19171D}
+    .light{fill:#F4EFE5}
+  </style>
+</defs>
+<g id="field-research">
+  <rect width="562" height="412" fill="#FF684F"/>
+  <circle cx="298" cy="187" r="149" fill="#B99AF7"/>
+  <circle cx="299" cy="195" r="145" fill="url(#dots)" opacity=".57"/>
+  <g transform="translate(150 50) rotate(-12 110 132)">
+    <path d="M17 15H231V279H17Z" fill="#19171D"/>
+    <path d="M0 0H217V264H0Z" fill="#F4EFE5" class="line"/>
+    <path d="M21 18H198V185H21Z" fill="url(#grid)" class="fine"/>
+    <path d="M27 113L100 97L110 153L39 174Z M107 93L184 75L194 132L118 150Z M73 33L172 21L181 64L84 85Z" fill="#D8EF58" class="fine"/>
+    <path d="M23 106L196 66M103 102L114 157" fill="none" stroke="#19171D" stroke-width="5"/>
+    <path d="M23 205H123M23 221H157M23 238H92" class="fine"/>
+  </g>
+  <g transform="translate(392 158) rotate(-20)">
+    <path d="M13 0A36 36 0 1 1 0 0ZM14 65V150H-9V65Z" fill="#19171D" transform="translate(7 7)"/>
+    <circle r="38" fill="#F4EFE5" class="line"/>
+    <circle r="25" fill="#B99AF7" class="fine"/>
+    <path d="M-10 38H10V111Q0 125-10 111Z" fill="#D8EF58" class="line"/>
+    <path d="M-12 -2L-2 8L14 -9" fill="none" class="line"/>
+  </g>
+  <text x="24" y="385" class="label">FIELD RESEARCH</text>
+</g>
+</svg>

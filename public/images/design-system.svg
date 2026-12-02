@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="562" height="412" viewBox="0 0 562 412" role="img" aria-labelledby="title">
+<title id="title">Design System</title>
+<defs>
+  <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.45" fill="#19171D"/>
+  </pattern>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M20 0H0V20" fill="none" stroke="#19171D" stroke-opacity=".25"/>
+  </pattern>
+  <style>
+    .line{stroke:#19171D;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+    .fine{fill:none;stroke:#19171D;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+    .label{font: bold 20px system-ui,sans-serif;letter-spacing:2px;fill:#19171D}
+    .light{fill:#F4EFE5}
+  </style>
+</defs>
+<g id="design-system">
+  <rect width="562" height="412" fill="#D8EF58"/>
+  <path d="M46 40H519V344H46Z" fill="url(#grid)"/>
+  <path d="M87 146H164V134H239V227H289M395 176H463V302H283" fill="none" class="line" stroke-dasharray="2 11"/>
+  <g transform="translate(78 66) rotate(-9 75 47)">
+    <rect x="9" y="9" width="174" height="106" fill="#19171D"/>
+    <rect width="174" height="106" fill="#F4EFE5" class="line"/>
+    <circle cx="42" cy="53" r="19" fill="#FF684F" class="fine"/>
+    <circle cx="87" cy="53" r="19" fill="#B99AF7" class="fine"/>
+    <circle cx="132" cy="53" r="19" fill="#D8EF58" class="fine"/>
+  </g>
+  <g transform="translate(301 56) rotate(8 74 65)">
+    <rect x="9" y="9" width="148" height="143" fill="#19171D"/>
+    <rect width="148" height="143" fill="#B99AF7" class="line"/>
+    <path d="M28 105L58 37L89 105M38 84H80M104 73Q133 58 132 88V105M132 86Q102 82 103 96Q105 112 131 99" fill="none" class="line"/>
+  </g>
+  <g transform="translate(149 214) rotate(-5 123 50)">
+    <rect x="9" y="9" width="252" height="101" fill="#19171D"/>
+    <rect width="252" height="101" fill="#FF684F" class="line"/>
+    <rect x="21" y="26" width="98" height="49" rx="25" fill="#F4EFE5" class="line"/>
+    <circle cx="92" cy="50" r="17" fill="#19171D"/>
+    <rect x="142" y="29" width="83" height="43" rx="7" fill="url(#dots)" class="line"/>
+    <path d="M177 50H191M184 43V57" class="fine"/>
+  </g>
+  <text x="24" y="385" class="label">DESIGN SYSTEM</text>
+</g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="562" height="412" viewBox="0 0 562 412" role="img" aria-labelledby="title">
+<title id="title">Usability Testing</title>
+<defs>
+  <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.45" fill="#19171D"/>
+  </pattern>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M20 0H0V20" fill="none" stroke="#19171D" stroke-opacity=".25"/>
+  </pattern>
+  <style>
+    .line{stroke:#19171D;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+    .fine{fill:none;stroke:#19171D;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+    .label{font: bold 20px system-ui,sans-serif;letter-spacing:2px;fill:#19171D}
+    .light{fill:#F4EFE5}
+  </style>
+</defs>
+<g id="usability-testing"><rect width="562" height="412" fill="#D8EF58"/>
+<path d="M44 249L203 44L516 174L357 341Z" fill="#FF684F"/>
+<path d="M44 261L203 54L516 184L357 350Z" fill="url(#dots)" opacity=".55"/>
+<g transform="translate(87 83) rotate(-8 156 105)">
+<rect x="10" y="10" width="306" height="210" rx="12" fill="#19171D"/>
+<rect width="306" height="210" rx="12" fill="#F4EFE5" class="line"/>
+<path d="M0 35H306M22 62H134V151H22ZM157 75H254M157 96H277M157 117H230" class="fine"/>
+<rect x="158" y="145" width="101" height="30" rx="6" fill="#B99AF7" class="line"/>
+<path d="M31 15H51M62 15H72" class="fine"/>
+</g>
+<g transform="translate(401 206)">
+<circle cx="8" cy="9" r="62" fill="#19171D"/>
+<circle r="62" fill="#B99AF7" class="line"/>
+<path d="M-38 0Q0-38 38 0Q0 38-38 0Z" fill="#F4EFE5" class="line"/>
+<circle r="11" fill="#19171D"/>
+</g>
+<path d="M267 190L292 244L301 221L326 216Z" fill="#D8EF58" class="line"/>
+<path d="M250 173L241 160M263 169V154M277 175L288 165" class="fine"/>
+<text x="24" y="385" class="label">USABILITY TESTING</text></g>
+</svg>

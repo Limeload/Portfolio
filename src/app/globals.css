@@ -2,14 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─────────────────────────────────────────────────────────────────────────
-   ANDY WARHOL POP ART DESIGN TOKENS
-   Inspired by: screen-print misregistration, flat bold color fields,
-   halftone dots, Campbell's Soup / Marilyn / Brillo Box aesthetics
-───────────────────────────────────────────────────────────────────────── */
 @layer base {
   :root {
-    /* Warhol signature palette */
     --warhol-yellow:  #FFE033;
     --warhol-magenta: #E8004D;
     --warhol-cyan:    #00C8FF;
@@ -19,62 +13,35 @@
     --warhol-black:   #0A0A0A;
     --warhol-white:   #FAFAF5;
 
-    /* 6-color cycling array (used by nth-child rules) */
-    --pop-1: #FFE033;
-    --pop-2: #E8004D;
-    --pop-3: #00C8FF;
-    --pop-4: #FF5A1F;
-    --pop-5: #A8E63D;
-    --pop-6: #9B00FF;
-
-    /* Surface layers */
     --bg:          #FAFAF5;
     --bg-2:        #FFF9E0;
     --bg-3:        #F2EED8;
-    --bg-4:        #E8E2C8;
-    --bg-hover:    rgba(255,224,51,0.20);
-    --bg-selected: rgba(255,224,51,0.35);
+    --bg-hover:    rgba(255,224,51,0.18);
+    --bg-selected: rgba(255,224,51,0.32);
 
-    /* Text */
     --fg:   #0A0A0A;
     --fg-2: #1E1E1E;
     --fg-3: #4A4A4A;
     --fg-4: #808080;
 
-    /* Borders — thick, Warhol black */
     --border:   #0A0A0A;
     --border-2: #333333;
 
-    /* Brand */
-    --colors-primary:         #0A0A0A;
-    --colors-secondary-bg:    #FFE033;
-    --colors-secondary-border:#0A0A0A;
-    --colors-secondary-text:  #0A0A0A;
-
-    /* Accents */
     --accent:   #E8004D;
     --accent-2: #FF5A1F;
     --accent-t: rgba(232,0,77,0.10);
 
-    /* Canvas halftone dot */
-    --canvas-dot: rgba(255,224,51,0.55);
+    --canvas-dot: rgba(255,224,51,0.45);
 
-    /* Status colors */
     --fig-green:  #A8E63D;
     --fig-red:    #E8004D;
     --fig-yellow: #FFE033;
     --fig-pink:   #FF1D8E;
-
-    /* Legacy aliases → Warhol equivalents */
-    --fig-purple:   #E8004D;
+    --fig-purple: #E8004D;
     --fig-purple-2: #9B00FF;
     --fig-purple-t: rgba(232,0,77,0.10);
-    --fig-blue:     #00C8FF;
-    --fig-blue-t:   rgba(0,200,255,0.10);
-    --fg-muted:     var(--fg-3);
-    --fg-faint:     var(--fg-4);
-    --bg-secondary: var(--bg-2);
-    --bg-tertiary:  var(--bg-3);
+    --fig-blue:   #00C8FF;
+    --fig-blue-t: rgba(0,200,255,0.10);
   }
 
   html {
@@ -85,14 +52,12 @@
 
   body {
     font-size: 13px;
-    line-height: 1.5;
+    line-height: 1.6;
     color: var(--fg);
-    font-family: 'Inter', sans-serif;
-    /* Pop-art halftone dot grid */
+    font-family: var(--font-inter), 'Inter', sans-serif;
     background-color: var(--warhol-white);
     background-image: radial-gradient(circle, var(--canvas-dot) 1.5px, transparent 1.5px);
-    background-size: 20px 20px;
-    background-position: center center;
+    background-size: 22px 22px;
   }
 
   ::selection {
@@ -100,125 +65,90 @@
     color: var(--warhol-black);
   }
 
-  /* Bold pop-art scrollbar */
-  ::-webkit-scrollbar         { width: 6px; height: 6px; }
+  ::-webkit-scrollbar         { width: 5px; height: 5px; }
   ::-webkit-scrollbar-track   { background: var(--warhol-yellow); }
   ::-webkit-scrollbar-thumb   { background: var(--warhol-black); border-radius: 0; }
   ::-webkit-scrollbar-thumb:hover { background: var(--warhol-magenta); }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────
-   COMPONENT TOKENS — POP ART EDITION
-───────────────────────────────────────────────────────────────────────── */
 @layer components {
 
-  /* ── Glass (nav) — slight warm-tint frost ───────────────────────────── */
   .fig-glass {
     background: rgba(250,250,245,0.92);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
   }
 
-  /* ── Panel — thick black border, offset pop shadow ─────────────────── */
+  /* ── Panel ───────────────────────────────────────────────────────────── */
   .fig-panel {
     position: relative;
     background: #FAFAF5;
     border-radius: 4px;
     border: 2px solid var(--warhol-black);
-    box-shadow: 4px 4px 0px var(--warhol-black);
+    box-shadow: 4px 4px 0 var(--warhol-black);
     transition: box-shadow 0.15s ease, transform 0.15s ease;
   }
   .fig-panel:hover {
-    box-shadow: 6px 6px 0px var(--warhol-magenta);
+    box-shadow: 6px 6px 0 var(--warhol-magenta);
     transform: translate(-1px, -1px);
   }
 
-  /* ── card-shadow ────────────────────────────────────────────────────── */
-  .card-shadow {
-    background: #FAFAF5;
-    border-radius: 4px;
-    box-shadow: 4px 4px 0px var(--warhol-black);
-    border: 2px solid var(--warhol-black);
-  }
-
-  /* ── Figma file card → Pop Art card ─────────────────────────────────── */
+  /* ── Project card ────────────────────────────────────────────────────── */
   .fig-card {
     position: relative;
     background: #FAFAF5;
     border-radius: 4px;
     border: 2px solid var(--warhol-black);
-    box-shadow: 4px 4px 0px var(--warhol-black);
+    box-shadow: 4px 4px 0 var(--warhol-black);
     overflow: hidden;
     cursor: pointer;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
   .fig-card:hover {
     transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px var(--warhol-magenta);
+    box-shadow: 6px 6px 0 var(--warhol-magenta);
   }
 
-  /* Cycling Warhol accent colors per card */
-  .fig-card:nth-child(6n+1) { --card-accent: var(--warhol-yellow); }
-  .fig-card:nth-child(6n+2) { --card-accent: var(--warhol-magenta); }
-  .fig-card:nth-child(6n+3) { --card-accent: var(--warhol-cyan); }
-  .fig-card:nth-child(6n+4) { --card-accent: var(--warhol-orange); }
-  .fig-card:nth-child(6n+5) { --card-accent: var(--warhol-lime); }
-  .fig-card:nth-child(6n+6) { --card-accent: var(--warhol-purple); }
+  .card-shadow { @apply fig-panel; }
+  .card        { @apply fig-panel; }
 
-  /* ── Featured card ───────────────────────────────────────────────────── */
-  .fig-card-featured {
-    border-color: var(--warhol-black);
-    box-shadow: 6px 6px 0px var(--warhol-yellow);
-  }
-
-  /* ── Layer row ───────────────────────────────────────────────────────── */
-  .fig-layer {
-    @apply flex items-center gap-2 px-3 py-1.5 rounded text-[12px] text-[var(--fg-3)] cursor-pointer;
-    transition: background 0.1s, color 0.1s;
-  }
-  .fig-layer:hover {
-    background: var(--bg-hover);
-    color: var(--fg);
-  }
-  .fig-layer.active {
-    background: var(--warhol-yellow);
-    color: var(--warhol-black);
-    border: 1px solid var(--warhol-black);
-  }
-
-  /* ── Chip / token badge ─────────────────────────────────────────────── */
+  /* ── Chips ───────────────────────────────────────────────────────────── */
   .chip {
-    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-mono border-2 leading-none font-bold;
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold leading-none;
+    border-radius: 2px;
   }
   .chip-default {
-    @apply chip bg-[var(--bg-3)] text-[var(--fg-2)];
-    border-color: var(--warhol-black);
-    transition: background 0.1s, color 0.1s;
+    @apply chip;
+    background: var(--bg-3);
+    color: var(--fg-2);
+    border: 1.5px solid var(--warhol-black);
   }
-  .chip-default:hover {
+  .chip-accent {
+    @apply chip;
     background: var(--warhol-yellow);
     color: var(--warhol-black);
+    border: 1.5px solid var(--warhol-black);
   }
   .chip-purple {
     @apply chip;
     background: var(--warhol-magenta);
-    border-color: var(--warhol-black);
     color: #fff;
+    border: 1.5px solid var(--warhol-black);
   }
   .chip-blue {
     @apply chip;
     background: var(--warhol-cyan);
-    border-color: var(--warhol-black);
     color: var(--warhol-black);
+    border: 1.5px solid var(--warhol-black);
   }
   .chip-green {
     @apply chip;
     background: var(--warhol-lime);
-    border-color: var(--warhol-black);
     color: var(--warhol-black);
+    border: 1.5px solid var(--warhol-black);
   }
 
-  /* ── Buttons — flat pop art ─────────────────────────────────────────── */
+  /* ── Buttons ─────────────────────────────────────────────────────────── */
   .btn-primary {
     display: inline-flex;
     justify-content: center;
@@ -230,115 +160,41 @@
     cursor: pointer;
     background: var(--warhol-yellow);
     color: var(--warhol-black);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter), sans-serif;
     font-size: 13px;
     font-weight: 800;
-    line-height: 1.5;
-    letter-spacing: 0.04em;
     text-transform: uppercase;
-    box-shadow: 3px 3px 0px var(--warhol-black);
+    letter-spacing: 0.04em;
+    box-shadow: 3px 3px 0 var(--warhol-black);
     transition: transform 0.1s ease, box-shadow 0.1s ease;
   }
   .btn-primary:hover {
     transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0px var(--warhol-magenta);
-    background: var(--warhol-yellow);
+    box-shadow: 4px 4px 0 var(--warhol-magenta);
   }
-  .btn-primary:active {
-    transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0px var(--warhol-black);
-  }
-  .btn-primary:focus-visible {
-    outline: 3px solid var(--warhol-cyan);
-    outline-offset: 2px;
-  }
+  .btn-primary:active  { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--warhol-black); }
+  .btn-primary:focus-visible { outline: 3px solid var(--warhol-cyan); outline-offset: 2px; }
 
   .btn-ghost {
-    @apply inline-flex items-center gap-1.5 px-3.5 py-[7px] font-bold text-[12px] leading-none uppercase tracking-wide;
+    @apply inline-flex items-center gap-1.5 px-4 py-[9px] font-bold text-[12px] uppercase tracking-wide leading-none;
     color: var(--fg);
     border: 2px solid var(--warhol-black);
     border-radius: 2px;
     background: transparent;
-    box-shadow: 2px 2px 0px var(--warhol-black);
+    box-shadow: 2px 2px 0 var(--warhol-black);
     transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
   }
   .btn-ghost:hover {
     background: var(--warhol-cyan);
     transform: translate(-1px, -1px);
-    box-shadow: 3px 3px 0px var(--warhol-black);
+    box-shadow: 3px 3px 0 var(--warhol-black);
   }
-  .btn-ghost:focus-visible {
-    outline: 3px solid var(--warhol-magenta);
-    outline-offset: 2px;
-  }
-
-  /* ── Glass button ───────────────────────────────────────────────────── */
-  .btn-glass {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    padding: 12px 26px;
-    gap: 10px;
-    border-radius: 2px;
-    background: rgba(255,224,51,0.6);
-    color: var(--warhol-black);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 2px solid var(--warhol-black);
-    box-shadow: 3px 3px 0px var(--warhol-black);
-    font-weight: 800;
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    cursor: pointer;
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
-  }
-  .btn-glass:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0px var(--warhol-magenta);
-  }
-
-  /* ── FigJam sticky → Warhol sticky ─────────────────────────────────── */
-  .figjam-square {
-    width: 150px;
-    height: 150px;
-    background-color: var(--warhol-yellow);
-    border: 3px solid var(--warhol-black);
-    border-radius: 2px;
-    box-shadow: 4px 4px 0px var(--warhol-black);
-  }
-
-  /* ── Legacy aliases ─────────────────────────────────────────────────── */
-  .card        { @apply fig-panel; }
+  .btn-ghost:focus-visible { outline: 3px solid var(--warhol-magenta); outline-offset: 2px; }
   .btn-outline { @apply btn-ghost; }
 
-  /* ── Input ──────────────────────────────────────────────────────────── */
-  .fig-input {
-    @apply w-full px-3 py-[6px] rounded-none text-[12px] font-mono outline-none font-bold;
-    background: var(--bg-3);
-    border: 2px solid var(--warhol-black);
-    color: var(--fg);
-    caret-color: var(--warhol-magenta);
-    transition: border-color 0.1s, background 0.1s;
-  }
-  .fig-input::placeholder { color: var(--fg-4); }
-  .fig-input:hover         { border-color: var(--warhol-magenta); }
-  .fig-input:focus {
-    border-color: var(--warhol-magenta);
-    background: #fff;
-    box-shadow: 3px 3px 0px var(--warhol-magenta);
-  }
-
-  /* ── Section label ──────────────────────────────────────────────────── */
-  .fig-section-label {
-    @apply text-[11px] font-black uppercase tracking-widest;
-    color: var(--fg-3);
-    letter-spacing: 0.12em;
-  }
-
-  /* ── Section heading — Anton display font with offset shadow ─────────── */
+  /* ── Section heading — Anton + offset shadow ─────────────────────────── */
   .section-heading {
-    font-family: var(--font-anton), 'Anton', 'Inter', sans-serif;
+    font-family: var(--font-anton), 'Anton', Impact, sans-serif;
     font-size: clamp(28px, 5vw, 48px);
     font-weight: 400;
     text-transform: uppercase;
@@ -347,50 +203,32 @@
     color: var(--warhol-black);
     text-shadow: 3px 3px 0 var(--warhol-magenta), 6px 6px 0 var(--warhol-cyan);
   }
+  .heading-primary { @apply section-heading; }
   .section-sub {
-    @apply text-[13px] mt-2 leading-relaxed max-w-xl font-medium;
+    font-size: 14px;
+    line-height: 1.65;
     color: var(--fg-3);
+    max-width: 540px;
+    margin-top: 8px;
   }
 
-  /* ── heading-primary ────────────────────────────────────────────────── */
-  .heading-primary {
-    font-family: var(--font-anton), 'Anton', 'Inter', sans-serif;
-    font-size: clamp(28px, 5vw, 48px);
-    font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    line-height: 1.1;
-    text-shadow: 3px 3px 0 var(--warhol-magenta), 6px 6px 0 var(--warhol-cyan);
-  }
-
-  /* ── auto-layout-frame ──────────────────────────────────────────────── */
-  .auto-layout-frame {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    padding: 24px 16px;
-  }
-
-  /* ── Section divider → Warhol yellow bar ───────────────────────────── */
+  /* ── Section divider ─────────────────────────────────────────────────── */
   .section-divider {
-    @apply w-8 h-1 mb-4;
+    width: 32px;
+    height: 4px;
     background: var(--warhol-yellow);
     border: 1.5px solid var(--warhol-black);
-    border-radius: 0;
     box-shadow: 2px 2px 0 var(--warhol-black);
+    border-radius: 0;
+    margin-bottom: 16px;
   }
 
-  /* ── gradient-text → Warhol rainbow ────────────────────────────────── */
+  /* ── gradient-text — Warhol rainbow ─────────────────────────────────── */
   .gradient-text {
     background: linear-gradient(90deg,
-      var(--warhol-magenta) 0%,
-      var(--warhol-orange)  25%,
-      var(--warhol-yellow)  50%,
-      var(--warhol-cyan)    75%,
-      var(--warhol-purple)  100%
-    );
+      var(--warhol-magenta) 0%, var(--warhol-orange) 25%,
+      var(--warhol-yellow) 50%, var(--warhol-cyan) 75%,
+      var(--warhol-purple) 100%);
     background-size: 300% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -398,7 +236,7 @@
     animation: warhol-rainbow 4s linear infinite;
   }
 
-  /* ── Status dot → hot pink ──────────────────────────────────────────── */
+  /* ── Status dot ──────────────────────────────────────────────────────── */
   .status-dot {
     @apply inline-block w-2 h-2 rounded-full;
     background: var(--warhol-magenta);
@@ -406,64 +244,56 @@
     animation: pulse-pop 2s ease-in-out infinite;
   }
 
-  /* ── Pop shadow utility ─────────────────────────────────────────────── */
-  .pop-shadow {
-    box-shadow: 4px 4px 0px var(--warhol-black);
-  }
-
-  /* ── Screen-print offset text effect ───────────────────────────────── */
-  .screen-print-text {
-    text-shadow:
-      3px 3px 0 var(--warhol-magenta),
-      6px 6px 0 var(--warhol-cyan);
-  }
-
-  /* ── Pop art title (Anton + offset shadow) ──────────────────────────── */
-  .pop-title {
-    font-family: var(--font-anton), 'Anton', sans-serif;
-    font-weight: 400;
+  /* ── Fig section label ───────────────────────────────────────────────── */
+  .fig-section-label {
+    font-size: 11px;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.1em;
+    color: var(--fg-4);
   }
+
+  /* ── Fig input ───────────────────────────────────────────────────────── */
+  .fig-input {
+    @apply w-full px-3 py-2 text-[12px] font-mono outline-none;
+    background: var(--bg-3);
+    border: 2px solid var(--warhol-black);
+    border-radius: 0;
+    color: var(--fg);
+    transition: border-color 0.1s, box-shadow 0.1s;
+  }
+  .fig-input::placeholder { color: var(--fg-4); }
+  .fig-input:hover         { border-color: var(--warhol-magenta); }
+  .fig-input:focus {
+    border-color: var(--warhol-magenta);
+    background: #fff;
+    box-shadow: 3px 3px 0 var(--warhol-magenta);
+  }
+
+  .pop-shadow { box-shadow: 4px 4px 0 var(--warhol-black); }
+  .screen-print-text {
+    text-shadow: 3px 3px 0 var(--warhol-magenta), 6px 6px 0 var(--warhol-cyan);
+  }
+  .fig-sep { height: 2px; background: var(--warhol-black); }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────
-   KEYFRAMES
-───────────────────────────────────────────────────────────────────────── */
-
-/* Warhol rainbow color-cycle for gradient text */
 @keyframes warhol-rainbow {
   0%   { background-position: 0% 50%; }
   50%  { background-position: 150% 50%; }
   100% { background-position: 300% 50%; }
 }
-
-/* Legacy alias */
-@keyframes gradient-shift {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* Pulsing hot-pink status dot */
 @keyframes pulse-pop {
   0%,100% { box-shadow: 0 0 0 3px rgba(232,0,77,0.30); transform: scale(1); }
   50%      { box-shadow: 0 0 0 6px rgba(232,0,77,0.10); transform: scale(1.15); }
 }
-
-/* Legacy dot pulse */
-@keyframes pulse-dot {
-  0%,100% { box-shadow: 0 0 0 3px rgba(232,0,77,0.30); }
-  50%      { box-shadow: 0 0 0 5px rgba(232,0,77,0.10); }
-}
-
-/* Fade up — same but slightly snappier */
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
-/* Pop bounce — Warhol "stamp" entrance */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
 @keyframes pop-in {
   0%   { opacity: 0; transform: scale(0.85) rotate(-1deg); }
   60%  { opacity: 1; transform: scale(1.04) rotate(0.5deg); }
@@ -471,53 +301,14 @@
   100% { transform: scale(1) rotate(0deg); }
 }
 
-/* Slow float */
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50%      { transform: translateY(-8px); }
-}
-
-/* Color flash on hover */
-@keyframes color-flash {
-  0%   { filter: brightness(1) saturate(1); }
-  50%  { filter: brightness(1.15) saturate(1.4); }
-  100% { filter: brightness(1) saturate(1); }
-}
-
-/* Screen-print offset — text shadow settles */
-@keyframes screen-print {
-  0%   { text-shadow: 8px 8px 0 var(--warhol-magenta), 14px 14px 0 var(--warhol-cyan); }
-  100% { text-shadow: 3px 3px 0 var(--warhol-magenta), 6px 6px 0 var(--warhol-cyan); }
-}
-
-/* ─────────────────────────────────────────────────────────────────────────
-   UTILITIES
-───────────────────────────────────────────────────────────────────────── */
 @layer utilities {
   .text-balance { text-wrap: balance; }
-
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-  .fig-sep {
-    height: 2px;
-    background: var(--warhol-black);
-  }
-
-  /* Animate pop-in */
-  .animate-pop-in {
-    animation: pop-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  /* Screen-print settle */
-  .animate-screen-print {
-    animation: screen-print 0.8s ease-out forwards;
-  }
+  .animate-pop-in { animation: pop-in 0.5s cubic-bezier(0.16,1,0.3,1) forwards; }
+  .animate-fade-up { animation: fade-up 0.4s cubic-bezier(0.16,1,0.3,1) forwards; }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────
-   REDUCED MOTION
-───────────────────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

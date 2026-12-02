@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="562" height="412" viewBox="0 0 562 412" role="img" aria-labelledby="title">
+<title id="title">Developer Handoff</title>
+<defs>
+  <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.45" fill="#19171D"/>
+  </pattern>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M20 0H0V20" fill="none" stroke="#19171D" stroke-opacity=".25"/>
+  </pattern>
+  <style>
+    .line{stroke:#19171D;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+    .fine{fill:none;stroke:#19171D;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+    .label{font: bold 20px system-ui,sans-serif;letter-spacing:2px;fill:#19171D}
+    .light{fill:#F4EFE5}
+  </style>
+</defs>
+<g id="developer-handoff"><rect width="562" height="412" fill="#16243D"/>
+<path d="M57 211Q73 63 275 50Q466 49 511 208Q476 332 282 333Q86 342 57 211Z" fill="#B99AF7"/>
+<path d="M59 221Q76 75 275 60Q466 59 511 218Q476 342 282 343Q86 352 59 221Z" fill="url(#dots)" opacity=".65"/>
+<g transform="translate(77 85) rotate(-10 96 89)">
+<path d="M9 8H202V186H9Z" fill="#19171D"/>
+<path d="M0 0H193V177H0Z" fill="#F4EFE5" class="line"/>
+<path d="M16 18H177V158H16Z" fill="url(#grid)" class="fine"/>
+<path d="M38 37H144V90H38Z" fill="#FF684F" class="line"/>
+<rect x="38" y="105" width="72" height="24" rx="6" fill="#D8EF58" class="fine"/>
+<path d="M35 143H149M149 138V148M35 138V148" class="fine"/>
+</g>
+<g transform="translate(295 122) rotate(10 92 84)">
+<path d="M9 9H194V172H9Z" fill="#19171D"/>
+<path d="M0 0H185V163H0Z" fill="#D8EF58" class="line"/>
+<path d="M0 31H185M19 15H44" class="fine"/>
+<path d="M57 64L33 88L57 112M128 64L152 88L128 112M106 57L80 121" fill="none" class="line"/>
+<path d="M23 139H71M82 139H148" class="fine"/>
+</g>
+<path d="M237 217Q272 246 312 209L297 211M312 209L309 224" stroke="#F4EFE5" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M237 217Q272 246 312 209L297 211M312 209L309 224" fill="none" class="fine"/>
+<text x="24" y="385" class="label light">DEVELOPER HANDOFF</text></g>
+</svg>

@@ -27,37 +27,30 @@ export function Resume() {
 
   return (
     <SectionWrapper id="resume" index={1}>
-      {/* Heading */}
       <div className="flex items-start justify-between flex-wrap gap-4 mb-12">
         <div>
           <div className="section-divider" />
           <h2 className="section-heading">Resume</h2>
           <p className="section-sub">Skills, certifications, and education at a glance.</p>
         </div>
-        <a
-          href="/Manikonda_Rao_Resume.pdf"
-          download
-          className="btn-primary shrink-0"
-          aria-label="Download resume PDF"
-        >
-          <Download size={15} />
+        <a href="/Manikonda_Rao_Resume.pdf" download className="btn-primary shrink-0" aria-label="Download resume PDF">
+          <Download size={14} />
           Download PDF
         </a>
       </div>
 
       {/* Skills */}
       <div className="mb-16">
-        <h3 className="text-xl font-black text-[var(--fg)] mb-6 uppercase tracking-wide"
-          style={{ fontFamily: "var(--font-anton), Anton, sans-serif" }}>
+        <h3
+          className="text-xl font-black text-[var(--fg)] mb-6 uppercase tracking-wide"
+          style={{ fontFamily: "var(--font-anton), Anton, sans-serif" }}
+        >
           Skills
         </h3>
 
-        {/* Filter pills */}
-        <div className="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filter skills by category">
-          {FILTER_CATEGORIES.map((cat, i) => {
+        <div className="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filter skills">
+          {FILTER_CATEGORIES.map((cat) => {
             const isActive = activeFilter === cat;
-            const colors = ["#FFE033","#E8004D","#00C8FF","#FF5A1F","#A8E63D","#9B00FF","#FFE033","#E8004D"];
-            const textCols = ["#0A0A0A","#fff","#0A0A0A","#fff","#0A0A0A","#fff","#0A0A0A","#fff"];
             return (
               <button
                 key={cat}
@@ -67,8 +60,8 @@ export function Resume() {
                 className="px-3 py-1.5 text-[11px] font-black uppercase tracking-wider transition-all"
                 style={isActive
                   ? {
-                      background: colors[i % 8],
-                      color: textCols[i % 8],
+                      background: "#FFE033",
+                      color: "#0A0A0A",
                       border: "2px solid #0A0A0A",
                       borderRadius: "2px",
                       boxShadow: "3px 3px 0 #0A0A0A",
@@ -88,18 +81,17 @@ export function Resume() {
           })}
         </div>
 
-        {/* Skill groups */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredGroups.map((group, i) => (
             <motion.div
               key={group.category}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.06 }}
+              transition={{ delay: i * 0.05 }}
               className="fig-panel p-5"
             >
-              <h4 className="fig-section-label mb-4">{group.category}</h4>
-              <div className="flex flex-wrap gap-2">
+              <h4 className="fig-section-label mb-3">{group.category}</h4>
+              <div className="flex flex-wrap gap-1.5">
                 {group.skills.map((skill) => (
                   <span key={skill} className="chip-default">{skill}</span>
                 ))}
@@ -111,23 +103,21 @@ export function Resume() {
 
       {/* Education */}
       <div>
-        <h3 className="text-xl font-black text-[var(--fg)] mb-6 flex items-center gap-2 uppercase tracking-wide"
-          style={{ fontFamily: "var(--font-anton), Anton, sans-serif" }}>
-          <GraduationCap size={18} style={{ color: "var(--accent)" }} />
+        <h3
+          className="text-xl font-black text-[var(--fg)] mb-6 flex items-center gap-2 uppercase tracking-wide"
+          style={{ fontFamily: "var(--font-anton), Anton, sans-serif" }}
+        >
+          <GraduationCap size={18} style={{ color: "#E8004D" }} />
           Education
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {education.map((edu) => (
-            <div key={edu.school} className="fig-panel p-4 flex items-start gap-4">
-              <div className="mt-0.5 w-2 h-2 shrink-0" style={{ background: "var(--accent)", border: "1.5px solid #0A0A0A", borderRadius: "1px" }} />
+            <div key={edu.school} className="fig-panel p-5 flex items-start gap-4">
+              <div className="mt-1.5 w-2 h-2 shrink-0" style={{ background: "#FFE033", border: "1.5px solid #0A0A0A", borderRadius: "1px" }} />
               <div>
                 <p className="font-black text-sm text-[var(--fg)] uppercase tracking-wide">{edu.school}</p>
-                {edu.program && (
-                  <p className="text-xs font-mono font-bold mt-0.5" style={{ color: "var(--accent)" }}>{edu.program}</p>
-                )}
-                <p className="text-xs mt-0.5" style={{ color: "var(--fg-3)" }}>
-                  {edu.location} · {edu.period}
-                </p>
+                {edu.program && <p className="text-xs font-mono font-bold mt-0.5" style={{ color: "#E8004D" }}>{edu.program}</p>}
+                <p className="text-xs mt-0.5 text-[var(--fg-3)]">{edu.location} · {edu.period}</p>
               </div>
             </div>
           ))}

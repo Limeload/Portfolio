@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="562" height="412" viewBox="0 0 562 412" role="img" aria-labelledby="title">
+<title id="title">Interaction Prototype</title>
+<defs>
+  <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.45" fill="#19171D"/>
+  </pattern>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M20 0H0V20" fill="none" stroke="#19171D" stroke-opacity=".25"/>
+  </pattern>
+  <style>
+    .line{stroke:#19171D;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+    .fine{fill:none;stroke:#19171D;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+    .label{font: bold 20px system-ui,sans-serif;letter-spacing:2px;fill:#19171D}
+    .light{fill:#F4EFE5}
+  </style>
+</defs>
+<g id="interaction-prototype">
+  <rect width="562" height="412" fill="#B99AF7"/>
+  <path d="M40 225L223 44L510 130L329 330Z" fill="#FF684F"/>
+  <path d="M43 238L225 54L510 141L326 340Z" fill="url(#dots)" opacity=".5"/>
+  <g transform="translate(103 72) rotate(-9 80 111)">
+    <rect x="10" y="11" width="159" height="224" rx="15" fill="#19171D"/>
+    <rect width="159" height="224" rx="15" fill="#F4EFE5" class="line"/>
+    <path d="M0 31H159M18 161H126M18 174H97" class="fine"/>
+    <rect x="18" y="49" width="123" height="95" fill="#D8EF58" class="fine"/>
+    <path d="M40 118L69 89L91 108L116 73" fill="none" class="line"/>
+    <rect x="18" y="190" width="67" height="15" rx="7" fill="#FF684F" class="fine"/>
+  </g>
+  <g transform="translate(320 91) rotate(10 64 109)">
+    <rect x="10" y="11" width="139" height="219" rx="16" fill="#19171D"/>
+    <rect width="139" height="219" rx="16" fill="#F4EFE5" class="line"/>
+    <path d="M0 35H139M17 159H119M17 177H96" class="fine"/>
+    <circle cx="70" cy="98" r="39" fill="#FF684F" class="fine"/>
+    <path d="M50 98L64 112L91 83" fill="none" class="line"/>
+  </g>
+  <path d="M206 267C228 326 302 305 312 242L301 251M312 242L317 257" fill="none" class="line"/>
+  <path d="M274 175L298 229L307 207L330 203Z" fill="#D8EF58" class="line"/>
+  <text x="24" y="385" class="label">INTERACTION PROTOTYPE</text>
+</g>
+</svg>

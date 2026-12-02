@@ -13,7 +13,7 @@ const CATEGORY_META: Record<
   hackathon:     { label: "Hackathon",     icon: <Trophy size={14} />, chipClass: "chip-blue" },
   scholarship:   { label: "Scholarship",   icon: <Star size={14} />,   chipClass: "chip-blue" },
   recognition:   { label: "Recognition",   icon: <Star size={14} />,   chipClass: "chip-purple" },
-  speaking:      { label: "Speaking",      icon: <Mic size={14} />,    chipClass: "chip-green" },
+  speaking:      { label: "Speaking",      icon: <Mic size={14} />,    chipClass: "chip-blue" },
 };
 
 export function Awards() {

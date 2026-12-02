@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="562" height="412" viewBox="0 0 562 412" role="img" aria-labelledby="title">
+<title id="title">Journey Mapping</title>
+<defs>
+  <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.45" fill="#19171D"/>
+  </pattern>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M20 0H0V20" fill="none" stroke="#19171D" stroke-opacity=".25"/>
+  </pattern>
+  <style>
+    .line{stroke:#19171D;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+    .fine{fill:none;stroke:#19171D;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+    .label{font: bold 20px system-ui,sans-serif;letter-spacing:2px;fill:#19171D}
+    .light{fill:#F4EFE5}
+  </style>
+</defs>
+<g id="journey-mapping"><rect width="562" height="412" fill="#B99AF7"/>
+<path d="M38 62H518V327H38Z" fill="url(#grid)"/>
+<path d="M72 264C155 321 186 89 276 146S352 320 487 95" stroke="#19171D" stroke-width="23" fill="none" transform="translate(7 8)"/>
+<path d="M72 264C155 321 186 89 276 146S352 320 487 95" stroke="#F4EFE5" stroke-width="23" fill="none"/>
+<path d="M72 264C155 321 186 89 276 146S352 320 487 95" class="fine" stroke-dasharray="4 8"/>
+<circle cx="72" cy="264" r="24" fill="#D8EF58" class="line"/>
+<path d="M260 108L299 143L270 183L230 148Z" fill="#FF684F" class="line"/>
+<path d="M253 148H278M265 136V160" class="fine"/>
+<path d="M412 117V56L492 68L460 92L412 88" fill="#D8EF58" class="line" transform="translate(56 0)"/>
+<path d="M84 85H166V148H84Z" fill="url(#dots)" transform="rotate(-12 125 116)"/>
+<path d="M385 282H468V317H385Z" fill="url(#dots)" transform="rotate(10 425 300)"/>
+<text x="24" y="385" class="label">JOURNEY MAPPING</text></g>
+</svg>

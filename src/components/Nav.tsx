@@ -3,14 +3,12 @@
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { LinkedInIcon } from "./icons/LinkedInIcon";
 
 const NAV_LINKS = [
   { label: "Resume",     href: "#resume" },
   { label: "Experience", href: "#experience" },
   { label: "Projects",   href: "#projects" },
   { label: "Blog",       href: "#blog" },
-  { label: "Videos",     href: "#videos" },
   { label: "Awards",     href: "#awards" },
   { label: "Contact",    href: "#contact" },
 ];
@@ -32,7 +30,7 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-200`}
+      className="fixed top-0 inset-x-0 z-50 transition-all duration-200"
       style={{
         background: scrolled ? "rgba(250,250,245,0.95)" : "transparent",
         backdropFilter: scrolled ? "blur(16px)" : "none",
@@ -41,20 +39,19 @@ export function Nav() {
         boxShadow: scrolled ? "0 3px 0 #FFE033" : "none",
       }}
     >
-      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 h-[52px] flex items-center justify-between gap-4">
+      <div className="max-w-screen-xl mx-auto px-5 sm:px-8 h-[52px] flex items-center justify-between gap-4">
 
-        {/* Logo — SR monogram, Warhol style */}
+        {/* Monogram */}
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="shrink-0 group transition-all hover:opacity-80"
+          className="shrink-0 hover:opacity-80 transition-opacity"
           aria-label="Back to top"
         >
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden>
-            <rect width="40" height="40" rx="2" fill="#FFE033" stroke="#0A0A0A" strokeWidth="2" />
-            <rect x="2" y="2" width="36" height="36" rx="1" fill="none" stroke="#0A0A0A" strokeWidth="0.5" />
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden>
+            <rect width="36" height="36" rx="2" fill="#FFE033" stroke="#0A0A0A" strokeWidth="2" />
             <text
               x="50%" y="55%" dominantBaseline="middle" textAnchor="middle"
-              fontFamily="Anton, Impact, sans-serif" fontWeight="400" fontSize="18"
+              fontFamily="Anton, Impact, sans-serif" fontWeight="400" fontSize="16"
               fill="#0A0A0A" letterSpacing="1"
             >
               SR
@@ -62,7 +59,7 @@ export function Nav() {
           </svg>
         </button>
 
-        {/* Center nav — Warhol pill */}
+        {/* Nav links */}
         <nav aria-label="Main navigation" className="hidden md:flex items-center">
           <div
             className="flex items-center gap-0.5 px-1 py-0.5"
@@ -77,11 +74,7 @@ export function Nav() {
               <button
                 key={link.href}
                 onClick={() => go(link.href)}
-                className="
-                  px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider
-                  text-[#b0b0b0] hover:text-[#FFE033]
-                  transition-colors duration-100 leading-none
-                "
+                className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#888] hover:text-[#FFE033] transition-colors leading-none"
                 style={{ borderRadius: "1px" }}
               >
                 {link.label}
@@ -90,10 +83,10 @@ export function Nav() {
           </div>
         </nav>
 
-        {/* Right — Hire me CTA */}
+        {/* Hire me */}
         <div className="flex items-center gap-2 shrink-0">
           <a
-            href="mailto:raoshraddham@gmail.com"
+            href="mailto:shraddharaom@gmail.com"
             className="hidden sm:flex items-center gap-1.5 px-4 py-2 text-[11px] font-black uppercase tracking-wider"
             style={{
               background: "#E8004D",
@@ -112,11 +105,10 @@ export function Nav() {
               (e.currentTarget as HTMLElement).style.boxShadow = "3px 3px 0 #0A0A0A";
             }}
           >
-            <LinkedInIcon size={12} />
             Hire Me
           </a>
           <button
-            className="md:hidden p-1.5 text-[var(--fg)] hover:text-[var(--warhol-magenta)] transition-colors"
+            className="md:hidden p-1.5 text-[var(--fg)] transition-colors"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
           >
@@ -134,22 +126,14 @@ export function Nav() {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.15 }}
             className="md:hidden overflow-hidden"
-            style={{
-              background: "#0A0A0A",
-              borderBottom: "2px solid #FFE033",
-              boxShadow: "0 4px 0 #FFE033",
-            }}
+            style={{ background: "#0A0A0A", borderBottom: "2px solid #FFE033" }}
           >
-            <ul className="px-3 py-2 flex flex-col gap-0.5">
+            <ul className="px-4 py-3 flex flex-col gap-0.5">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <button
                     onClick={() => go(link.href)}
-                    className="
-                      w-full text-left px-4 py-2.5 text-[12px] font-bold uppercase tracking-wider
-                      text-[#888] hover:text-[#FFE033] hover:bg-[rgba(255,224,51,0.08)]
-                      transition-all
-                    "
+                    className="w-full text-left px-4 py-2.5 text-[12px] font-bold uppercase tracking-wider text-[#888] hover:text-[#FFE033] transition-colors"
                     style={{ borderRadius: "1px" }}
                   >
                     {link.label}

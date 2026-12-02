@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="562" height="412" viewBox="0 0 562 412" role="img" aria-labelledby="title">
+<title id="title">User Interviews</title>
+<defs>
+  <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.45" fill="#19171D"/>
+  </pattern>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M20 0H0V20" fill="none" stroke="#19171D" stroke-opacity=".25"/>
+  </pattern>
+  <style>
+    .line{stroke:#19171D;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+    .fine{fill:none;stroke:#19171D;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+    .label{font: bold 20px system-ui,sans-serif;letter-spacing:2px;fill:#19171D}
+    .light{fill:#F4EFE5}
+  </style>
+</defs>
+<g id="user-interviews"><rect width="562" height="412" fill="#FF684F"/>
+<circle cx="277" cy="182" r="148" fill="#B99AF7"/>
+<circle cx="289" cy="191" r="144" fill="url(#dots)" opacity=".55"/>
+<g transform="rotate(-10 170 141)">
+<path d="M82 77H270V181H166L127 211V181H82Z" fill="#19171D" transform="translate(9 9)"/>
+<path d="M82 77H270V181H166L127 211V181H82Z" fill="#F4EFE5" class="line"/>
+<path d="M106 109Q120 88 136 109T168 109T200 109T234 109M106 144H203" class="fine"/>
+</g>
+<g transform="rotate(12 378 226)">
+<path d="M299 171H469V270H429V302L385 270H299Z" fill="#19171D" transform="translate(8 9)"/>
+<path d="M299 171H469V270H429V302L385 270H299Z" fill="#D8EF58" class="line"/>
+<path d="M324 225H337L346 202L357 245L370 211L381 231L391 217L401 225H442" fill="none" class="line"/>
+</g>
+<path d="M164 246V281M151 270L164 283L178 270M122 249L112 263M202 246L216 261" class="fine"/>
+<text x="24" y="385" class="label">USER INTERVIEWS</text></g>
+</svg>

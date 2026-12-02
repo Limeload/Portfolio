@@ -14,7 +14,6 @@ const config: Config = {
         mono:    ["var(--font-jetbrains-mono)", "JetBrains Mono", "Menlo",     "monospace"],
         display: ["var(--font-anton)",          "Anton",          "Impact",    "sans-serif"],
       },
-      /* Warhol pop art color palette */
       colors: {
         warhol: {
           yellow:  "#FFE033",
@@ -26,7 +25,6 @@ const config: Config = {
           black:   "#0A0A0A",
           white:   "#FAFAF5",
         },
-        /* Keep fig tokens for backward compat (now Warhol-mapped) */
         fig: {
           canvas:  "#FAFAF5",
           panel:   "#FFF9E0",
@@ -46,33 +44,6 @@ const config: Config = {
           yellow:  "#FFE033",
           pink:    "#FF1D8E",
         },
-      },
-      /* 4-px grid spacing */
-      spacing: {
-        px: "1px",
-        0:  "0",
-        1:  "4px",
-        2:  "8px",
-        3:  "12px",
-        4:  "16px",
-        5:  "20px",
-        6:  "24px",
-        7:  "28px",
-        8:  "32px",
-        9:  "36px",
-        10: "40px",
-        12: "48px",
-        14: "56px",
-        16: "64px",
-        20: "80px",
-        24: "96px",
-        28: "112px",
-        32: "128px",
-        36: "144px",
-        40: "160px",
-        48: "192px",
-        56: "224px",
-        64: "256px",
       },
       borderRadius: {
         none:    "0",
@@ -96,7 +67,6 @@ const config: Config = {
         "28": ["28px", { lineHeight: "36px" }],
         "36": ["36px", { lineHeight: "44px" }],
         "48": ["48px", { lineHeight: "56px" }],
-        "56": ["56px", { lineHeight: "64px" }],
         "72": ["72px", { lineHeight: "80px" }],
       },
       keyframes: {
@@ -107,10 +77,6 @@ const config: Config = {
         float: {
           "0%,100%": { transform: "translateY(0px)" },
           "50%":     { transform: "translateY(-8px)" },
-        },
-        "gradient-shift": {
-          "0%,100%": { backgroundPosition: "0% 50%" },
-          "50%":     { backgroundPosition: "150% 50%" },
         },
         "warhol-rainbow": {
           "0%":   { backgroundPosition: "0% 50%" },
@@ -123,33 +89,18 @@ const config: Config = {
           "80%":  { transform: "scale(0.98) rotate(-0.3deg)" },
           "100%": { transform: "scale(1) rotate(0deg)" },
         },
-        "screen-print": {
-          "0%":   { textShadow: "8px 8px 0 #E8004D, 14px 14px 0 #00C8FF" },
-          "100%": { textShadow: "3px 3px 0 #E8004D, 6px 6px 0 #00C8FF" },
-        },
-        "color-flash": {
-          "0%":   { filter: "brightness(1) saturate(1)" },
-          "50%":  { filter: "brightness(1.2) saturate(1.5)" },
-          "100%": { filter: "brightness(1) saturate(1)" },
-        },
-        "spin-slow": {
-          to: { transform: "rotate(360deg)" },
-        },
         "pulse-pop": {
           "0%,100%": { boxShadow: "0 0 0 3px rgba(232,0,77,0.30)", transform: "scale(1)" },
           "50%":     { boxShadow: "0 0 0 6px rgba(232,0,77,0.10)", transform: "scale(1.15)" },
         },
+        "spin-slow": { to: { transform: "rotate(360deg)" } },
       },
       animation: {
         "fade-up":        "fade-up 0.4s cubic-bezier(0.16,1,0.3,1) forwards",
         float:            "float 5s ease-in-out infinite",
-        "gradient-shift": "gradient-shift 4s linear infinite",
         "warhol-rainbow": "warhol-rainbow 4s linear infinite",
         "pop-in":         "pop-in 0.5s cubic-bezier(0.16,1,0.3,1) forwards",
-        "screen-print":   "screen-print 0.8s ease-out forwards",
-        "color-flash":    "color-flash 0.4s ease-in-out",
         "spin-slow":      "spin-slow 20s linear infinite",
-        "pulse-slow":     "pulse 3s ease-in-out infinite",
         "pulse-pop":      "pulse-pop 2s ease-in-out infinite",
       },
     },
