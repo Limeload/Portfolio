@@ -45,9 +45,9 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
         className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl"
         style={{
-          background: "var(--surface)",
-          border: "1px solid var(--border)",
-          boxShadow: "0 24px 64px rgba(0,0,0,0.18)",
+          background: "#FAFAF8",
+          border: "1.5px solid var(--border)",
+          boxShadow: "0 24px 64px rgba(0,0,0,0.22), 4px 4px 0 var(--warhol-black)",
           padding: "0",
         }}
         onClick={(e) => e.stopPropagation()}
@@ -85,13 +85,13 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
           <div className="mb-6">
             <h4 className="text-[12px] font-semibold text-[var(--fg)] mb-3 flex items-center gap-2 uppercase tracking-widest">
-              <ChevronRight size={13} className="text-[var(--accent)]" />
+              <ChevronRight size={13} className="text-[#BE185D]" />
               Design decisions
             </h4>
             <ul className="space-y-2.5">
               {project.bullets.map((b, i) => (
                 <li key={i} className="flex gap-3 text-[13px] leading-relaxed text-[var(--fg-2)]">
-                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0" />
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#BE185D] shrink-0" />
                   {b}
                 </li>
               ))}
@@ -100,16 +100,16 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
           <div
             className="p-4 rounded-xl mb-6"
-            style={{ background: "var(--accent-light)", border: "1px solid rgba(46,93,62,0.15)" }}
+            style={{ background: "rgba(242,201,76,0.10)", border: "1px solid rgba(242,201,76,0.3)" }}
           >
-            <h4 className="text-[12px] font-semibold mb-3 flex items-center gap-2 uppercase tracking-widest text-[var(--accent)]">
+            <h4 className="text-[12px] font-semibold mb-3 flex items-center gap-2 uppercase tracking-widest text-[#BE185D]">
               <Lightbulb size={13} />
               What I learned
             </h4>
             <ul className="space-y-2">
               {project.lessonsLearned.map((lesson, i) => (
                 <li key={i} className="flex gap-3 text-[13px] leading-relaxed text-[var(--fg-2)]">
-                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0" />
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#BE185D] shrink-0" />
                   {lesson}
                 </li>
               ))}
@@ -199,7 +199,7 @@ function ProjectCard({
           style={{ borderTop: "1px solid var(--border)" }}
         >
           <span className="text-[11px] text-[var(--fg-4)]">{project.stage.split("—")[1]?.trim()}</span>
-          <span className="text-[12px] font-medium text-[var(--accent)] group-hover:translate-x-0.5 transition-transform">
+          <span className="text-[12px] font-medium text-[#BE185D] group-hover:translate-x-0.5 transition-transform">
             View →
           </span>
         </div>
