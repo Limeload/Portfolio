@@ -47,7 +47,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         style={{
           background: "#FAFAF8",
           border: "1.5px solid var(--border)",
-          boxShadow: "0 24px 64px rgba(0,0,0,0.22), 4px 4px 0 var(--warhol-black)",
+          boxShadow: "0 24px 64px rgba(0,0,0,0.22), 4px 4px 0 #1A1A1A",
           padding: "0",
         }}
         onClick={(e) => e.stopPropagation()}
