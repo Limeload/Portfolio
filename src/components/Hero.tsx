@@ -73,7 +73,7 @@ export function Hero() {
               initial="hidden" animate="visible" variants={popUp}
               className="text-base font-mono font-black gradient-text mb-5 uppercase tracking-widest"
             >
-              Product Designer · UX/UI Designer
+              Product Designer · UX/UI Designer · Design Systems
             </motion.p>
 
             <motion.p
@@ -82,9 +82,9 @@ export function Hero() {
               className="text-[14px] leading-[1.7] mb-10 font-medium max-w-[440px]"
               style={{ color: "var(--fg-3)" }}
             >
-              I design for people navigating complex systems — healthcare,
-              civic services, enterprise workflows, and education. From research
-              to shipped interfaces.
+              I design products for people working through genuinely hard problems.
+              Healthcare, civic services, enterprise tools, and education.
+              I start with research and stay until something ships.
             </motion.p>
 
             <motion.div
