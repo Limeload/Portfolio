@@ -2,10 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import {
-  DoodleCornerBracket, DoodleSmallStar, DoodleWave,
-  DoodleZigzag, DoodleDots, DoodleCross, DoodleUnderline,
-} from "@/components/ui/doodles";
+import Image from "next/image";
 
 interface SectionWrapperProps {
   id: string;
@@ -15,23 +12,9 @@ interface SectionWrapperProps {
   index?: number;
 }
 
-const DOODLE_SETS = [
-  // 0: resume
-  <><DoodleCornerBracket className="absolute top-8 right-10" opacity={0.16} /><DoodleSmallStar className="absolute top-10 right-20" color="#0EA5E9" opacity={0.15} /></>,
-  // 1: experience
-  <><DoodleWave className="absolute top-10 right-8" color="#F2C94C" opacity={0.16} /><DoodleDots className="absolute top-8 right-32" color="#BE185D" opacity={0.14} /></>,
-  // 2: projects
-  <><DoodleZigzag className="absolute top-8 right-10" color="#65A30D" opacity={0.15} /><DoodleSmallStar className="absolute top-12 right-40" color="#7C3AED" opacity={0.14} /></>,
-  // 3: awards
-  <><DoodleCross className="absolute top-8 right-10" color="#EA580C" opacity={0.16} /><DoodleWave className="absolute top-12 right-14" color="#F2C94C" opacity={0.14} /></>,
-  // 4: contact / other
-  <><DoodleUnderline className="absolute top-8 right-8" color="#0EA5E9" opacity={0.15} /><DoodleSmallStar className="absolute top-6 right-32" color="#BE185D" opacity={0.14} /></>,
-];
-
-export function SectionWrapper({ id, children, className = "", tinted = false, index = 0 }: SectionWrapperProps) {
+export function SectionWrapper({ id, children, className = "", tinted = false }: SectionWrapperProps) {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
-  const doodles = DOODLE_SETS[index % DOODLE_SETS.length];
 
   return (
     <section
@@ -46,9 +29,15 @@ export function SectionWrapper({ id, children, className = "", tinted = false, i
           }
         : {}}
     >
-      {/* Per-section doodle accents */}
+      {/* Pop-art doodle background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {doodles}
+        <Image
+          src="/images/Pop-Art-Doodle-Background.svg"
+          alt=""
+          fill
+          className="object-cover"
+          style={{ opacity: 0.07 }}
+        />
       </div>
 
       <div className="py-28 px-5 sm:px-8 max-w-7xl mx-auto">

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+  <defs>
+    <pattern id="halftone" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".85" fill="#19171D"/>
+    </pattern>
+    <pattern id="paper" width="720" height="450" patternUnits="userSpaceOnUse">
+      <rect width="720" height="450" fill="#F4EFE5"/>
+      <g stroke="#19171D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- A folded swatch, drawn with a loose ink contour -->
+        <g transform="translate(91 67) rotate(-12)">
+          <path d="M3 6Q29 2 62 5L62 39Q47 40 34 49L4 43Z" fill="#FF684F" stroke="none" transform="translate(8 5)"/>
+          <path d="M3 6Q29 2 62 5L62 39Q47 40 34 49L4 43Z" fill="#B99AF7"/>
+          <path d="M34 49L39 33L62 39" fill="#F4EFE5"/>
+          <path d="M12 14Q35 10 53 13L51 28L11 31Z" fill="url(#halftone)" stroke="none"/>
+        </g>
+        <!-- A looping length of thread -->
+        <g transform="translate(354 49) rotate(11)" fill="none">
+          <path d="M0 31C18 5 61-3 67 15S39 51 32 33S67 4 88 22Q98 30 103 20" stroke="#B99AF7" stroke-width="8" transform="translate(4 4)"/>
+          <path d="M0 31C18 5 61-3 67 15S39 51 32 33S67 4 88 22Q98 30 103 20"/>
+        </g>
+        <g transform="translate(606 98) rotate(12)">
+          <path d="M25 0L31 19L51 23L33 31L29 53L20 34L0 29L18 22Z" fill="#FF684F" stroke="none" transform="translate(6 4)"/>
+          <path d="M25 0L31 19L51 23L33 31L29 53L20 34L0 29L18 22Z" fill="#D8EF58"/>
+        </g>
+        <!-- Cursor with a slightly shifted second color -->
+        <g transform="translate(77 260) rotate(-9)">
+          <path d="M6 2L48 27L29 32L23 51Z" fill="#B99AF7" stroke="none" transform="translate(7 6)"/>
+          <path d="M6 2L48 27L29 32L23 51Z" fill="#F4EFE5"/>
+          <path d="M3 -8L0 -16M14 -7L19 -13M-5 2L-13 1" fill="none"/>
+        </g>
+        <g transform="translate(280 222) rotate(-14)">
+          <path d="M8 19Q36-6 65 18Q44 47 15 36Q5 31 8 19Z" fill="#FF684F" stroke="none" transform="translate(4 1)"/>
+          <path d="M8 19Q36-6 65 18Q44 47 15 36Q5 31 8 19Z" fill="url(#halftone)"/>
+          <path d="M0 29Q28 45 75 9" fill="none"/>
+        </g>
+        <g transform="translate(531 270) rotate(14)">
+          <path d="M0 34L63 0L72 17L10 49Z" fill="#B99AF7" stroke="none" transform="translate(6 6)"/>
+          <path d="M0 34L63 0L72 17L10 49Z" fill="#D8EF58"/>
+          <path d="M12 28L16 35M23 22L29 32M34 17L38 23M45 10L51 20M56 4L60 11" fill="none" stroke-width="1.4"/>
+        </g>
+        <g transform="translate(405 371) rotate(-10)" fill="none">
+          <path d="M0 33L13 16L25 25L43 3L49 13L68 0" stroke="#FF684F" stroke-width="7" transform="translate(3 5)"/>
+          <path d="M0 33L13 16L25 25L43 3L49 13L68 0"/>
+        </g>
+        <g fill="none" stroke-width="1.4">
+          <path d="M224 137l5 9m-9-2 12-5M486 155l9 2m-5-6 1 10M182 365l8 4m-7 4 6-13M638 386l9 6m-8 2 8-12"/>
+          <path d="M41 156q7-2 10 4m148-126q7-4 12-1m88 296q8-6 14 0m355-135q7-3 12 0"/>
+        </g>
+        <g fill="#FF684F" stroke="none">
+          <circle cx="164" cy="200" r="3"/><circle cx="501" cy="75" r="3"/><circle cx="35" cy="390" r="3"/><circle cx="562" cy="407" r="3"/>
+        </g>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="1440" height="900" fill="url(#paper)"/>
+</svg>
