@@ -49,11 +49,9 @@ export function Hero() {
             >
               <MapPin size={10} style={{ color: "#E8004D" }} />
               Chicago, IL
-              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" className="inline-block mx-0.5" style={{ opacity: 0.7 }}>
-                <line x1="7" y1="1" x2="7" y2="13" stroke="#1A1A1A" strokeWidth="1.5" strokeLinecap="round"/>
-                <line x1="1" y1="7" x2="13" y2="7" stroke="#1A1A1A" strokeWidth="1.5" strokeLinecap="round"/>
-                <line x1="2.5" y1="2.5" x2="11.5" y2="11.5" stroke="#1A1A1A" strokeWidth="1.5" strokeLinecap="round"/>
-                <line x1="11.5" y1="2.5" x2="2.5" y2="11.5" stroke="#1A1A1A" strokeWidth="1.5" strokeLinecap="round"/>
+              <svg aria-hidden="true" width="20" height="12" viewBox="0 0 20 12" className="inline-block mx-1" style={{ opacity: 0.65 }}>
+                <path d="M1 8 C5 3, 11 2, 16 5" stroke="#1A1A1A" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
+                <path d="M13 2 L17 5.5 L13 8.5" stroke="#1A1A1A" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
               Open to work
             </motion.div>
