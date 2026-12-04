@@ -25,7 +25,17 @@ export function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
 
           {/* Left — bio */}
-          <div>
+          <div
+            className="p-8 sm:p-10"
+            style={{
+              background: "rgba(250,250,248,0.82)",
+              border: "1.5px solid #27272A",
+              borderRadius: "10px",
+              boxShadow: "4px 4px 0 #1A1A1A",
+              backdropFilter: "blur(6px)",
+              WebkitBackdropFilter: "blur(6px)",
+            }}
+          >
             <motion.div
               custom={0}
               initial="hidden" animate="visible" variants={popUp}
