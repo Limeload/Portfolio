@@ -21,7 +21,7 @@ export function Hero() {
       className="relative min-h-screen flex flex-col justify-center px-5 sm:px-8 overflow-hidden"
       aria-label="Hero"
     >
-      <div className="max-w-7xl mx-auto w-full pt-16">
+      <div className="relative z-10 max-w-7xl mx-auto w-full pt-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
 
           {/* Left — bio */}
@@ -173,13 +173,13 @@ export function Hero() {
       </div>
 
       {/* Pop-art doodle background image */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden z-0">
         <Image
           src="/images/Pop-Art-Doodle-Background.svg"
           alt=""
           fill
           className="object-cover"
-          style={{ opacity: 0.18 }}
+        style={{ opacity: 0.35 }}
           priority
         />
       </div>
