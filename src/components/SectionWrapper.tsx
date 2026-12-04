@@ -30,17 +30,17 @@ export function SectionWrapper({ id, children, className = "", tinted = false }:
         : {}}
     >
       {/* Pop-art doodle background */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
         <Image
           src="/images/Pop-Art-Doodle-Background.svg"
           alt=""
           fill
           className="object-cover"
-          style={{ opacity: 0.07 }}
+          style={{ opacity: 0.14 }}
         />
       </div>
 
-      <div className="py-28 px-5 sm:px-8 max-w-7xl mx-auto">
+      <div className="relative z-10 py-28 px-5 sm:px-8 max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
